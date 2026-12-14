@@ -83,7 +83,9 @@ void main() {
     expect(find.text('Sari Roti Tawar Gandum'), findsNothing);
   });
 
-  testWidgets('swiping the saved tabs moves to the next tab', (tester) async {
+  testWidgets('dragging the saved list does not change the tab', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({
       'ceklabel_saved_products_v1': jsonEncode([
         _product(
@@ -120,13 +122,17 @@ void main() {
     expect(find.text('Sari Roti Tawar Gandum'), findsOneWidget);
 
     await tester.fling(
-      find.descendant(
-        of: find.byType(SavedScreen),
-        matching: find.byType(PageView),
-      ),
+      find.text('Sari Roti Tawar Gandum'),
       const Offset(-320, 0),
       1000,
     );
+    await tester.pumpAndSettle();
+
+    // Tab tetap di Produk Aman; geser disisakan untuk tab bawah.
+    expect(find.text('Sari Roti Tawar Gandum'), findsOneWidget);
+    expect(find.text('Samyang Buldak Carbonara'), findsNothing);
+
+    await tester.tap(find.text('Jangan Beli (1)'));
     await tester.pumpAndSettle();
 
     expect(find.text('Samyang Buldak Carbonara'), findsOneWidget);

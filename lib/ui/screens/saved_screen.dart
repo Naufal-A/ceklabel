@@ -93,27 +93,26 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
               ),
             ),
             Expanded(
-              // Geser kiri/kanan untuk pindah tab, sama seperti tab bawah.
-              child: ScrollConfiguration(
-                behavior: ClSwipeScrollBehavior(),
-                child: PageView(
-                  controller: _pages,
-                  onPageChanged: (value) => setState(() => _tab = value),
-                  children: [
-                    _SavedList(
-                      items: safe,
-                      isAvoid: false,
-                      onOpen: _open,
-                      onRemove: _remove,
-                    ),
-                    _SavedList(
-                      items: avoid,
-                      isAvoid: true,
-                      onOpen: _open,
-                      onRemove: _remove,
-                    ),
-                  ],
-                ),
+              // Tab hanya berpindah lewat klik. Geser kiri/kanan dibiarkan
+              // untuk tab bawah, tapi perpindahan tab tetap meluncur.
+              child: PageView(
+                controller: _pages,
+                physics: const NeverScrollableScrollPhysics(),
+                onPageChanged: (value) => setState(() => _tab = value),
+                children: [
+                  _SavedList(
+                    items: safe,
+                    isAvoid: false,
+                    onOpen: _open,
+                    onRemove: _remove,
+                  ),
+                  _SavedList(
+                    items: avoid,
+                    isAvoid: true,
+                    onOpen: _open,
+                    onRemove: _remove,
+                  ),
+                ],
               ),
             ),
           ],
