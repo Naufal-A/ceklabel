@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_tokens.dart';
@@ -549,6 +550,19 @@ class ClCard extends StatelessWidget {
 }
 
 /// Segmented tabs pill (mode scan / kategori profil).
+/// Izinkan geser halaman dengan mouse, bukan hanya sentuhan.
+class ClSwipeScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => const {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.stylus,
+    PointerDeviceKind.invertedStylus,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.unknown,
+  };
+}
+
 class ClSegmentedTabs extends StatelessWidget {
   const ClSegmentedTabs({
     super.key,

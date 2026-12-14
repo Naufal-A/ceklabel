@@ -82,4 +82,53 @@ void main() {
     expect(find.text('Samyang Buldak Carbonara'), findsOneWidget);
     expect(find.text('Sari Roti Tawar Gandum'), findsNothing);
   });
+
+  testWidgets('swiping the saved tabs moves to the next tab', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'ceklabel_saved_products_v1': jsonEncode([
+        _product(
+          id: 'a1',
+          name: 'Sari Roti Tawar Gandum',
+          category: 'safe',
+          status: 'AMAN',
+          score: 90,
+        ),
+        _product(
+          id: 'b1',
+          name: 'Samyang Buldak Carbonara',
+          category: 'avoid',
+          status: 'HINDARI',
+          score: 28,
+        ),
+      ]),
+    });
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme(),
+          home: const Scaffold(
+            body: SizedBox(height: 800, child: SavedScreen()),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sari Roti Tawar Gandum'), findsOneWidget);
+
+    await tester.fling(
+      find.descendant(
+        of: find.byType(SavedScreen),
+        matching: find.byType(PageView),
+      ),
+      const Offset(-320, 0),
+      1000,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Samyang Buldak Carbonara'), findsOneWidget);
+  });
 }

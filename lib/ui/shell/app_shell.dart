@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -52,7 +51,7 @@ class _AppShellState extends State<AppShell> {
               // hilang saat digeser.
               child: ScrollConfiguration(
                 // Geser dengan mouse juga harus jalan (web & desktop).
-                behavior: _SwipeScrollBehavior(),
+                behavior: ClSwipeScrollBehavior(),
                 child: PageView(
                   controller: _controller,
                   onPageChanged: (value) => setState(() => _index = value),
@@ -72,19 +71,6 @@ class _AppShellState extends State<AppShell> {
       ),
     );
   }
-}
-
-/// Izinkan geser tab dengan mouse, bukan hanya sentuhan.
-class _SwipeScrollBehavior extends MaterialScrollBehavior {
-  @override
-  Set<PointerDeviceKind> get dragDevices => const {
-    PointerDeviceKind.touch,
-    PointerDeviceKind.mouse,
-    PointerDeviceKind.stylus,
-    PointerDeviceKind.invertedStylus,
-    PointerDeviceKind.trackpad,
-    PointerDeviceKind.unknown,
-  };
 }
 
 /// Menjaga state satu tab selama berada di dalam [PageView].

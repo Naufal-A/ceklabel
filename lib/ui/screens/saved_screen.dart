@@ -20,75 +20,101 @@ class SavedScreen extends ConsumerStatefulWidget {
 }
 
 class _SavedScreenState extends ConsumerState<SavedScreen> {
+  final PageController _pages = PageController();
   int _tab = 0;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _goTo(int value) {
+    if (value == _tab) return;
+    setState(() => _tab = value);
+    if (!_pages.hasClients) return;
+    _pages.animateToPage(
+      value,
+      duration: clMotion(context, const Duration(milliseconds: 280)),
+      curve: Curves.easeOutCubic,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final library = ref.watch(libraryProvider);
     final safe = library.safeProducts;
     final avoid = library.avoidProducts;
-    final items = _tab == 0 ? safe : avoid;
 
     return Stack(
       children: [
-        SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpace.pageMargin,
-            AppSpace.lg,
-            AppSpace.pageMargin,
-            96,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
+        Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpace.pageMargin,
+                AppSpace.lg,
+                AppSpace.pageMargin,
+                0,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Tersimpan', style: AppType.titleLg),
-                  const Spacer(),
-                  ClSmallButton(
-                    label: 'Edit Profil',
-                    leadingIcon: Icons.person,
-                    trailingIcon: null,
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ProfilePreferencesScreen(),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpace.lg),
-              ClSegmentedTabs(
-                labels: [
-                  'Produk Aman (${safe.length})',
-                  'Jangan Beli (${avoid.length})',
-                ],
-                index: _tab,
-                onChanged: (value) => setState(() => _tab = value),
-                semanticLabel: 'Filter produk tersimpan',
-              ),
-              const SizedBox(height: AppSpace.lg),
-              ClTabSwitcher(
-                child: Column(
-                  key: ValueKey('tersimpan-$_tab'),
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (items.isEmpty)
-                      _EmptyTab(isAvoid: _tab == 1)
-                    else
-                      for (final product in items) ...[
-                        _SavedCard(
-                          product: product,
-                          onOpen: () => _open(product),
-                          onRemove: () => _remove(product),
+                  Row(
+                    children: [
+                      Text('Tersimpan', style: AppType.titleLg),
+                      const Spacer(),
+                      ClSmallButton(
+                        label: 'Edit Profil',
+                        leadingIcon: Icons.person,
+                        trailingIcon: null,
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const ProfilePreferencesScreen(),
+                          ),
                         ),
-                        const SizedBox(height: AppSpace.sm),
-                      ],
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: AppSpace.lg),
+                  ClSegmentedTabs(
+                    labels: [
+                      'Produk Aman (${safe.length})',
+                      'Jangan Beli (${avoid.length})',
+                    ],
+                    index: _tab,
+                    onChanged: _goTo,
+                    semanticLabel: 'Filter produk tersimpan',
+                  ),
+                  const SizedBox(height: AppSpace.md),
+                ],
+              ),
+            ),
+            Expanded(
+              // Geser kiri/kanan untuk pindah tab, sama seperti tab bawah.
+              child: ScrollConfiguration(
+                behavior: ClSwipeScrollBehavior(),
+                child: PageView(
+                  controller: _pages,
+                  onPageChanged: (value) => setState(() => _tab = value),
+                  children: [
+                    _SavedList(
+                      items: safe,
+                      isAvoid: false,
+                      onOpen: _open,
+                      onRemove: _remove,
+                    ),
+                    _SavedList(
+                      items: avoid,
+                      isAvoid: true,
+                      onOpen: _open,
+                      onRemove: _remove,
+                    ),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         Positioned(
           right: AppSpace.pageMargin,
@@ -124,6 +150,49 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
       SnackBar(
         content: Text('${product.name} dihapus dari Tersimpan'),
         backgroundColor: AppColors.ink,
+      ),
+    );
+  }
+}
+
+/// Isi satu tab: daftar produk yang bisa digulir sendiri.
+class _SavedList extends StatelessWidget {
+  const _SavedList({
+    required this.items,
+    required this.isAvoid,
+    required this.onOpen,
+    required this.onRemove,
+  });
+
+  final List<SavedProduct> items;
+  final bool isAvoid;
+  final ValueChanged<SavedProduct> onOpen;
+  final ValueChanged<SavedProduct> onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpace.pageMargin,
+        AppSpace.xs,
+        AppSpace.pageMargin,
+        96,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (items.isEmpty)
+            _EmptyTab(isAvoid: isAvoid)
+          else
+            for (final product in items) ...[
+              _SavedCard(
+                product: product,
+                onOpen: () => onOpen(product),
+                onRemove: () => onRemove(product),
+              ),
+              const SizedBox(height: AppSpace.sm),
+            ],
+        ],
       ),
     );
   }
