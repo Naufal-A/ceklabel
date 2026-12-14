@@ -48,6 +48,18 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
     _toast(_isAvoid ? 'Disimpan ke Daftar Hindari' : 'Disimpan ke Daftar Aman');
   }
 
+  Future<void> _renameProduct(SavedProduct product) async {
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => _RenameDialog(initialName: product.name),
+    );
+    final trimmed = name?.trim() ?? '';
+    if (trimmed.isEmpty) return;
+    await ref.read(libraryProvider.notifier).renameProduct(product.id, trimmed);
+    if (!mounted) return;
+    _toast('Nama produk diperbarui');
+  }
+
   void _toast(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message), backgroundColor: AppColors.ink),
@@ -81,6 +93,21 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
         : const <String>[];
     final restSafe = [...result.bahanAman.skip(highlightSafe.length)];
 
+    // Nama produk tersimpan menang atas tebakan AI, karena pengguna bisa
+    // mengganti namanya.
+    SavedProduct? savedProduct;
+    for (final product in ref.watch(libraryProvider).products) {
+      if (product.id == widget.savedProductId) {
+        savedProduct = product;
+        break;
+      }
+    }
+    final productName = savedProduct?.name ?? result.productName;
+    final bookmarked =
+        _saved ||
+        (savedProduct != null &&
+            savedProduct.category != BookmarkCategory.history);
+
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: AppCanvas(
@@ -101,10 +128,20 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
                     children: [
                       _TopBar(
                         modeLabel: 'Mode: ${result.mode.shortLabel}',
-                        saved: _saved,
+                        saved: bookmarked,
                         onBack: () => Navigator.of(context).maybePop(),
                         onSave: _save,
                       ),
+                      if (productName != null &&
+                          productName.trim().isNotEmpty) ...[
+                        const SizedBox(height: AppSpace.md),
+                        _ProductNameBar(
+                          name: productName.trim(),
+                          onEdit: savedProduct == null
+                              ? null
+                              : () => _renameProduct(savedProduct!),
+                        ),
+                      ],
                       const SizedBox(height: AppSpace.lg),
                       _SummaryCard(result: result, theme: theme),
                       const SizedBox(height: AppSpace.lg),
@@ -144,6 +181,15 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
                         _SafeAccordion(ingredients: restSafe, startOpen: true),
                         const SizedBox(height: AppSpace.lg),
                       ],
+                      if (result.nutrition.isNotEmpty) ...[
+                        Text('Informasi Nilai Gizi', style: AppType.titleMd),
+                        const SizedBox(height: AppSpace.md),
+                        _NutritionTable(
+                          serving: result.servingNote,
+                          rows: result.nutrition,
+                        ),
+                        const SizedBox(height: AppSpace.lg),
+                      ],
                       _FollowUpChips(
                         questions: result.mode.defaultFollowUps,
                         onTap: (question) => Navigator.of(context).push(
@@ -158,8 +204,10 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
                 ),
               ),
               _FooterBar(
-                saved: _saved,
-                actionLabel: _isAvoid ? 'Simpan Jangan Beli' : 'Simpan ke Daftar',
+                saved: bookmarked,
+                actionLabel: _isAvoid
+                    ? 'Simpan Jangan Beli'
+                    : 'Simpan ke Daftar',
                 onCompare: () => _openComingSoon(
                   'Bandingkan Produk',
                   'Perbandingan head-to-head dua produk. Tiket T13 di '
@@ -270,6 +318,137 @@ class _TopBar extends StatelessWidget {
           onPressed: onSave,
         ),
       ],
+    );
+  }
+}
+
+/// Nama produk hasil scan. Nama bisa berasal dari tebakan AI, jadi ada
+/// tombol ganti nama.
+class _ProductNameBar extends StatelessWidget {
+  const _ProductNameBar({required this.name, this.onEdit});
+
+  final String name;
+  final VoidCallback? onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: Text(name, style: AppType.headlineMobile)),
+        if (onEdit != null) ...[
+          const SizedBox(width: AppSpace.sm),
+          ClIconButton(
+            icon: Icons.edit,
+            semanticLabel: 'Ganti nama produk',
+            onPressed: onEdit,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Dialog ganti nama produk. Nama dari AI bisa keliru, jadi pengguna
+/// diberi jalan untuk menimpanya.
+class _RenameDialog extends StatefulWidget {
+  const _RenameDialog({required this.initialName});
+
+  final String initialName;
+
+  @override
+  State<_RenameDialog> createState() => _RenameDialogState();
+}
+
+class _RenameDialogState extends State<_RenameDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialName,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppColors.white,
+      title: Text('Ganti Nama Produk', style: AppType.titleMd),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        textCapitalization: TextCapitalization.words,
+        decoration: const InputDecoration(hintText: 'Nama produk'),
+        onSubmitted: (value) => Navigator.of(context).pop(value),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Batal'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(_controller.text),
+          child: const Text('Simpan'),
+        ),
+      ],
+    );
+  }
+}
+
+/// Tabel Informasi Nilai Gizi dari hasil analisis.
+class _NutritionTable extends StatelessWidget {
+  const _NutritionTable({required this.rows, this.serving});
+
+  final List<NutritionRow> rows;
+  final String? serving;
+
+  @override
+  Widget build(BuildContext context) {
+    final servingText = serving?.trim() ?? '';
+    return Container(
+      padding: const EdgeInsets.all(AppSpace.lg),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: AppRadius.allLg,
+        border: Border.all(color: AppColors.hairline),
+        boxShadow: AppShadows.card,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (servingText.isNotEmpty) ...[
+            Text(
+              servingText,
+              style: AppType.monoSm.copyWith(color: AppColors.inkMuted),
+            ),
+            const SizedBox(height: AppSpace.sm),
+            const Divider(height: 1, color: AppColors.hairline),
+          ],
+          for (var i = 0; i < rows.length; i++) ...[
+            if (i > 0) const Divider(height: 1, color: AppColors.hairline),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
+              child: Row(
+                children: [
+                  Expanded(child: Text(rows[i].label, style: AppType.bodyMd)),
+                  const SizedBox(width: AppSpace.md),
+                  Flexible(
+                    child: Text(
+                      rows[i].value,
+                      textAlign: TextAlign.right,
+                      style: AppType.monoSm.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

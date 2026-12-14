@@ -6,6 +6,7 @@ import '../../models/analysis_result.dart';
 import '../../models/saved_product.dart';
 import '../../providers/library_provider.dart';
 import '../widgets/cl_widgets.dart';
+import 'analysis_result_screen.dart';
 import 'ask_ai_screen.dart';
 import 'profile_preferences_screen.dart';
 
@@ -78,6 +79,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                       for (final product in items) ...[
                         _SavedCard(
                           product: product,
+                          onOpen: () => _open(product),
                           onRemove: () => _remove(product),
                         ),
                         const SizedBox(height: AppSpace.sm),
@@ -102,6 +104,17 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     );
   }
 
+  void _open(SavedProduct product) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => AnalysisResultScreen(
+          result: product.result,
+          savedProductId: product.id,
+        ),
+      ),
+    );
+  }
+
   Future<void> _remove(SavedProduct product) async {
     await ref
         .read(libraryProvider.notifier)
@@ -117,9 +130,14 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
 }
 
 class _SavedCard extends StatelessWidget {
-  const _SavedCard({required this.product, required this.onRemove});
+  const _SavedCard({
+    required this.product,
+    required this.onOpen,
+    required this.onRemove,
+  });
 
   final SavedProduct product;
+  final VoidCallback onOpen;
   final VoidCallback onRemove;
 
   @override
@@ -132,86 +150,97 @@ class _SavedCard extends StatelessWidget {
       SafetyStatus.hindari => (AppColors.dangerTint, AppColors.dangerInk),
     };
 
-    return Container(
-      padding: const EdgeInsets.all(AppSpace.lg),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: AppRadius.allLg,
-        border: isAvoid
-            ? Border.all(color: AppColors.danger, width: 2)
-            : Border.all(color: AppColors.hairline),
-        boxShadow: AppShadows.card,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpace.sm,
-                    vertical: AppSpace.xs,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.canvas,
-                    borderRadius: AppRadius.pill,
-                    border: Border.all(color: AppColors.hairline),
-                  ),
-                  child: Text(
-                    product.mode.badgeLabel,
-                    style: AppType.labelMd.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpace.xs),
-                Text(product.name, style: AppType.titleMd),
-                if (isAvoid && result.peringatan.isNotEmpty) ...[
-                  const SizedBox(height: AppSpace.xs),
-                  Text(
-                    result.peringatan.map((e) => e.bahan).take(2).join(' & '),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppType.labelMd.copyWith(
-                      color: AppColors.inkMuted,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: AppSpace.sm),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpace.md,
-                    vertical: AppSpace.xs,
-                  ),
-                  decoration: BoxDecoration(
-                    color: pillBg,
-                    borderRadius: AppRadius.pill,
-                    border: Border.all(color: AppColors.hairline),
-                    boxShadow: AppShadows.chip,
-                  ),
-                  child: Text(
-                    '${result.status.wireValue} • ${result.skor}%',
-                    style: AppType.labelMd.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: pillFg,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+    return Semantics(
+      button: true,
+      label: 'Buka hasil analisis ${product.name}',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onOpen,
+        child: Container(
+          padding: const EdgeInsets.all(AppSpace.lg),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: AppRadius.allLg,
+            border: isAvoid
+                ? Border.all(color: AppColors.danger, width: 2)
+                : Border.all(color: AppColors.hairline),
+            boxShadow: AppShadows.card,
           ),
-          const SizedBox(width: AppSpace.md),
-          ClIconButton(
-            icon: Icons.bookmark,
-            semanticLabel: 'Hapus ${product.name} dari tersimpan',
-            onPressed: onRemove,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpace.sm,
+                        vertical: AppSpace.xs,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.canvas,
+                        borderRadius: AppRadius.pill,
+                        border: Border.all(color: AppColors.hairline),
+                      ),
+                      child: Text(
+                        product.mode.badgeLabel,
+                        style: AppType.labelMd.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: AppSpace.xs),
+                    Text(product.name, style: AppType.titleMd),
+                    if (isAvoid && result.peringatan.isNotEmpty) ...[
+                      const SizedBox(height: AppSpace.xs),
+                      Text(
+                        result.peringatan
+                            .map((e) => e.bahan)
+                            .take(2)
+                            .join(' & '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppType.labelMd.copyWith(
+                          color: AppColors.inkMuted,
+                          fontWeight: FontWeight.w400,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: AppSpace.sm),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpace.md,
+                        vertical: AppSpace.xs,
+                      ),
+                      decoration: BoxDecoration(
+                        color: pillBg,
+                        borderRadius: AppRadius.pill,
+                        border: Border.all(color: AppColors.hairline),
+                        boxShadow: AppShadows.chip,
+                      ),
+                      child: Text(
+                        '${result.status.wireValue} • ${result.skor}%',
+                        style: AppType.labelMd.copyWith(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: pillFg,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: AppSpace.md),
+              ClIconButton(
+                icon: Icons.bookmark,
+                semanticLabel: 'Hapus ${product.name} dari tersimpan',
+                onPressed: onRemove,
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

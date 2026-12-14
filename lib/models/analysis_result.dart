@@ -30,16 +30,33 @@ class IngredientWarning {
   final String alasan;
 
   Map<String, dynamic> toJson() => {
-        'bahan': bahan,
-        'level': level.wireValue,
-        'alasan': alasan,
-      };
+    'bahan': bahan,
+    'level': level.wireValue,
+    'alasan': alasan,
+  };
 
   factory IngredientWarning.fromJson(Map<String, dynamic> json) {
     return IngredientWarning(
       bahan: (json['bahan'] ?? 'Bahan tidak diketahui').toString().trim(),
       level: SafetyStatus.fromString(json['level']?.toString()),
       alasan: (json['alasan'] ?? '').toString().trim(),
+    );
+  }
+}
+
+/// Satu baris Tabel Informasi Nilai Gizi (mis. "Energi" → "150 kkal").
+class NutritionRow {
+  const NutritionRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  Map<String, dynamic> toJson() => {'label': label, 'nilai': value};
+
+  factory NutritionRow.fromJson(Map<String, dynamic> json) {
+    return NutritionRow(
+      label: (json['label'] ?? json['nama'] ?? '').toString().trim(),
+      value: (json['nilai'] ?? json['value'] ?? '').toString().trim(),
     );
   }
 }
@@ -58,6 +75,9 @@ class AnalysisResult {
     this.providerLabel,
     this.extractedText,
     this.localBlacklistMatches = const [],
+    this.productName,
+    this.servingNote,
+    this.nutrition = const [],
   });
 
   final SafetyStatus status;
@@ -71,6 +91,15 @@ class AnalysisResult {
   final String? extractedText;
   final List<String> localBlacklistMatches;
 
+  /// Nama produk yang ditebak AI dari kemasan, bila ada.
+  final String? productName;
+
+  /// Takaran saji tabel gizi, mis. "per 1 sajian (28 g)".
+  final String? servingNote;
+
+  /// Baris Tabel Informasi Nilai Gizi. Kosong bila tidak terbaca.
+  final List<NutritionRow> nutrition;
+
   AnalysisResult copyWith({
     SafetyStatus? status,
     int? skor,
@@ -82,6 +111,9 @@ class AnalysisResult {
     String? providerLabel,
     String? extractedText,
     List<String>? localBlacklistMatches,
+    String? productName,
+    String? servingNote,
+    List<NutritionRow>? nutrition,
   }) {
     return AnalysisResult(
       status: status ?? this.status,
@@ -95,22 +127,33 @@ class AnalysisResult {
       extractedText: extractedText ?? this.extractedText,
       localBlacklistMatches:
           localBlacklistMatches ?? this.localBlacklistMatches,
+      productName: productName ?? this.productName,
+      servingNote: servingNote ?? this.servingNote,
+      nutrition: nutrition ?? this.nutrition,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'status': status.wireValue,
-        'skor': skor,
-        'ringkasan': ringkasan,
-        'peringatan': peringatan.map((e) => e.toJson()).toList(),
-        'bahan_aman': bahanAman,
-        'mode': mode.key,
-        'source': source.name,
-        if (providerLabel != null) 'providerLabel': providerLabel,
-        if (extractedText != null) 'extractedText': extractedText,
-        if (localBlacklistMatches.isNotEmpty)
-          'localBlacklistMatches': localBlacklistMatches,
-      };
+    'status': status.wireValue,
+    'skor': skor,
+    'ringkasan': ringkasan,
+    'peringatan': peringatan.map((e) => e.toJson()).toList(),
+    'bahan_aman': bahanAman,
+    'mode': mode.key,
+    'source': source.name,
+    if (providerLabel != null) 'providerLabel': providerLabel,
+    if (extractedText != null) 'extractedText': extractedText,
+    if (localBlacklistMatches.isNotEmpty)
+      'localBlacklistMatches': localBlacklistMatches,
+    if (productName != null && productName!.trim().isNotEmpty)
+      'nama_produk': productName,
+    if (nutrition.isNotEmpty)
+      'gizi': {
+        if (servingNote != null && servingNote!.trim().isNotEmpty)
+          'sajian': servingNote,
+        'baris': nutrition.map((e) => e.toJson()).toList(),
+      },
+  };
 
   factory AnalysisResult.fromJson(
     Map<String, dynamic> json, {
@@ -131,21 +174,23 @@ class AnalysisResult {
     final rawWarnings = json['peringatan'];
     final warnings = rawWarnings is List
         ? rawWarnings
-            .whereType<Map>()
-            .map((e) =>
-                IngredientWarning.fromJson(Map<String, dynamic>.from(e)))
-            .toList()
+              .whereType<Map>()
+              .map(
+                (e) => IngredientWarning.fromJson(Map<String, dynamic>.from(e)),
+              )
+              .toList()
         : <IngredientWarning>[];
 
     final rawSafe = json['bahan_aman'];
     final safeList = rawSafe is List
         ? rawSafe
-            .map((e) => e.toString().trim())
-            .where((e) => e.isNotEmpty)
-            .toList()
+              .map((e) => e.toString().trim())
+              .where((e) => e.isNotEmpty)
+              .toList()
         : <String>[];
 
-    final resolvedMode = mode ??
+    final resolvedMode =
+        mode ??
         (json['mode'] != null
             ? ScanMode.fromKey(json['mode'].toString())
             : ScanMode.food);
@@ -165,16 +210,39 @@ class AnalysisResult {
       localBlacklistMatches: localBlacklistMatches.isNotEmpty
           ? localBlacklistMatches
           : (json['localBlacklistMatches'] is List
-              ? (json['localBlacklistMatches'] as List)
-                  .map((e) => e.toString())
-                  .toList()
-              : const []),
+                ? (json['localBlacklistMatches'] as List)
+                      .map((e) => e.toString())
+                      .toList()
+                : const []),
+      productName: _parseProductName(json['nama_produk']),
+      servingNote: _parseServingNote(json['gizi']),
+      nutrition: _parseNutrition(json['gizi']),
     );
   }
 }
 
-enum AnalysisSource {
-  cache,
-  textAi,
-  visionAi,
+String? _parseProductName(dynamic raw) {
+  final name = (raw ?? '').toString().trim();
+  if (name.isEmpty || name.toLowerCase() == 'null') return null;
+  return name;
 }
+
+String? _parseServingNote(dynamic raw) {
+  if (raw is! Map) return null;
+  final note = (raw['sajian'] ?? raw['takaran_saji'] ?? '').toString().trim();
+  if (note.isEmpty || note.toLowerCase() == 'null') return null;
+  return note;
+}
+
+List<NutritionRow> _parseNutrition(dynamic raw) {
+  if (raw is! Map) return const [];
+  final rows = raw['baris'] ?? raw['rows'];
+  if (rows is! List) return const [];
+  return rows
+      .whereType<Map>()
+      .map((e) => NutritionRow.fromJson(Map<String, dynamic>.from(e)))
+      .where((row) => row.label.isNotEmpty && row.value.isNotEmpty)
+      .toList();
+}
+
+enum AnalysisSource { cache, textAi, visionAi }

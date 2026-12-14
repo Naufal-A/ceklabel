@@ -111,6 +111,14 @@ class HomeScreen extends ConsumerWidget {
                     subtitle:
                         '${product.mode.shortLabel} • ${product.result.ringkasan}',
                     status: product.result.status,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => AnalysisResultScreen(
+                          result: product.result,
+                          savedProductId: product.id,
+                        ),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: AppSpace.sm),
                 ],
@@ -373,39 +381,49 @@ class _RecentProductCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.status,
+    required this.onTap,
   });
 
   final String title;
   final String subtitle;
   final SafetyStatus status;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return ClCard(
-      padding: const EdgeInsets.all(AppSpace.md),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: AppType.titleMd),
-                const SizedBox(height: AppSpace.xs),
-                Text(
-                  subtitle,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppType.labelMd.copyWith(
-                    color: AppColors.inkMuted,
-                    fontWeight: FontWeight.w400,
-                  ),
+    return Semantics(
+      button: true,
+      label: 'Buka hasil analisis $title',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ClCard(
+          padding: const EdgeInsets.all(AppSpace.md),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: AppType.titleMd),
+                    const SizedBox(height: AppSpace.xs),
+                    Text(
+                      subtitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppType.labelMd.copyWith(
+                        color: AppColors.inkMuted,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: AppSpace.md),
+              StatusPill(status),
+            ],
           ),
-          const SizedBox(width: AppSpace.md),
-          StatusPill(status),
-        ],
+        ),
       ),
     );
   }

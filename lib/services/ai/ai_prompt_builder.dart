@@ -11,21 +11,24 @@ class AiPromptBuilder {
 
   static String buildSystemPrompt(ScanMode mode) {
     final domainGuidance = switch (mode) {
-      ScanMode.food => '''
+      ScanMode.food =>
+        '''
 Domain: MAKANAN & MINUMAN.
 Fokus evaluasi:
 - Deteksi alergen yang cocok dengan profil pengguna.
 - Deteksi pemicu asam lambung/GERD (kafein, pedas/capsaicin, asam sitrat tinggi, mint, lemak jenuh berlebih) jika profil memiliki sensitivitas lambung.
 - Periksa posisi gula, garam/natrium, dan pemanis buatan di 3 komposisi teratas atau nilai gizi tabel.
 ''',
-      ScanMode.skincare => '''
+      ScanMode.skincare =>
+        '''
 Domain: SKINCARE & KOSMETIK.
 Fokus evaluasi:
 - Deteksi bahan iritan dan alergen sesuai tipe kulit dan daftar hindari pada profil (misal alcohol denat, fragrance/parfum, SLS, paraben).
 - Deteksi potensi komedogenik / penyumbat pori jika profil acne-prone atau fungal acne.
 - Beri peringatan interaksi bahan aktif berisiko iritasi (misal Retinol dengan AHA/BHA atau Benzoyl Peroxide).
 ''',
-      ScanMode.medicine => '''
+      ScanMode.medicine =>
+        '''
 Domain: OBAT RINGAN (OBAT BEBAS / BEBAS TERBATAS / SUPLEMEN).
 Fokus evaluasi:
 - Identifikasi zat aktif utama dan cek kecocokannya dengan riwayat kondisi pengguna (maag/tukak lambung, hipertensi, gangguan ginjal/hati).
@@ -56,8 +59,18 @@ Aturan Wajib:
       "alasan": "Alasan spesifik kaitannya dengan profil pengguna."
     }
   ],
-  "bahan_aman": ["Bahan 1", "Bahan 2"]
+  "bahan_aman": ["Bahan 1", "Bahan 2"],
+  "nama_produk": "Nama produk yang terbaca di kemasan, atau null bila tidak ada",
+  "gizi": {
+    "sajian": "Takaran saji, mis. per 1 sajian (28 g)",
+    "baris": [
+      {"label": "Energi", "nilai": "150 kkal"}
+    ]
+  }
 }
+
+4. Isi "nama_produk" hanya bila nama produk terlihat jelas pada kemasan atau teks. Jika tidak ada, isi null. Jangan mengarang nama merek.
+5. Isi "gizi" hanya bila Tabel Informasi Nilai Gizi terbaca (mode makanan/minuman). Pakai baris yang benar-benar terbaca: Energi, Protein, Lemak Total, Lemak Jenuh, Karbohidrat Total, Gula, Natrium. Jika tidak ada tabel gizi, kirim "gizi": {"baris": []}.
 ''';
   }
 
@@ -91,8 +104,8 @@ $ocrText
   }) {
     final profileSlice = jsonEncode(profile.sliceForMode(mode));
     final tableNote = isNutritionTable
-        ? 'Fokus ekstra membaca struktur baris, takaran saji, dan angka pada Tabel Informasi Nilai Gizi dengan akurat.'
-        : 'Baca teks komposisi pada kemasan/gambar dengan teliti meskipun melengkung atau kecil.';
+        ? 'Fokus ekstra membaca struktur baris, takaran saji, dan angka pada Tabel Informasi Nilai Gizi dengan akurat. Isi "gizi.baris" dari tabel tersebut.'
+        : 'Baca teks komposisi pada kemasan/gambar dengan teliti meskipun melengkung atau kecil. Bila tabel gizi terlihat, isi juga "gizi.baris".';
 
     return '''
 Mode Aktif: ${mode.label}

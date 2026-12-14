@@ -64,8 +64,9 @@ class ScanState {
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       selectedImage: clearImage ? null : (selectedImage ?? this.selectedImage),
       followUps: followUps ?? this.followUps,
-      savedProductId:
-          clearSavedProduct ? null : (savedProductId ?? this.savedProductId),
+      savedProductId: clearSavedProduct
+          ? null
+          : (savedProductId ?? this.savedProductId),
     );
   }
 }
@@ -146,10 +147,19 @@ class ScanNotifier extends Notifier<ScanState> {
         forceVision: forceVision,
       );
 
+      // Nama dari AI dipakai dulu; pengguna tetap bisa mengganti namanya
+      // di layar hasil analisis.
+      final guessedName = result.productName?.trim() ?? '';
+      final resolvedName = productName?.trim().isNotEmpty == true
+          ? productName!.trim()
+          : (guessedName.isNotEmpty
+                ? guessedName
+                : 'Produk ${state.activeMode.shortLabel}');
+
       final product = await ref
           .read(libraryProvider.notifier)
           .addHistory(
-            name: productName ?? 'Produk ${state.activeMode.shortLabel}',
+            name: resolvedName,
             result: result,
             imagePath: imageFile.path,
           );

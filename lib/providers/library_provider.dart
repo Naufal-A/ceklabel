@@ -6,10 +6,7 @@ import '../models/scan_mode.dart';
 import 'app_providers.dart';
 
 class LibraryState {
-  const LibraryState({
-    this.products = const [],
-    this.compareByMode = const {},
-  });
+  const LibraryState({this.products = const [], this.compareByMode = const {}});
 
   final List<SavedProduct> products;
 
@@ -82,16 +79,24 @@ class LibraryNotifier extends Notifier<LibraryState> {
     await ref.read(storageServiceProvider).saveProducts(updated);
   }
 
+  /// Ganti nama produk yang sudah tersimpan (nama tebakan AI bisa salah).
+  Future<void> renameProduct(String productId, String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return;
+    final updated = state.products
+        .map((p) => p.id == productId ? p.copyWith(name: trimmed) : p)
+        .toList();
+    state = state.copyWith(products: updated);
+    await ref.read(storageServiceProvider).saveProducts(updated);
+  }
+
   Future<void> removeProduct(String productId) async {
     final updated = state.products.where((p) => p.id != productId).toList();
     final updatedCompare = {
       for (final entry in state.compareByMode.entries)
         entry.key: entry.value.where((id) => id != productId).toList(),
     };
-    state = state.copyWith(
-      products: updated,
-      compareByMode: updatedCompare,
-    );
+    state = state.copyWith(products: updated, compareByMode: updatedCompare);
     await ref.read(storageServiceProvider).saveProducts(updated);
   }
 
