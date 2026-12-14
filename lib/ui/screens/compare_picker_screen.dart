@@ -370,7 +370,7 @@ class _ProductOption extends StatelessWidget {
               Icon(
                 selected ? Icons.check_circle : Icons.radio_button_unchecked,
                 size: 20,
-                color: selected ? AppColors.forest : AppColors.ink,
+                color: selected ? AppColors.forestBright : AppColors.ink,
               ),
             ],
           ),

@@ -183,7 +183,7 @@ class WeakScanScreen extends ConsumerWidget {
                                     Icon(
                                       icon,
                                       size: 16,
-                                      color: AppColors.forest,
+                                      color: AppColors.forestBright,
                                     ),
                                     const SizedBox(width: AppSpace.sm),
                                     Expanded(

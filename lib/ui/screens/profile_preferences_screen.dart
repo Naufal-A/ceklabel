@@ -108,7 +108,7 @@ class ProfilePreferencesScreen extends ConsumerWidget {
                                   child: Text(
                                     name.substring(0, 1).toUpperCase(),
                                     style: AppType.titleLg.copyWith(
-                                      color: AppColors.forest,
+                                      color: AppColors.forestBright,
                                     ),
                                   ),
                                 ),

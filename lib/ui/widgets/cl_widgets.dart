@@ -681,13 +681,13 @@ class ClFilterChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (selected) ...[
-              Icon(Icons.check_circle, size: 18, color: AppColors.forest),
+              Icon(Icons.check_circle, size: 18, color: AppColors.forestBright),
               const SizedBox(width: 4),
             ],
             Text(
               label,
               style: AppType.labelMd.copyWith(
-                color: selected ? AppColors.forest : AppColors.ink,
+                color: selected ? AppColors.forestBright : AppColors.ink,
               ),
             ),
           ],
@@ -733,7 +733,7 @@ class ClSwitch extends StatelessWidget {
             width: 20,
             height: 20,
             decoration: BoxDecoration(
-              color: value ? AppColors.forest : AppColors.ink,
+              color: value ? AppColors.forestBright : AppColors.ink,
               shape: BoxShape.circle,
             ),
           ),
@@ -789,7 +789,7 @@ class StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg) = switch (status) {
-      SafetyStatus.aman => (AppColors.sageTint, AppColors.forest),
+      SafetyStatus.aman => (AppColors.sageTint, AppColors.forestDeep),
       SafetyStatus.waspada => (AppColors.cautionTint, AppColors.cautionInk),
       SafetyStatus.hindari => (AppColors.dangerTint, AppColors.dangerInk),
     };

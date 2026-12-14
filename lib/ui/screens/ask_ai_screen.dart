@@ -435,7 +435,7 @@ class _HistoryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = switch (status) {
-      SafetyStatus.aman => AppColors.forest,
+      SafetyStatus.aman => AppColors.forestBright,
       SafetyStatus.waspada => AppColors.caution,
       SafetyStatus.hindari => AppColors.danger,
     };
@@ -577,7 +577,7 @@ class _ThinkingCard extends StatelessWidget {
             height: 14,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: AppColors.forest,
+              color: AppColors.forestBright,
             ),
           ),
           const SizedBox(width: AppSpace.sm),

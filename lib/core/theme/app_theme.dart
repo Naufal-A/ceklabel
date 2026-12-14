@@ -9,7 +9,7 @@ class AppTheme {
   AppTheme._();
 
   // Warna semantik status analisis.
-  static Color get safeColor => AppColors.forest;
+  static Color get safeColor => AppColors.forestBright;
   static Color get cautionColor => AppColors.caution;
   static Color get avoidColor => AppColors.danger;
 
@@ -55,10 +55,17 @@ class AppTheme {
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
       dialogTheme: DialogThemeData(backgroundColor: AppColors.white),
+      // Snackbar bawaannya memakai warna terbalik, jadi di mode gelap
+      // muncul batang terang. Samakan dengan permukaan kartu.
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.white,
+        contentTextStyle: AppType.bodyMd.copyWith(color: AppColors.ink),
+        actionTextColor: AppColors.forestBright,
+      ),
       textSelectionTheme: TextSelectionThemeData(
-        cursorColor: AppColors.forest,
+        cursorColor: AppColors.forestBright,
         selectionColor: AppColors.acidLime,
-        selectionHandleColor: AppColors.forest,
+        selectionHandleColor: AppColors.forestBright,
       ),
       textTheme: TextTheme(
         headlineLarge: AppType.headlineLg,

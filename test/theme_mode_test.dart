@@ -26,7 +26,7 @@ void main() {
     // Palet gelap dipakai saat aplikasi membangun UI.
     AppColors.apply(dark: true);
     expect(AppColors.isDark, isTrue);
-    expect(AppColors.canvas, const Color(0xFF101512));
+    expect(AppColors.canvas, const Color(0xFF0B100D));
 
     AppColors.apply(dark: false);
     expect(AppColors.isDark, isFalse);

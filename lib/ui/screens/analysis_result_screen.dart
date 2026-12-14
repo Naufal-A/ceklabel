@@ -163,7 +163,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
                       ],
                       if (warnings.isNotEmpty) ...[
                         Text(
-                          '${theme.sectionTitle} (${warnings.length})',
+                          'Bahan Perlu Diperhatikan (${warnings.length})',
                           style: AppType.titleMd,
                         ),
                         const SizedBox(height: AppSpace.md),
@@ -260,7 +260,7 @@ class _StatusTheme {
       SafetyStatus.waspada => _StatusTheme(
         surface: AppColors.cautionTint,
         pillBg: AppColors.caution,
-        pillFg: AppColors.onAccent,
+        pillFg: AppColors.onBright,
         ink: AppColors.cautionInk,
         border: AppColors.caution,
         icon: Icons.warning,
@@ -269,7 +269,7 @@ class _StatusTheme {
       SafetyStatus.hindari => _StatusTheme(
         surface: AppColors.dangerTint,
         pillBg: AppColors.danger,
-        pillFg: AppColors.onAccent,
+        pillFg: AppColors.onBright,
         ink: AppColors.dangerInk,
         border: AppColors.danger,
         icon: Icons.error,
@@ -663,7 +663,11 @@ class _SafeAccordionState extends State<_SafeAccordion> {
                 padding: const EdgeInsets.all(AppSpace.lg),
                 child: Row(
                   children: [
-                    Icon(Icons.check_circle, size: 16, color: AppColors.forest),
+                    Icon(
+                      Icons.check_circle,
+                      size: 16,
+                      color: AppColors.forestBright,
+                    ),
                     const SizedBox(width: AppSpace.sm),
                     Expanded(
                       child: Text(

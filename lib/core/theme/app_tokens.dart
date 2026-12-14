@@ -18,7 +18,12 @@ class AppColors {
   static Color ink = const Color(0xFF1F2421); // dark-slate
   static Color inkMuted = const Color(0xFF646A66);
 
+  /// Isi permukaan hijau: tombol, pill aktif, track switch.
   static Color forest = const Color(0xFF1B4332); // safe-emerald / primary
+
+  /// Hijau untuk teks, ikon, dan garis di atas latar gelap.
+  static Color forestBright = const Color(0xFF1B4332);
+
   static Color forestDeep = const Color(0xFF133023);
   static Color sageTint = const Color(0xFFE6F2EB);
   static Color sageBorder = const Color(0xFF9AC4AD);
@@ -27,8 +32,11 @@ class AppColors {
   /// Permukaan kartu. Namanya "white" karena di tema terang memang putih.
   static Color white = const Color(0xFFFFFFFF);
 
-  /// Teks dan ikon di atas warna aksen (tombol hijau, pill status).
+  /// Teks dan ikon di atas permukaan hijau gelap.
   static Color onAccent = const Color(0xFFFFFFFF);
+
+  /// Teks dan ikon di atas isi yang terang (pill kuning/merah).
+  static Color onBright = const Color(0xFFFFFFFF);
 
   static Color hairline = const Color(0xFFE5DFD5);
   static Color hairlineSoft = const Color(0xFFD6CFC3);
@@ -55,22 +63,24 @@ class AppColors {
   static void apply({required bool dark}) {
     _dark = dark;
     if (dark) {
-      canvas = const Color(0xFF101512);
-      canvasWash = const Color(0xFF16241D);
-      canvasWashSoft = const Color(0xFF1A2B22);
-      ink = const Color(0xFFEDF2EE);
-      inkMuted = const Color(0xFF9AA7A0);
-      forest = const Color(0xFF2F6B50);
+      canvas = const Color(0xFF0B100D);
+      canvasWash = const Color(0xFF13211A);
+      canvasWashSoft = const Color(0xFF17281F);
+      ink = const Color(0xFFE9EFEA);
+      inkMuted = const Color(0xFF9FB0A6);
+      forest = const Color(0xFF275C43);
+      forestBright = const Color(0xFF7EC69E);
       forestDeep = const Color(0xFFA9D6BE);
-      sageTint = const Color(0xFF1B3027);
+      sageTint = const Color(0xFF193026);
       sageBorder = const Color(0xFF3E6B54);
-      acidLime = const Color(0xFF26402F);
-      white = const Color(0xFF19201C);
-      onAccent = const Color(0xFF0F1512);
-      hairline = const Color(0xFF2C3630);
-      hairlineSoft = const Color(0xFF3A463F);
-      linen = const Color(0xFF161D19);
-      linenLow = const Color(0xFF1A211D);
+      acidLime = const Color(0xFF23402F);
+      white = const Color(0xFF1E2823);
+      onAccent = const Color(0xFFEAF3EE);
+      onBright = const Color(0xFF0B100D);
+      hairline = const Color(0xFF3A463F);
+      hairlineSoft = const Color(0xFF4A574F);
+      linen = const Color(0xFF141B17);
+      linenLow = const Color(0xFF17201B);
       terracotta = const Color(0xFFE08A6E);
       terracottaTint = const Color(0xFF3A211A);
       terracottaInk = const Color(0xFFF3C4B4);
@@ -80,8 +90,9 @@ class AppColors {
       danger = const Color(0xFFE06A5F);
       dangerTint = const Color(0xFF3A1D1B);
       dangerInk = const Color(0xFFF3B8B3);
-      shadowTint = const Color(0x66000000);
-      shadowTintStrong = const Color(0x88000000);
+      // Bayangan hitam tak terlihat di latar gelap, jadi pakai pendar hijau.
+      shadowTint = const Color(0x142F6B50);
+      shadowTintStrong = const Color(0x1F2F6B50);
     } else {
       canvas = const Color(0xFFFAF7F2);
       canvasWash = const Color(0xFFE4EFE8);
@@ -89,12 +100,14 @@ class AppColors {
       ink = const Color(0xFF1F2421);
       inkMuted = const Color(0xFF646A66);
       forest = const Color(0xFF1B4332);
+      forestBright = const Color(0xFF1B4332);
       forestDeep = const Color(0xFF133023);
       sageTint = const Color(0xFFE6F2EB);
       sageBorder = const Color(0xFF9AC4AD);
       acidLime = const Color(0xFFD8EFE2);
       white = const Color(0xFFFFFFFF);
       onAccent = const Color(0xFFFFFFFF);
+      onBright = const Color(0xFFFFFFFF);
       hairline = const Color(0xFFE5DFD5);
       hairlineSoft = const Color(0xFFD6CFC3);
       linen = const Color(0xFFF2EDE4);

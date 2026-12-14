@@ -155,7 +155,7 @@ class _SlotCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isSafe = product?.result.status == SafetyStatus.aman;
     final (pillBg, pillFg) = switch (product?.result.status) {
-      SafetyStatus.aman => (AppColors.white, AppColors.forest),
+      SafetyStatus.aman => (AppColors.white, AppColors.forestBright),
       SafetyStatus.waspada => (AppColors.cautionTint, AppColors.cautionInk),
       SafetyStatus.hindari => (AppColors.dangerTint, AppColors.dangerInk),
       null => (AppColors.canvas, AppColors.inkMuted),
@@ -202,14 +202,14 @@ class _SlotCard extends StatelessWidget {
                             Icon(
                               Icons.swap_horiz,
                               size: 14,
-                              color: AppColors.forest,
+                              color: AppColors.forestBright,
                             ),
                             const SizedBox(width: AppSpace.xs),
                             Text(
                               product == null ? 'Pilih' : 'Ganti',
                               style: AppType.labelMd.copyWith(
                                 fontSize: 12,
-                                color: AppColors.forest,
+                                color: AppColors.forestBright,
                               ),
                             ),
                           ],

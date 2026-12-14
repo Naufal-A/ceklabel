@@ -141,7 +141,7 @@ class HomeScreen extends ConsumerWidget {
             child: ColoredBox(
               color: AppColors.canvas.withValues(alpha: 0.4),
               child: Center(
-                child: CircularProgressIndicator(color: AppColors.forest),
+                child: CircularProgressIndicator(color: AppColors.forestBright),
               ),
             ),
           ),
@@ -297,7 +297,11 @@ class _ViewfinderCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(Icons.document_scanner, size: 18, color: AppColors.forest),
+                Icon(
+                  Icons.document_scanner,
+                  size: 18,
+                  color: AppColors.forestBright,
+                ),
                 const SizedBox(width: AppSpace.sm),
                 Expanded(
                   child: Text(
@@ -353,17 +357,17 @@ class _Corner extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(
           top: top
-              ? BorderSide(color: AppColors.forest, width: 4)
+              ? BorderSide(color: AppColors.forestBright, width: 4)
               : BorderSide.none,
           bottom: top
               ? BorderSide.none
-              : BorderSide(color: AppColors.forest, width: 4),
+              : BorderSide(color: AppColors.forestBright, width: 4),
           left: left
-              ? BorderSide(color: AppColors.forest, width: 4)
+              ? BorderSide(color: AppColors.forestBright, width: 4)
               : BorderSide.none,
           right: left
               ? BorderSide.none
-              : BorderSide(color: AppColors.forest, width: 4),
+              : BorderSide(color: AppColors.forestBright, width: 4),
         ),
         borderRadius: BorderRadius.only(
           topLeft: top && left ? AppRadius.sm : Radius.zero,
