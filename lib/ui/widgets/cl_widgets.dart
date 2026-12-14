@@ -808,53 +808,82 @@ class AppBottomNav extends StatelessWidget {
         top: 8,
         bottom: 8 + MediaQuery.paddingOf(context).bottom,
       ),
-      child: Row(
-        children: List.generate(_items.length, (i) {
-          final active = i == index;
-          final (icon, label) = _items[i];
-          return Expanded(
-            child: Semantics(
-              button: true,
-              selected: active,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => onChanged(i),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 44),
-                  margin: const EdgeInsets.symmetric(horizontal: 2),
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  decoration: BoxDecoration(
-                    color: active ? AppColors.acidLime : Colors.transparent,
-                    borderRadius: AppRadius.allBase,
-                    border: Border.all(
-                      color: active ? AppColors.hairline : Colors.transparent,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final slotWidth = constraints.maxWidth / _items.length;
+          final duration = clMotion(
+            context,
+            const Duration(milliseconds: 260),
+          );
+          const curve = Cubic(0.2, 0, 0, 1);
+          return Stack(
+            children: [
+              // Penanda tab aktif yang meluncur ke tombol yang ditekan.
+              AnimatedAlign(
+                duration: duration,
+                curve: curve,
+                alignment: Alignment(_alignmentX, 0),
+                child: SizedBox(
+                  width: slotWidth,
+                  height: 48,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: AppColors.acidLime,
+                        borderRadius: AppRadius.allBase,
+                        border: Border.all(color: AppColors.hairline),
+                        boxShadow: AppShadows.chip,
+                      ),
                     ),
-                    boxShadow: active ? AppShadows.chip : null,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        icon,
-                        size: 20,
-                        color: active ? AppColors.ink : AppColors.inkMuted,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        label,
-                        style: AppType.monoSm.copyWith(
-                          color: active ? AppColors.ink : AppColors.inkMuted,
-                        ),
-                      ),
-                    ],
                   ),
                 ),
               ),
-            ),
+              Row(
+                children: List.generate(_items.length, (i) {
+                  final active = i == index;
+                  final (icon, label) = _items[i];
+                  final color = active ? AppColors.ink : AppColors.inkMuted;
+                  return Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: active,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => onChanged(i),
+                        child: Container(
+                          height: 48,
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(icon, size: 20, color: color),
+                              const SizedBox(height: 4),
+                              AnimatedDefaultTextStyle(
+                                duration: duration,
+                                curve: curve,
+                                style: AppType.monoSm.copyWith(color: color),
+                                child: Text(label),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ],
           );
-        }),
+        },
       ),
     );
+  }
+
+  /// Posisi horizontal penanda aktif: -1 kiri, 0 tengah, 1 kanan.
+  double get _alignmentX {
+    if (_items.length < 2) return 0;
+    return 2 * index / (_items.length - 1) - 1;
   }
 }
 
