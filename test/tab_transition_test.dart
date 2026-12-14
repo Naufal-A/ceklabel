@@ -6,10 +6,7 @@ import 'package:ceklabel/ui/widgets/cl_widgets.dart';
 Widget _host({required bool reduceMotion, required Widget child}) {
   return MediaQuery(
     data: MediaQueryData(disableAnimations: reduceMotion),
-    child: Directionality(
-      textDirection: TextDirection.ltr,
-      child: child,
-    ),
+    child: Directionality(textDirection: TextDirection.ltr, child: child),
   );
 }
 
@@ -44,9 +41,7 @@ void main() {
             update = setState;
             return SizedBox(
               width: 300,
-              child: ClTabSwitcher(
-                child: Text(label, key: ValueKey(label)),
-              ),
+              child: ClTabSwitcher(child: Text(label, key: ValueKey(label))),
             );
           },
         ),

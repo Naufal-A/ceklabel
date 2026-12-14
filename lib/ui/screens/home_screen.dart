@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_tokens.dart';
 import '../../models/analysis_result.dart';
+import '../../providers/appearance_provider.dart';
 import '../../models/scan_mode.dart';
 import '../../models/user_profile.dart';
 import '../../providers/library_provider.dart';
@@ -33,6 +34,9 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Warna diambil dari palet global, jadi layar ini harus ikut dibangun
+    // ulang saat tema berubah.
+    ref.watch(darkModeProvider);
     final scan = ref.watch(scanProvider);
     final profile = ref.watch(profileProvider);
     final library = ref.watch(libraryProvider);
@@ -135,7 +139,7 @@ class HomeScreen extends ConsumerWidget {
         if (scan.isLoading)
           Positioned.fill(
             child: ColoredBox(
-              color: Color(0x66FAF7F2),
+              color: AppColors.canvas.withValues(alpha: 0.4),
               child: Center(
                 child: CircularProgressIndicator(color: AppColors.forest),
               ),

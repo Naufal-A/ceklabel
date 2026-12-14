@@ -22,7 +22,10 @@ class GeminiClient {
   }) async {
     final apiKey = EnvConfig.geminiApiKey;
     if (apiKey.isEmpty) {
-      throw AiProviderException('Gemini', 'GEMINI_API_KEY belum dikonfigurasi.');
+      throw AiProviderException(
+        'Gemini',
+        'GEMINI_API_KEY belum dikonfigurasi.',
+      );
     }
 
     final body = <String, dynamic>{
@@ -56,7 +59,10 @@ class GeminiClient {
   }) async {
     final apiKey = EnvConfig.geminiApiKey;
     if (apiKey.isEmpty) {
-      throw AiProviderException('Gemini', 'GEMINI_API_KEY belum dikonfigurasi.');
+      throw AiProviderException(
+        'Gemini',
+        'GEMINI_API_KEY belum dikonfigurasi.',
+      );
     }
 
     final bytes = await imageFile.readAsBytes();
@@ -74,10 +80,7 @@ class GeminiClient {
           'parts': [
             {'text': userPrompt},
             {
-              'inlineData': {
-                'mimeType': 'image/jpeg',
-                'data': base64Image,
-              },
+              'inlineData': {'mimeType': 'image/jpeg', 'data': base64Image},
             },
           ],
         },

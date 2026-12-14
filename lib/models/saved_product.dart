@@ -59,14 +59,14 @@ class SavedProduct {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'mode': mode.key,
-        'result': result.toJson(),
-        'savedAt': savedAt.toIso8601String(),
-        'category': category.key,
-        if (imagePath != null) 'imagePath': imagePath,
-      };
+    'id': id,
+    'name': name,
+    'mode': mode.key,
+    'result': result.toJson(),
+    'savedAt': savedAt.toIso8601String(),
+    'category': category.key,
+    if (imagePath != null) 'imagePath': imagePath,
+  };
 
   factory SavedProduct.fromJson(Map<String, dynamic> json) {
     final mode = ScanMode.fromKey((json['mode'] ?? 'food').toString());
@@ -78,7 +78,8 @@ class SavedProduct {
         Map<String, dynamic>.from(json['result'] as Map),
         mode: mode,
       ),
-      savedAt: DateTime.tryParse((json['savedAt'] ?? '').toString()) ??
+      savedAt:
+          DateTime.tryParse((json['savedAt'] ?? '').toString()) ??
           DateTime.now(),
       category: BookmarkCategory.fromKey((json['category'] ?? '').toString()),
       imagePath: json['imagePath']?.toString(),

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../models/analysis_result.dart';
 import '../../models/saved_product.dart';
+import '../../providers/appearance_provider.dart';
 import '../../providers/library_provider.dart';
 import '../widgets/cl_widgets.dart';
 import 'analysis_result_screen.dart';
@@ -42,6 +43,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(darkModeProvider);
     final library = ref.watch(libraryProvider);
     final safe = library.safeProducts;
     final avoid = library.avoidProducts;

@@ -1,12 +1,14 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_tokens.dart';
+import '../../providers/appearance_provider.dart';
 import '../widgets/cl_widgets.dart';
 import 'ask_ai_screen.dart';
 
 /// Layar T05 — label kurang jelas. Ditampilkan saat foto gagal dianalisis
 /// agar pengguna mendapat panduan foto ulang, bukan pesan galat mentah.
-class WeakScanScreen extends StatelessWidget {
+class WeakScanScreen extends ConsumerWidget {
   const WeakScanScreen({
     super.key,
     required this.onRetake,
@@ -32,7 +34,8 @@ class WeakScanScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(darkModeProvider);
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: AppCanvas(

@@ -27,7 +27,9 @@ class JsonParser {
       }
     }
 
-    throw const FormatException('Respons AI tidak mengandung objek JSON valid.');
+    throw const FormatException(
+      'Respons AI tidak mengandung objek JSON valid.',
+    );
   }
 
   static String stripCodeFences(String text) {

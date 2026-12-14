@@ -39,7 +39,10 @@ class AppCanvas extends StatelessWidget {
                     center: Alignment(0, -1.05),
                     radius: 1.0,
                     stops: [0, 0.62],
-                    colors: [AppColors.canvasWashSoft, Color(0x00FAF7F2)],
+                    colors: [
+                      AppColors.canvasWashSoft,
+                      AppColors.canvas.withValues(alpha: 0),
+                    ],
                   ),
                 ),
               ),

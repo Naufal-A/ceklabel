@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_tokens.dart';
+import '../../providers/appearance_provider.dart';
 import '../../providers/profile_provider.dart';
 import '../screens/compare_screen.dart';
 import '../screens/home_screen.dart';
@@ -11,14 +12,14 @@ import '../widgets/cl_widgets.dart';
 
 /// Shell navigasi utama: Scan, Bandingkan, Tersimpan.
 /// Pindah tab dengan geser kiri/kanan, seperti Instagram.
-class AppShell extends StatefulWidget {
+class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key});
 
   @override
-  State<AppShell> createState() => _AppShellState();
+  ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends ConsumerState<AppShell> {
   final PageController _controller = PageController();
   int _index = 0;
 
@@ -41,6 +42,7 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(darkModeProvider);
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: AppCanvas(

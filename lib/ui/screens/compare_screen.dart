@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_tokens.dart';
+import '../../providers/appearance_provider.dart';
 import '../../models/analysis_result.dart';
 import '../../models/saved_product.dart';
 import '../../models/scan_mode.dart';
@@ -38,6 +39,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(darkModeProvider);
     final library = ref.watch(libraryProvider);
     final selection = library.compareSelectionFor(_mode);
     final first = selection.isNotEmpty ? selection[0] : null;

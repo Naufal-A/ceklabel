@@ -35,7 +35,10 @@ void main() {
       expect(result.skor, 78);
       expect(result.peringatan, hasLength(1));
       expect(result.peringatan.first.bahan, 'Fragrance (Parfum)');
-      expect(result.bahanAman, containsAll(['Aqua', 'Glycerin', 'Niacinamide']));
+      expect(
+        result.bahanAman,
+        containsAll(['Aqua', 'Glycerin', 'Niacinamide']),
+      );
     });
 
     test('extracts JSON object when wrapped with conversational text', () {
@@ -51,7 +54,9 @@ void main() {
 
   group('TextNormalizer & CacheKey', () {
     test('normalizes whitespace and produces distinct keys per profile', () {
-      final clean = TextNormalizer.cleanOcrText('Aqua,   Glycerin,\r\n\r\nNiacinamide  ');
+      final clean = TextNormalizer.cleanOcrText(
+        'Aqua,   Glycerin,\r\n\r\nNiacinamide  ',
+      );
       expect(clean, 'Aqua, Glycerin,\nNiacinamide');
 
       final k1 = TextNormalizer.buildCacheKey(
@@ -71,10 +76,11 @@ void main() {
   group('OcrService Blacklist Matcher', () {
     test('matches exact ingredients case-insensitively without partial false positives', () {
       const text = 'Komposisi: Air, Gula, Kacang Tanah, Ekstrak Malt, Pewarna.';
-      final matches = OcrService.findBlacklistMatches(
-        text,
-        ['kacang tanah', 'paracetamol', 'gula'],
-      );
+      final matches = OcrService.findBlacklistMatches(text, [
+        'kacang tanah',
+        'paracetamol',
+        'gula',
+      ]);
 
       expect(matches, containsAll(['kacang tanah', 'gula']));
       expect(matches, isNot(contains('paracetamol')));

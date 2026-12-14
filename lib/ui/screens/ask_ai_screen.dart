@@ -5,6 +5,7 @@ import '../../core/theme/app_tokens.dart';
 import '../../models/analysis_result.dart';
 import '../../models/scan_mode.dart';
 import '../../models/user_profile.dart';
+import '../../providers/appearance_provider.dart';
 import '../../providers/library_provider.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/scan_provider.dart';
@@ -77,6 +78,7 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(darkModeProvider);
     final scan = ref.watch(scanProvider);
     final library = ref.watch(libraryProvider);
     final profile = ref.watch(profileProvider);

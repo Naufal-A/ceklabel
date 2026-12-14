@@ -44,7 +44,8 @@ enum ScanMode {
   final List<String> defaultFollowUps;
 
   /// Label pendek untuk pill badge ("Obat Ringan", bukan "Obat").
-  String get badgeLabel => this == ScanMode.medicine ? 'Obat Ringan' : shortLabel;
+  String get badgeLabel =>
+      this == ScanMode.medicine ? 'Obat Ringan' : shortLabel;
 
   static ScanMode fromKey(String key) {
     return ScanMode.values.firstWhere(

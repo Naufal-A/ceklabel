@@ -8,11 +8,9 @@ import 'package:path_provider/path_provider.dart';
 /// Mengelola pengambilan gambar (kamera/galeri), cropping area label,
 /// dan kompresi otomatis (max 1024px, JPEG 75%).
 class ImageService {
-  ImageService({
-    ImagePicker? picker,
-    ImageCropper? cropper,
-  })  : _picker = picker ?? ImagePicker(),
-        _cropper = cropper ?? ImageCropper();
+  ImageService({ImagePicker? picker, ImageCropper? cropper})
+    : _picker = picker ?? ImagePicker(),
+      _cropper = cropper ?? ImageCropper();
 
   final ImagePicker _picker;
   final ImageCropper _cropper;

@@ -31,7 +31,9 @@ class ScanPipelineService {
     required UserProfile profile,
     bool forceVision = false,
   }) async {
-    final compressedFile = await _imageService.compressForAnalysis(rawImageFile);
+    final compressedFile = await _imageService.compressForAnalysis(
+      rawImageFile,
+    );
     final profileSignature = profile.signatureForMode(mode);
 
     // Jalur 2 langsung aktif jika user memilih "Cek Tabel Gizi" (forceVision)

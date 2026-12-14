@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../models/analysis_result.dart';
 import '../../models/saved_product.dart';
+import '../../providers/appearance_provider.dart';
 import '../../providers/library_provider.dart';
 import '../widgets/cl_widgets.dart';
 import 'ask_ai_screen.dart';
@@ -85,6 +86,7 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(darkModeProvider);
     final result = widget.result;
     final theme = _StatusTheme.of(result.status);
     final warnings = result.peringatan;

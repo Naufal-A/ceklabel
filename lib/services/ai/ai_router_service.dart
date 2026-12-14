@@ -12,11 +12,9 @@ import 'groq_client.dart';
 /// Mengatur eksekusi Jalur 1 (OCR -> Text AI) dan Jalur 2 (Vision AI)
 /// beserta mekanisme fallback otomatis antar provider gratis.
 class AiRouterService {
-  AiRouterService({
-    GroqClient? groqClient,
-    GeminiClient? geminiClient,
-  })  : _groq = groqClient ?? GroqClient(),
-        _gemini = geminiClient ?? GeminiClient();
+  AiRouterService({GroqClient? groqClient, GeminiClient? geminiClient})
+    : _groq = groqClient ?? GroqClient(),
+      _gemini = geminiClient ?? GeminiClient();
 
   final GroqClient _groq;
   final GeminiClient _gemini;

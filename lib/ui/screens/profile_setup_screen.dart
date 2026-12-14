@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_tokens.dart';
+import '../../providers/appearance_provider.dart';
 import '../../models/user_profile.dart';
 import '../../providers/profile_provider.dart';
 import '../widgets/cl_widgets.dart';
@@ -115,6 +116,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(darkModeProvider);
     assert(_loaded);
     return Scaffold(
       backgroundColor: AppColors.canvas,
