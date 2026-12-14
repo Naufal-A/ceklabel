@@ -108,6 +108,43 @@ class ClTabSwitcher extends StatelessWidget {
   }
 }
 
+/// Penanda geser bersama untuk tab: satu kotak yang meluncur ke slot aktif.
+/// Letakkan sebagai `Positioned.fill` di dalam `Stack` bar tab, di bawah
+/// label, supaya tingginya mengikuti bar. Berhenti bergerak saat
+/// "kurangi gerak" aktif.
+class ClSlidingMarker extends StatelessWidget {
+  const ClSlidingMarker({
+    super.key,
+    required this.count,
+    required this.index,
+    required this.decoration,
+    this.slotPadding = EdgeInsets.zero,
+  });
+
+  final int count;
+  final int index;
+  final Decoration decoration;
+  final EdgeInsets slotPadding;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: AnimatedAlign(
+        duration: clMotion(context, const Duration(milliseconds: 260)),
+        curve: const Cubic(0.2, 0, 0, 1),
+        alignment: Alignment(count < 2 ? 0 : 2 * index / (count - 1) - 1, 0),
+        child: FractionallySizedBox(
+          widthFactor: 1 / count,
+          child: Padding(
+            padding: slotPadding,
+            child: SizedBox.expand(child: DecoratedBox(decoration: decoration)),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Efek tekan "stamp": konten bergeser 2px dan shadow hilang (100ms).
 class _StampPress extends StatefulWidget {
   const _StampPress({required this.child, this.onTap, this.semanticLabel});
@@ -515,12 +552,6 @@ class ClSegmentedTabs extends StatelessWidget {
   final double fontSize;
   final String? semanticLabel;
 
-  /// Posisi horizontal pill aktif: -1 kiri, 0 tengah, 1 kanan.
-  double get _alignmentX {
-    if (labels.length < 2) return 0;
-    return 2 * index / (labels.length - 1) - 1;
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -530,27 +561,21 @@ class ClSegmentedTabs extends StatelessWidget {
         borderRadius: AppRadius.pill,
         border: Border.all(color: AppColors.hairline),
       ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final slotWidth = constraints.maxWidth / labels.length;
-          return Stack(
-            children: [
-              // Pill aktif yang meluncur ke slot baru.
-              AnimatedAlign(
-                duration: clMotion(context, const Duration(milliseconds: 260)),
-                curve: const Cubic(0.2, 0, 0, 1),
-                alignment: Alignment(_alignmentX, 0),
-                child: Container(
-                  width: slotWidth,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: AppColors.acidLime,
-                    borderRadius: AppRadius.pill,
-                    border: Border.all(color: AppColors.hairline),
-                    boxShadow: AppShadows.chip,
-                  ),
-                ),
+      child: Stack(
+        children: [
+          // Pill aktif yang meluncur ke slot baru.
+          Positioned.fill(
+            child: ClSlidingMarker(
+              count: labels.length,
+              index: index,
+              decoration: BoxDecoration(
+                color: AppColors.acidLime,
+                borderRadius: AppRadius.pill,
+                border: Border.all(color: AppColors.hairline),
+                boxShadow: AppShadows.chip,
               ),
+            ),
+          ),
               Row(
                 children: List.generate(labels.length, (i) {
                   final active = i == index;
@@ -587,9 +612,7 @@ class ClSegmentedTabs extends StatelessWidget {
                   );
                 }),
               ),
-            ],
-          );
-        },
+        ],
       ),
     );
   }
@@ -810,7 +833,6 @@ class AppBottomNav extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final slotWidth = constraints.maxWidth / _items.length;
           final duration = clMotion(
             context,
             const Duration(milliseconds: 260),
@@ -819,23 +841,16 @@ class AppBottomNav extends StatelessWidget {
           return Stack(
             children: [
               // Penanda tab aktif yang meluncur ke tombol yang ditekan.
-              AnimatedAlign(
-                duration: duration,
-                curve: curve,
-                alignment: Alignment(_alignmentX, 0),
-                child: SizedBox(
-                  width: slotWidth,
-                  height: 48,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppColors.acidLime,
-                        borderRadius: AppRadius.allBase,
-                        border: Border.all(color: AppColors.hairline),
-                        boxShadow: AppShadows.chip,
-                      ),
-                    ),
+              Positioned.fill(
+                child: ClSlidingMarker(
+                  count: _items.length,
+                  index: index,
+                  slotPadding: const EdgeInsets.symmetric(horizontal: 2),
+                  decoration: BoxDecoration(
+                    color: AppColors.acidLime,
+                    borderRadius: AppRadius.allBase,
+                    border: Border.all(color: AppColors.hairline),
+                    boxShadow: AppShadows.chip,
                   ),
                 ),
               ),
@@ -878,12 +893,6 @@ class AppBottomNav extends StatelessWidget {
         },
       ),
     );
-  }
-
-  /// Posisi horizontal penanda aktif: -1 kiri, 0 tengah, 1 kanan.
-  double get _alignmentX {
-    if (_items.length < 2) return 0;
-    return 2 * index / (_items.length - 1) - 1;
   }
 }
 
