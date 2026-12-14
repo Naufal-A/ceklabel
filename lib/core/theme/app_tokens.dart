@@ -3,42 +3,115 @@ import 'package:material_ui/material_ui.dart';
 /// Token desain CekLabel "Botanical Editorial".
 /// Diambil langsung dari ceklabel_design_system.md agar UI Flutter
 /// identik dengan hasil Google Stitch.
+///
+/// Nilai warna bisa berganti siang/malam lewat [AppColors.apply]. Karena itu
+/// warnanya bukan `const`; pakai `AppColors.x` tanpa kata `const`.
 class AppColors {
   AppColors._();
 
-  static const Color canvas = Color(0xFFFAF7F2); // off-white linen
-  static const Color canvasWash = Color(0xFFE4EFE8); // sage ambient wash
-  static const Color canvasWashSoft = Color(0xFFEBF4EE); // wash lebih lembut
-  static const Color ink = Color(0xFF1F2421); // dark-slate
-  static const Color inkMuted = Color(0xFF646A66);
+  static bool _dark = false;
+  static bool get isDark => _dark;
 
-  static const Color forest = Color(0xFF1B4332); // safe-emerald / primary
-  static const Color forestDeep = Color(0xFF133023);
-  static const Color sageTint = Color(0xFFE6F2EB);
-  static const Color sageBorder = Color(0xFF9AC4AD);
-  static const Color acidLime = Color(0xFFD8EFE2); // acid-lime
+  static Color canvas = const Color(0xFFFAF7F2); // off-white linen
+  static Color canvasWash = const Color(0xFFE4EFE8); // sage ambient wash
+  static Color canvasWashSoft = const Color(0xFFEBF4EE); // wash lebih lembut
+  static Color ink = const Color(0xFF1F2421); // dark-slate
+  static Color inkMuted = const Color(0xFF646A66);
 
-  static const Color white = Color(0xFFFFFFFF);
-  static const Color hairline = Color(0xFFE5DFD5);
-  static const Color hairlineSoft = Color(0xFFD6CFC3);
-  static const Color linen = Color(0xFFF2EDE4);
-  static const Color linenLow = Color(0xFFF7F3EC);
+  static Color forest = const Color(0xFF1B4332); // safe-emerald / primary
+  static Color forestDeep = const Color(0xFF133023);
+  static Color sageTint = const Color(0xFFE6F2EB);
+  static Color sageBorder = const Color(0xFF9AC4AD);
+  static Color acidLime = const Color(0xFFD8EFE2); // acid-lime
 
-  static const Color terracotta = Color(0xFFAC462A);
-  static const Color terracottaTint = Color(0xFFFCECE7);
-  static const Color terracottaInk = Color(0xFF5C1E0E);
+  /// Permukaan kartu. Namanya "white" karena di tema terang memang putih.
+  static Color white = const Color(0xFFFFFFFF);
 
-  static const Color caution = Color(0xFFB45309);
-  static const Color cautionTint = Color(0xFFFEF3C7);
-  static const Color cautionInk = Color(0xFF451A03);
+  /// Teks dan ikon di atas warna aksen (tombol hijau, pill status).
+  static Color onAccent = const Color(0xFFFFFFFF);
 
-  static const Color danger = Color(0xFFB91C1C);
-  static const Color dangerTint = Color(0xFFFEE2E2);
-  static const Color dangerInk = Color(0xFF450A0A);
+  static Color hairline = const Color(0xFFE5DFD5);
+  static Color hairlineSoft = const Color(0xFFD6CFC3);
+  static Color linen = const Color(0xFFF2EDE4);
+  static Color linenLow = const Color(0xFFF7F3EC);
+
+  static Color terracotta = const Color(0xFFAC462A);
+  static Color terracottaTint = const Color(0xFFFCECE7);
+  static Color terracottaInk = const Color(0xFF5C1E0E);
+
+  static Color caution = const Color(0xFFB45309);
+  static Color cautionTint = const Color(0xFFFEF3C7);
+  static Color cautionInk = const Color(0xFF451A03);
+
+  static Color danger = const Color(0xFFB91C1C);
+  static Color dangerTint = const Color(0xFFFEE2E2);
+  static Color dangerInk = const Color(0xFF450A0A);
 
   /// Shadow diletakkan hanya di kartu, chip, dan tombol sesuai design system.
-  static const Color shadowTint = Color(0x0F1B4332); // 6%
-  static const Color shadowTintStrong = Color(0x141B4332); // 8%
+  static Color shadowTint = const Color(0x0F1B4332); // 6%
+  static Color shadowTintStrong = const Color(0x141B4332); // 8%
+
+  /// Pilih palet terang atau gelap. Panggil sebelum membangun UI.
+  static void apply({required bool dark}) {
+    _dark = dark;
+    if (dark) {
+      canvas = const Color(0xFF101512);
+      canvasWash = const Color(0xFF16241D);
+      canvasWashSoft = const Color(0xFF1A2B22);
+      ink = const Color(0xFFEDF2EE);
+      inkMuted = const Color(0xFF9AA7A0);
+      forest = const Color(0xFF2F6B50);
+      forestDeep = const Color(0xFFA9D6BE);
+      sageTint = const Color(0xFF1B3027);
+      sageBorder = const Color(0xFF3E6B54);
+      acidLime = const Color(0xFF26402F);
+      white = const Color(0xFF19201C);
+      onAccent = const Color(0xFF0F1512);
+      hairline = const Color(0xFF2C3630);
+      hairlineSoft = const Color(0xFF3A463F);
+      linen = const Color(0xFF161D19);
+      linenLow = const Color(0xFF1A211D);
+      terracotta = const Color(0xFFE08A6E);
+      terracottaTint = const Color(0xFF3A211A);
+      terracottaInk = const Color(0xFFF3C4B4);
+      caution = const Color(0xFFD99A2B);
+      cautionTint = const Color(0xFF3A2C14);
+      cautionInk = const Color(0xFFF5D9A5);
+      danger = const Color(0xFFE06A5F);
+      dangerTint = const Color(0xFF3A1D1B);
+      dangerInk = const Color(0xFFF3B8B3);
+      shadowTint = const Color(0x66000000);
+      shadowTintStrong = const Color(0x88000000);
+    } else {
+      canvas = const Color(0xFFFAF7F2);
+      canvasWash = const Color(0xFFE4EFE8);
+      canvasWashSoft = const Color(0xFFEBF4EE);
+      ink = const Color(0xFF1F2421);
+      inkMuted = const Color(0xFF646A66);
+      forest = const Color(0xFF1B4332);
+      forestDeep = const Color(0xFF133023);
+      sageTint = const Color(0xFFE6F2EB);
+      sageBorder = const Color(0xFF9AC4AD);
+      acidLime = const Color(0xFFD8EFE2);
+      white = const Color(0xFFFFFFFF);
+      onAccent = const Color(0xFFFFFFFF);
+      hairline = const Color(0xFFE5DFD5);
+      hairlineSoft = const Color(0xFFD6CFC3);
+      linen = const Color(0xFFF2EDE4);
+      linenLow = const Color(0xFFF7F3EC);
+      terracotta = const Color(0xFFAC462A);
+      terracottaTint = const Color(0xFFFCECE7);
+      terracottaInk = const Color(0xFF5C1E0E);
+      caution = const Color(0xFFB45309);
+      cautionTint = const Color(0xFFFEF3C7);
+      cautionInk = const Color(0xFF451A03);
+      danger = const Color(0xFFB91C1C);
+      dangerTint = const Color(0xFFFEE2E2);
+      dangerInk = const Color(0xFF450A0A);
+      shadowTint = const Color(0x0F1B4332);
+      shadowTintStrong = const Color(0x141B4332);
+    }
+  }
 }
 
 class AppSpace {
@@ -73,25 +146,26 @@ class AppRadius {
 class AppShadows {
   AppShadows._();
 
-  static const List<BoxShadow> card = [
+  static List<BoxShadow> get card => [
     BoxShadow(
       color: AppColors.shadowTint,
-      offset: Offset(0, 4),
+      offset: const Offset(0, 4),
       blurRadius: 20,
       spreadRadius: -2,
     ),
   ];
 
-  static const List<BoxShadow> chip = [
+  static List<BoxShadow> get chip => [
     BoxShadow(
       color: AppColors.shadowTintStrong,
-      offset: Offset(0, 2),
+      offset: const Offset(0, 2),
       blurRadius: 8,
     ),
   ];
 }
 
 /// Skala tipografi dari design system (px → logical).
+/// Gaya dibuat ulang tiap akses supaya warnanya ikut tema aktif.
 class AppType {
   AppType._();
 
@@ -99,7 +173,7 @@ class AppType {
   static const String body = 'PlusJakartaSans';
   static const String mono = 'JetBrainsMono';
 
-  static const TextStyle headlineLg = TextStyle(
+  static TextStyle get headlineLg => TextStyle(
     fontFamily: headline,
     fontSize: 32,
     height: 38 / 32,
@@ -108,7 +182,7 @@ class AppType {
     color: AppColors.ink,
   );
 
-  static const TextStyle headlineMobile = TextStyle(
+  static TextStyle get headlineMobile => TextStyle(
     fontFamily: headline,
     fontSize: 26,
     height: 32 / 26,
@@ -117,7 +191,7 @@ class AppType {
     color: AppColors.ink,
   );
 
-  static const TextStyle titleLg = TextStyle(
+  static TextStyle get titleLg => TextStyle(
     fontFamily: headline,
     fontSize: 20,
     height: 26 / 20,
@@ -126,7 +200,7 @@ class AppType {
     color: AppColors.ink,
   );
 
-  static const TextStyle titleMd = TextStyle(
+  static TextStyle get titleMd => TextStyle(
     fontFamily: headline,
     fontSize: 16,
     height: 22 / 16,
@@ -134,7 +208,7 @@ class AppType {
     color: AppColors.ink,
   );
 
-  static const TextStyle bodyMd = TextStyle(
+  static TextStyle get bodyMd => TextStyle(
     fontFamily: body,
     fontSize: 14,
     height: 22 / 14,
@@ -142,7 +216,7 @@ class AppType {
     color: AppColors.ink,
   );
 
-  static const TextStyle labelLg = TextStyle(
+  static TextStyle get labelLg => TextStyle(
     fontFamily: body,
     fontSize: 14,
     height: 20 / 14,
@@ -150,7 +224,7 @@ class AppType {
     color: AppColors.ink,
   );
 
-  static const TextStyle labelMd = TextStyle(
+  static TextStyle get labelMd => TextStyle(
     fontFamily: body,
     fontSize: 13,
     height: 18 / 13,
@@ -158,7 +232,7 @@ class AppType {
     color: AppColors.ink,
   );
 
-  static const TextStyle monoSm = TextStyle(
+  static TextStyle get monoSm => TextStyle(
     fontFamily: mono,
     fontSize: 12,
     height: 16 / 12,
@@ -167,7 +241,7 @@ class AppType {
     color: AppColors.ink,
   );
 
-  static const TextStyle monoMd = TextStyle(
+  static TextStyle get monoMd => TextStyle(
     fontFamily: mono,
     fontSize: 14,
     height: 18 / 14,

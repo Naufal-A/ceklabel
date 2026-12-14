@@ -75,9 +75,7 @@ class _ComparePickerScreenState extends ConsumerState<ComparePickerScreen> {
     final query = _search.text.trim().toLowerCase();
     final products = library
         .productsFor(widget.mode)
-        .where(
-          (p) => query.isEmpty || p.name.toLowerCase().contains(query),
-        )
+        .where((p) => query.isEmpty || p.name.toLowerCase().contains(query))
         .toList();
 
     return Scaffold(
@@ -231,8 +229,7 @@ class _ComparePickerScreenState extends ConsumerState<ComparePickerScreen> {
                           _ProductOption(
                             product: product,
                             selected: product.id == _pickedId,
-                            onTap: () =>
-                                setState(() => _pickedId = product.id),
+                            onTap: () => setState(() => _pickedId = product.id),
                           ),
                           const SizedBox(height: AppSpace.sm),
                         ],
@@ -247,7 +244,7 @@ class _ComparePickerScreenState extends ConsumerState<ComparePickerScreen> {
                   AppSpace.pageMargin,
                   AppSpace.lg + MediaQuery.paddingOf(context).bottom,
                 ),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.white,
                   border: Border(top: BorderSide(color: AppColors.hairline)),
                 ),
@@ -351,7 +348,10 @@ class _ProductOption extends StatelessWidget {
                     if (result.peringatan.isNotEmpty) ...[
                       const SizedBox(height: AppSpace.xs),
                       Text(
-                        result.peringatan.map((e) => e.bahan).take(2).join(' • '),
+                        result.peringatan
+                            .map((e) => e.bahan)
+                            .take(2)
+                            .join(' • '),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: AppType.labelMd.copyWith(

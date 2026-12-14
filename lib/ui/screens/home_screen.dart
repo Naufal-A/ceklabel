@@ -133,7 +133,7 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
         if (scan.isLoading)
-          const Positioned.fill(
+          Positioned.fill(
             child: ColoredBox(
               color: Color(0x66FAF7F2),
               child: Center(
@@ -222,7 +222,7 @@ class _ViewfinderCard extends StatelessWidget {
           SizedBox(
             height: 224,
             child: CustomPaint(
-              painter: const ClDashedBorderPainter(),
+              painter: ClDashedBorderPainter(),
               child: Stack(
                 children: [
                   const Positioned(
@@ -258,7 +258,7 @@ class _ViewfinderCard extends StatelessWidget {
                             border: Border.all(color: AppColors.hairline),
                             boxShadow: AppShadows.chip,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.center_focus_weak,
                             size: 20,
                             color: AppColors.ink,
@@ -293,13 +293,9 @@ class _ViewfinderCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(
-                  Icons.document_scanner,
-                  size: 18,
-                  color: AppColors.forest,
-                ),
+                Icon(Icons.document_scanner, size: 18, color: AppColors.forest),
                 const SizedBox(width: AppSpace.sm),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Mode Tabel Nilai Gizi (Vision AI)',
                     style: AppType.labelMd,
@@ -353,17 +349,17 @@ class _Corner extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(
           top: top
-              ? const BorderSide(color: AppColors.forest, width: 4)
+              ? BorderSide(color: AppColors.forest, width: 4)
               : BorderSide.none,
           bottom: top
               ? BorderSide.none
-              : const BorderSide(color: AppColors.forest, width: 4),
+              : BorderSide(color: AppColors.forest, width: 4),
           left: left
-              ? const BorderSide(color: AppColors.forest, width: 4)
+              ? BorderSide(color: AppColors.forest, width: 4)
               : BorderSide.none,
           right: left
               ? BorderSide.none
-              : const BorderSide(color: AppColors.forest, width: 4),
+              : BorderSide(color: AppColors.forest, width: 4),
         ),
         borderRadius: BorderRadius.only(
           topLeft: top && left ? AppRadius.sm : Radius.zero,
@@ -475,7 +471,7 @@ class _AiFab extends StatelessWidget {
             border: Border.all(color: AppColors.hairline),
             boxShadow: AppShadows.card,
           ),
-          child: const Icon(Icons.auto_awesome, size: 20, color: AppColors.ink),
+          child: Icon(Icons.auto_awesome, size: 20, color: AppColors.ink),
         ),
       ),
     );

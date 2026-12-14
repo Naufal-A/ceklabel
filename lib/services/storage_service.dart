@@ -16,6 +16,7 @@ class StorageService {
   static const String _profileKey = 'ceklabel_user_profile_v1';
   static const String _productsKey = 'ceklabel_saved_products_v1';
   static const String _cachePrefix = 'ceklabel_scan_cache_v1_';
+  static const String _darkModeKey = 'ceklabel_dark_mode_v1';
   static const int _maxHistoryItems = 100;
 
   // --- User Profile ---
@@ -38,6 +39,14 @@ class StorageService {
 
   Future<void> saveProfile(UserProfile profile) async {
     await _prefs.setString(_profileKey, jsonEncode(profile.toJson()));
+  }
+
+  // --- Tampilan ---
+
+  bool loadDarkMode() => _prefs.getBool(_darkModeKey) ?? false;
+
+  Future<void> saveDarkMode(bool value) async {
+    await _prefs.setBool(_darkModeKey, value);
   }
 
   // --- Saved Products & History ---

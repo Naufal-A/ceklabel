@@ -134,7 +134,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
                   children: [
                     Row(
                       children: [
-                        const BrandBadge(style: AppType.titleMd),
+                        BrandBadge(style: AppType.titleMd),
                         const Spacer(),
                         ClPill('STEP ${_tab + 1}/3'),
                       ],
@@ -208,7 +208,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
     for (var i = 0; i < sections.length; i++) {
       if (i > 0) {
         children.add(
-          const Divider(height: AppSpace.section, color: AppColors.hairline),
+          Divider(height: AppSpace.section, color: AppColors.hairline),
         );
       }
       children.add(sections[i]);
@@ -359,7 +359,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
 
   Widget _footer() {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.white,
         border: Border(top: BorderSide(color: AppColors.hairline)),
       ),

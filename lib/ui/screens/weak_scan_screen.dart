@@ -17,19 +17,17 @@ class WeakScanScreen extends StatelessWidget {
   final VoidCallback onGallery;
 
   static const _tips = [
+    (Icons.light_mode, 'Miringkan kemasan sedikit untuk hindari silau lampu'),
     (
-      Icons.light_mode,
-      'Miringkan kemasan sedikit untuk hindari silau lampu',
+      Icons.center_focus_strong,
+      'Fokuskan pada paragraf “Komposisi / Ingredients”',
     ),
-    (Icons.center_focus_strong, 'Fokuskan pada paragraf “Komposisi / Ingredients”'),
     (Icons.flashlight_on, 'Nyalakan flash jika pencahayaan ruangan redup'),
   ];
 
   void _openTyped(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => const AskAiScreen(manual: true),
-      ),
+      MaterialPageRoute<void>(builder: (_) => const AskAiScreen(manual: true)),
     );
   }
 
@@ -74,7 +72,7 @@ class WeakScanScreen extends StatelessWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.warning,
                                   size: 14,
                                   color: AppColors.cautionInk,
@@ -92,12 +90,17 @@ class WeakScanScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: AppSpace.lg),
-                      Text('Label kurang jelas terbaca', style: AppType.headlineMobile),
+                      Text(
+                        'Label kurang jelas terbaca',
+                        style: AppType.headlineMobile,
+                      ),
                       const SizedBox(height: AppSpace.xs),
                       Text(
                         'Pantulan cahaya menutupi sebagian daftar komposisi '
                         'sehingga AI belum bisa memastikan alergen.',
-                        style: AppType.bodyMd.copyWith(color: AppColors.inkMuted),
+                        style: AppType.bodyMd.copyWith(
+                          color: AppColors.inkMuted,
+                        ),
                       ),
                       const SizedBox(height: AppSpace.lg),
                       ClCard(
@@ -108,7 +111,7 @@ class WeakScanScreen extends StatelessWidget {
                             SizedBox(
                               height: 192,
                               child: CustomPaint(
-                                painter: const ClDashedBorderPainter(
+                                painter: ClDashedBorderPainter(
                                   color: AppColors.caution,
                                   radius: 16,
                                 ),
@@ -128,7 +131,7 @@ class WeakScanScreen extends StatelessWidget {
                                           ),
                                           boxShadow: AppShadows.chip,
                                         ),
-                                        child: const Icon(
+                                        child: Icon(
                                           Icons.blur_on,
                                           size: 20,
                                           color: AppColors.cautionInk,
@@ -156,7 +159,10 @@ class WeakScanScreen extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: AppSpace.md),
-                            Text('Tips agar terbaca sempurna', style: AppType.labelMd),
+                            Text(
+                              'Tips agar terbaca sempurna',
+                              style: AppType.labelMd,
+                            ),
                             const SizedBox(height: AppSpace.sm),
                             for (final (icon, text) in _tips) ...[
                               Container(
@@ -171,7 +177,11 @@ class WeakScanScreen extends StatelessWidget {
                                 ),
                                 child: Row(
                                   children: [
-                                    Icon(icon, size: 16, color: AppColors.forest),
+                                    Icon(
+                                      icon,
+                                      size: 16,
+                                      color: AppColors.forest,
+                                    ),
                                     const SizedBox(width: AppSpace.sm),
                                     Expanded(
                                       child: Text(text, style: AppType.bodyMd),

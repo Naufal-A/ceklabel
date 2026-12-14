@@ -246,28 +246,28 @@ class _StatusTheme {
 
   static _StatusTheme of(SafetyStatus status) {
     return switch (status) {
-      SafetyStatus.aman => const _StatusTheme(
+      SafetyStatus.aman => _StatusTheme(
         surface: AppColors.sageTint,
         pillBg: AppColors.forest,
-        pillFg: AppColors.white,
+        pillFg: AppColors.onAccent,
         ink: AppColors.forestDeep,
         border: AppColors.sageBorder,
         icon: Icons.check_circle,
         sectionTitle: 'Sorotan Bahan Utama',
       ),
-      SafetyStatus.waspada => const _StatusTheme(
+      SafetyStatus.waspada => _StatusTheme(
         surface: AppColors.cautionTint,
         pillBg: AppColors.caution,
-        pillFg: AppColors.white,
+        pillFg: AppColors.onAccent,
         ink: AppColors.cautionInk,
         border: AppColors.caution,
         icon: Icons.warning,
         sectionTitle: 'Bahan Perlu Diperhatikan',
       ),
-      SafetyStatus.hindari => const _StatusTheme(
+      SafetyStatus.hindari => _StatusTheme(
         surface: AppColors.dangerTint,
         pillBg: AppColors.danger,
-        pillFg: AppColors.white,
+        pillFg: AppColors.onAccent,
         ink: AppColors.dangerInk,
         border: AppColors.danger,
         icon: Icons.error,
@@ -424,10 +424,10 @@ class _NutritionTable extends StatelessWidget {
               style: AppType.monoSm.copyWith(color: AppColors.inkMuted),
             ),
             const SizedBox(height: AppSpace.sm),
-            const Divider(height: 1, color: AppColors.hairline),
+            Divider(height: 1, color: AppColors.hairline),
           ],
           for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) const Divider(height: 1, color: AppColors.hairline),
+            if (i > 0) Divider(height: 1, color: AppColors.hairline),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpace.sm),
               child: Row(
@@ -661,11 +661,7 @@ class _SafeAccordionState extends State<_SafeAccordion> {
                 padding: const EdgeInsets.all(AppSpace.lg),
                 child: Row(
                   children: [
-                    const Icon(
-                      Icons.check_circle,
-                      size: 16,
-                      color: AppColors.forest,
-                    ),
+                    Icon(Icons.check_circle, size: 16, color: AppColors.forest),
                     const SizedBox(width: AppSpace.sm),
                     Expanded(
                       child: Text(
@@ -676,7 +672,7 @@ class _SafeAccordionState extends State<_SafeAccordion> {
                     AnimatedRotation(
                       duration: const Duration(milliseconds: 100),
                       turns: _open ? 0.5 : 0,
-                      child: const Icon(
+                      child: Icon(
                         Icons.expand_more,
                         size: 20,
                         color: AppColors.ink,
@@ -696,7 +692,7 @@ class _SafeAccordionState extends State<_SafeAccordion> {
                 AppSpace.lg,
                 AppSpace.lg,
               ),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.canvas,
                 border: Border(top: BorderSide(color: AppColors.hairline)),
               ),
@@ -771,7 +767,7 @@ class _FooterBar extends StatelessWidget {
         AppSpace.pageMargin,
         AppSpace.lg + MediaQuery.paddingOf(context).bottom,
       ),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.white,
         border: Border(top: BorderSide(color: AppColors.hairline)),
       ),

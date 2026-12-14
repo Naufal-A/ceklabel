@@ -135,8 +135,7 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
                           ),
                           if (_historyOpen) ...[
                             const SizedBox(height: AppSpace.sm),
-                            for (final product
-                                in library.products.take(5)) ...[
+                            for (final product in library.products.take(5)) ...[
                               _HistoryRow(
                                 name: product.name,
                                 score: product.result.skor,
@@ -200,7 +199,8 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
               _Composer(
                 questions: scan.activeMode.defaultFollowUps,
                 controller: _input,
-                enabled: (result != null || widget.manual) &&
+                enabled:
+                    (result != null || widget.manual) &&
                     !scan.isFollowUpLoading,
                 hintText: widget.manual && result == null
                     ? 'Contoh: Cetaphil Cleanser'
@@ -357,16 +357,13 @@ class _ContextCard extends StatelessWidget {
                 ),
                 child: Text(
                   '${result.skor}% Cocok',
-                  style: AppType.labelMd.copyWith(
-                    fontSize: 12,
-                    color: fg,
-                  ),
+                  style: AppType.labelMd.copyWith(fontSize: 12, color: fg),
                 ),
               ),
             ],
           ),
           const SizedBox(height: AppSpace.sm),
-          const Divider(height: AppSpace.sm, color: AppColors.hairline),
+          Divider(height: AppSpace.sm, color: AppColors.hairline),
           Row(
             children: [
               Expanded(
@@ -390,11 +387,7 @@ class _ContextCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
-                          Icons.history,
-                          size: 16,
-                          color: AppColors.ink,
-                        ),
+                        Icon(Icons.history, size: 16, color: AppColors.ink),
                         const SizedBox(width: AppSpace.xs),
                         Text('Pilih Riwayat', style: AppType.labelMd),
                         AnimatedRotation(
@@ -403,7 +396,7 @@ class _ContextCard extends StatelessWidget {
                             const Duration(milliseconds: 180),
                           ),
                           turns: open ? 0.5 : 0,
-                          child: const Icon(
+                          child: Icon(
                             Icons.expand_more,
                             size: 16,
                             color: AppColors.ink,
@@ -473,10 +466,7 @@ class _HistoryRow extends StatelessWidget {
               const SizedBox(width: AppSpace.sm),
               Text(
                 '$score%',
-                style: AppType.labelMd.copyWith(
-                  fontSize: 12,
-                  color: color,
-                ),
+                style: AppType.labelMd.copyWith(fontSize: 12, color: color),
               ),
             ],
           ),
@@ -502,7 +492,7 @@ class _UserBubble extends StatelessWidget {
             horizontal: AppSpace.lg,
             vertical: AppSpace.md,
           ),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.forest,
             borderRadius: BorderRadius.only(
               topLeft: AppRadius.lg,
@@ -510,12 +500,14 @@ class _UserBubble extends StatelessWidget {
               bottomLeft: AppRadius.lg,
               bottomRight: AppRadius.sm,
             ),
-            border: Border.fromBorderSide(BorderSide(color: AppColors.hairline)),
+            border: Border.fromBorderSide(
+              BorderSide(color: AppColors.hairline),
+            ),
             boxShadow: AppShadows.card,
           ),
           child: Text(
             text,
-            style: AppType.bodyMd.copyWith(color: AppColors.white),
+            style: AppType.bodyMd.copyWith(color: AppColors.onAccent),
           ),
         ),
       ),
@@ -556,11 +548,7 @@ class _AiCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.hairline),
                 ),
-                child: const Icon(
-                  Icons.auto_awesome,
-                  size: 14,
-                  color: AppColors.ink,
-                ),
+                child: Icon(Icons.auto_awesome, size: 14, color: AppColors.ink),
               ),
               const SizedBox(width: AppSpace.xs),
               Text('CekLabel AI', style: AppType.labelLg),
@@ -582,7 +570,7 @@ class _ThinkingCard extends StatelessWidget {
     return _AiCard(
       child: Row(
         children: [
-          const SizedBox(
+          SizedBox(
             width: 14,
             height: 14,
             child: CircularProgressIndicator(
@@ -673,7 +661,7 @@ class _Composer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.white,
         border: Border(top: BorderSide(color: AppColors.hairline)),
       ),
@@ -766,10 +754,10 @@ class _Composer extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(color: AppColors.hairline),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.send,
                         size: 18,
-                        color: AppColors.white,
+                        color: AppColors.onAccent,
                       ),
                     ),
                   ),

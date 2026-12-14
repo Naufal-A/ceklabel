@@ -197,7 +197,7 @@ class _SlotCard extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.swap_horiz,
                               size: 14,
                               color: AppColors.forest,
@@ -330,7 +330,7 @@ class _CompareTable extends StatelessWidget {
               horizontal: AppSpace.lg,
               vertical: AppSpace.sm,
             ),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.acidLime,
               border: Border(bottom: BorderSide(color: AppColors.hairline)),
             ),
@@ -347,9 +347,7 @@ class _CompareTable extends StatelessWidget {
               decoration: BoxDecoration(
                 border: i == rows.length - 1
                     ? null
-                    : const Border(
-                        bottom: BorderSide(color: AppColors.hairline),
-                      ),
+                    : Border(bottom: BorderSide(color: AppColors.hairline)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -359,11 +357,17 @@ class _CompareTable extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: _CellChip(tone: rows[i].$2.$1, label: rows[i].$2.$2),
+                        child: _CellChip(
+                          tone: rows[i].$2.$1,
+                          label: rows[i].$2.$2,
+                        ),
                       ),
                       const SizedBox(width: AppSpace.sm),
                       Expanded(
-                        child: _CellChip(tone: rows[i].$3.$1, label: rows[i].$3.$2),
+                        child: _CellChip(
+                          tone: rows[i].$3.$1,
+                          label: rows[i].$3.$2,
+                        ),
                       ),
                     ],
                   ),
@@ -477,21 +481,14 @@ class _ConclusionCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   border: Border.all(color: AppColors.hairline),
                 ),
-                child: const Icon(
-                  Icons.auto_awesome,
-                  size: 16,
-                  color: AppColors.ink,
-                ),
+                child: Icon(Icons.auto_awesome, size: 16, color: AppColors.ink),
               ),
               const SizedBox(width: AppSpace.sm),
               Text('Kesimpulan AI', style: AppType.titleMd),
             ],
           ),
           const SizedBox(height: AppSpace.sm),
-          Text(
-            text,
-            style: AppType.bodyMd.copyWith(color: AppColors.inkMuted),
-          ),
+          Text(text, style: AppType.bodyMd.copyWith(color: AppColors.inkMuted)),
         ],
       ),
     );

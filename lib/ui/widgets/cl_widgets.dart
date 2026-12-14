@@ -19,7 +19,7 @@ class AppCanvas extends StatelessWidget {
           children: [
             // Wash sage yang turun dari atas layar, seperti desain Stitch:
             // radial-gradient(120% 55% at 50% 0%, #E4EFE8 0%, #FAF7F2 68%).
-            const Positioned.fill(
+            Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -31,7 +31,7 @@ class AppCanvas extends StatelessWidget {
                 ),
               ),
             ),
-            const Positioned.fill(
+            Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
@@ -50,7 +50,7 @@ class AppCanvas extends StatelessWidget {
                 // Kolom transparan: wash di belakang tetap terlihat,
                 // sama seperti body pada desain Stitch.
                 child: DecoratedBox(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     border: Border.symmetric(
                       vertical: BorderSide(color: AppColors.hairline),
                     ),
@@ -215,7 +215,7 @@ class BrandBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.verified_user, size: 20, color: AppColors.ink),
+          Icon(Icons.verified_user, size: 20, color: AppColors.ink),
           const SizedBox(width: 4),
           Text('CekLabel', style: style ?? AppType.titleLg),
         ],
@@ -338,14 +338,14 @@ class ClPrimaryButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
-              Icon(icon, size: 20, color: AppColors.white),
+              Icon(icon, size: 20, color: AppColors.onAccent),
               const SizedBox(width: 8),
             ],
             Flexible(
               child: Text(
                 label,
                 textAlign: TextAlign.center,
-                style: AppType.labelLg.copyWith(color: AppColors.white),
+                style: AppType.labelLg.copyWith(color: AppColors.onAccent),
               ),
             ),
           ],
@@ -377,8 +377,8 @@ class ClSecondaryButton extends StatelessWidget {
       onTap: onPressed,
       semanticLabel: label,
       child: (pressed) => Container(
-        constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        constraints: BoxConstraints(minHeight: 44),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: pressed ? AppColors.acidLime : AppColors.white,
           borderRadius: AppRadius.allMd,
@@ -391,7 +391,7 @@ class ClSecondaryButton extends StatelessWidget {
           children: [
             if (icon != null) ...[
               Icon(icon, size: 20, color: AppColors.ink),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
             ],
             Flexible(
               child: Text(
@@ -425,8 +425,8 @@ class ClGhostButton extends StatelessWidget {
       onTap: onPressed,
       semanticLabel: label,
       child: (pressed) => Container(
-        constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        constraints: BoxConstraints(minHeight: 44),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
           color: pressed ? AppColors.acidLime : Colors.transparent,
           borderRadius: AppRadius.allSm,
@@ -481,10 +481,8 @@ class ClIconButton extends StatelessWidget {
 
 /// Garis tepi putus-putus (2px) untuk area panduan / peringatan.
 class ClDashedBorderPainter extends CustomPainter {
-  const ClDashedBorderPainter({
-    this.color = AppColors.hairline,
-    this.radius = 16,
-  });
+  ClDashedBorderPainter({Color? color, this.radius = 16})
+    : color = color ?? AppColors.hairline;
 
   final Color color;
   final double radius;
@@ -523,14 +521,14 @@ class ClCard extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.all(16),
     this.radius = AppRadius.allLg,
-    this.color = AppColors.white,
+    this.color,
     this.onTap,
   });
 
   final Widget child;
   final EdgeInsets padding;
   final BorderRadius radius;
-  final Color color;
+  final Color? color;
   final VoidCallback? onTap;
 
   @override
@@ -538,7 +536,7 @@ class ClCard extends StatelessWidget {
     final card = Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: color,
+        color: color ?? AppColors.white,
         borderRadius: radius,
         border: Border.all(color: AppColors.hairline),
         boxShadow: AppShadows.card,
@@ -591,42 +589,40 @@ class ClSegmentedTabs extends StatelessWidget {
               ),
             ),
           ),
-              Row(
-                children: List.generate(labels.length, (i) {
-                  final active = i == index;
-                  return Expanded(
-                    child: Semantics(
-                      button: true,
-                      selected: active,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => onChanged(i),
-                        child: Container(
-                          constraints: const BoxConstraints(minHeight: 44),
-                          alignment: Alignment.center,
-                          child: AnimatedDefaultTextStyle(
-                            duration: clMotion(
-                              context,
-                              const Duration(milliseconds: 180),
-                            ),
-                            curve: Curves.easeOut,
-                            style: TextStyle(
-                              fontFamily: AppType.body,
-                              fontSize: fontSize,
-                              height: 18 / fontSize,
-                              fontWeight: FontWeight.w600,
-                              color: active
-                                  ? AppColors.ink
-                                  : AppColors.inkMuted,
-                            ),
-                            child: Text(labels[i], textAlign: TextAlign.center),
-                          ),
+          Row(
+            children: List.generate(labels.length, (i) {
+              final active = i == index;
+              return Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: active,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => onChanged(i),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: 44),
+                      alignment: Alignment.center,
+                      child: AnimatedDefaultTextStyle(
+                        duration: clMotion(
+                          context,
+                          const Duration(milliseconds: 180),
                         ),
+                        curve: Curves.easeOut,
+                        style: TextStyle(
+                          fontFamily: AppType.body,
+                          fontSize: fontSize,
+                          height: 18 / fontSize,
+                          fontWeight: FontWeight.w600,
+                          color: active ? AppColors.ink : AppColors.inkMuted,
+                        ),
+                        child: Text(labels[i], textAlign: TextAlign.center),
                       ),
                     ),
-                  );
-                }),
-              ),
+                  ),
+                ),
+              );
+            }),
+          ),
         ],
       ),
     );
@@ -668,7 +664,7 @@ class ClFilterChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (selected) ...[
-              const Icon(Icons.check_circle, size: 18, color: AppColors.forest),
+              Icon(Icons.check_circle, size: 18, color: AppColors.forest),
               const SizedBox(width: 4),
             ],
             Text(
@@ -755,7 +751,7 @@ class ClStepProgress extends StatelessWidget {
             alignment: Alignment.centerLeft,
             widthFactor: value,
             child: Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.forest,
                 border: Border(right: BorderSide(color: AppColors.hairline)),
               ),
@@ -814,7 +810,7 @@ class ClAiFab extends StatelessWidget {
           border: Border.all(color: AppColors.hairline),
           boxShadow: pressed ? null : AppShadows.card,
         ),
-        child: const Icon(Icons.auto_awesome, size: 20, color: AppColors.ink),
+        child: Icon(Icons.auto_awesome, size: 20, color: AppColors.ink),
       ),
     );
   }
@@ -836,7 +832,7 @@ class AppBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.white,
         border: Border(top: BorderSide(color: AppColors.hairline)),
       ),
@@ -848,10 +844,7 @@ class AppBottomNav extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final duration = clMotion(
-            context,
-            const Duration(milliseconds: 260),
-          );
+          final duration = clMotion(context, const Duration(milliseconds: 260));
           const curve = Cubic(0.2, 0, 0, 1);
           return Stack(
             children: [

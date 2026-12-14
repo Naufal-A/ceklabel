@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_tokens.dart';
+import '../../providers/appearance_provider.dart';
 import '../../providers/profile_provider.dart';
 import '../widgets/cl_widgets.dart';
 import 'profile_setup_screen.dart';
@@ -13,6 +14,7 @@ class ProfilePreferencesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileProvider);
+    final darkMode = ref.watch(darkModeProvider);
     final pantangan = profile.allPantangan;
     final name = profile.nickname.isEmpty ? 'Tanpa Nama' : profile.nickname;
 
@@ -54,7 +56,7 @@ class ProfilePreferencesScreen extends ConsumerWidget {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.verified_user,
                                   size: 14,
                                   color: AppColors.forestDeep,
@@ -72,12 +74,17 @@ class ProfilePreferencesScreen extends ConsumerWidget {
                         ],
                       ),
                       const SizedBox(height: AppSpace.lg),
-                      Text('Profil & Preferensi', style: AppType.headlineMobile),
+                      Text(
+                        'Profil & Preferensi',
+                        style: AppType.headlineMobile,
+                      ),
                       const SizedBox(height: AppSpace.xs),
                       Text(
                         'Kelola daftar pantangan pribadimu dan cara AI membaca '
                         'komposisi kemasan.',
-                        style: AppType.bodyMd.copyWith(color: AppColors.inkMuted),
+                        style: AppType.bodyMd.copyWith(
+                          color: AppColors.inkMuted,
+                        ),
                       ),
                       const SizedBox(height: AppSpace.lg),
                       ClCard(
@@ -129,7 +136,8 @@ class ProfilePreferencesScreen extends ConsumerWidget {
                                   trailingIcon: null,
                                   onPressed: () => Navigator.of(context).push(
                                     MaterialPageRoute<void>(
-                                      builder: (_) => const ProfileSetupScreen(),
+                                      builder: (_) =>
+                                          const ProfileSetupScreen(),
                                     ),
                                   ),
                                 ),
@@ -194,7 +202,7 @@ class ProfilePreferencesScreen extends ConsumerWidget {
                                   .read(profileProvider.notifier)
                                   .updatePreferences(aliasDetection: value),
                             ),
-                            const Divider(
+                            Divider(
                               height: AppSpace.section,
                               color: AppColors.hairline,
                             ),
@@ -207,6 +215,20 @@ class ProfilePreferencesScreen extends ConsumerWidget {
                               onChanged: (value) => ref
                                   .read(profileProvider.notifier)
                                   .updatePreferences(conflictAlert: value),
+                            ),
+                            Divider(
+                              height: AppSpace.section,
+                              color: AppColors.hairline,
+                            ),
+                            _PrefSwitch(
+                              title: 'Mode Gelap',
+                              description:
+                                  'Pakai latar gelap supaya mata lebih nyaman '
+                                  'di malam hari',
+                              value: darkMode,
+                              onChanged: (value) => ref
+                                  .read(darkModeProvider.notifier)
+                                  .setDark(value),
                             ),
                           ],
                         ),
@@ -271,11 +293,7 @@ class _PrefSwitch extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpace.md),
-        ClSwitch(
-          value: value,
-          onChanged: onChanged,
-          semanticLabel: title,
-        ),
+        ClSwitch(value: value, onChanged: onChanged, semanticLabel: title),
       ],
     );
   }
