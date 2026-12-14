@@ -66,52 +66,60 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
                 semanticLabel: 'Mode pemindaian',
               ),
               const SizedBox(height: AppSpace.lg),
-              IntrinsicHeight(
-                child: Row(
+              ClTabSwitcher(
+                child: Column(
+                  key: ValueKey('bandingkan-${_mode.key}'),
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: _SlotCard(
-                        slot: 0,
-                        product: first,
-                        onPick: () => _pick(0),
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: _SlotCard(
+                              slot: 0,
+                              product: first,
+                              onPick: () => _pick(0),
+                            ),
+                          ),
+                          const SizedBox(width: AppSpace.md),
+                          Expanded(
+                            child: _SlotCard(
+                              slot: 1,
+                              product: second,
+                              onPick: () => _pick(1),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: AppSpace.md),
-                    Expanded(
-                      child: _SlotCard(
-                        slot: 1,
-                        product: second,
-                        onPick: () => _pick(1),
-                      ),
-                    ),
+                    const SizedBox(height: AppSpace.lg),
+                    if (!ready)
+                      ClCard(
+                        padding: const EdgeInsets.all(AppSpace.lg),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Pilih dua produk', style: AppType.titleMd),
+                            const SizedBox(height: AppSpace.xs),
+                            Text(
+                              'Pilih produk dari riwayat atau daftar '
+                              'tersimpan untuk membandingkan komposisinya.',
+                              style: AppType.bodyMd.copyWith(
+                                color: AppColors.inkMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    else ...[
+                      _CompareTable(first: first, second: second),
+                      const SizedBox(height: AppSpace.lg),
+                      _ConclusionCard(first: first, second: second),
+                    ],
                   ],
                 ),
               ),
-              const SizedBox(height: AppSpace.lg),
-              if (!ready)
-                ClCard(
-                  padding: const EdgeInsets.all(AppSpace.lg),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Pilih dua produk', style: AppType.titleMd),
-                      const SizedBox(height: AppSpace.xs),
-                      Text(
-                        'Pilih produk dari riwayat atau daftar tersimpan untuk '
-                        'membandingkan komposisinya.',
-                        style: AppType.bodyMd.copyWith(
-                          color: AppColors.inkMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                )
-              else ...[
-                _CompareTable(first: first, second: second),
-                const SizedBox(height: AppSpace.lg),
-                _ConclusionCard(first: first, second: second),
-              ],
             ],
           ),
         ),

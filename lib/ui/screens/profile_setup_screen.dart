@@ -179,7 +179,10 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
                     ),
                     const SizedBox(height: AppSpace.lg),
                     AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 200),
+                      duration: clMotion(
+                        context,
+                        const Duration(milliseconds: 200),
+                      ),
                       switchInCurve: const Cubic(0.2, 0, 0, 1),
                       child: switch (_tab) {
                         0 => _foodPanel(),

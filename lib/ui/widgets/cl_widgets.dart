@@ -66,6 +66,48 @@ class AppCanvas extends StatelessWidget {
   }
 }
 
+/// Lama animasi CekLabel. Menjadi nol bila pengguna menyalakan
+/// "kurangi gerak" (reduce motion) di setelan HP.
+Duration clMotion(BuildContext context, Duration base) {
+  return MediaQuery.disableAnimationsOf(context) ? Duration.zero : base;
+}
+
+/// Transisi isi tab: konten baru memudar sambil naik sedikit, mengikuti
+/// irama pill tab yang meluncur. Berhenti bergerak saat "kurangi gerak" aktif.
+class ClTabSwitcher extends StatelessWidget {
+  const ClTabSwitcher({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    return AnimatedSwitcher(
+      duration: clMotion(context, const Duration(milliseconds: 240)),
+      switchInCurve: const Cubic(0.2, 0, 0, 1),
+      switchOutCurve: Curves.easeOut,
+      layoutBuilder: (current, previous) => Stack(
+        alignment: Alignment.topCenter,
+        children: [...previous, ?current],
+      ),
+      transitionBuilder: (child, animation) {
+        if (reduced) return child;
+        return FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.02),
+              end: Offset.zero,
+            ).animate(animation),
+            child: child,
+          ),
+        );
+      },
+      child: child,
+    );
+  }
+}
+
 /// Efek tekan "stamp": konten bergeser 2px dan shadow hilang (100ms).
 class _StampPress extends StatefulWidget {
   const _StampPress({required this.child, this.onTap, this.semanticLabel});
@@ -495,7 +537,7 @@ class ClSegmentedTabs extends StatelessWidget {
             children: [
               // Pill aktif yang meluncur ke slot baru.
               AnimatedAlign(
-                duration: const Duration(milliseconds: 260),
+                duration: clMotion(context, const Duration(milliseconds: 260)),
                 curve: const Cubic(0.2, 0, 0, 1),
                 alignment: Alignment(_alignmentX, 0),
                 child: Container(
@@ -523,7 +565,10 @@ class ClSegmentedTabs extends StatelessWidget {
                           constraints: const BoxConstraints(minHeight: 44),
                           alignment: Alignment.center,
                           child: AnimatedDefaultTextStyle(
-                            duration: const Duration(milliseconds: 180),
+                            duration: clMotion(
+                              context,
+                              const Duration(milliseconds: 180),
+                            ),
                             curve: Curves.easeOut,
                             style: TextStyle(
                               fontFamily: AppType.body,

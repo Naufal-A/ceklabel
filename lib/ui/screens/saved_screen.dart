@@ -67,16 +67,24 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                 semanticLabel: 'Filter produk tersimpan',
               ),
               const SizedBox(height: AppSpace.lg),
-              if (items.isEmpty)
-                _EmptyTab(isAvoid: _tab == 1)
-              else
-                for (final product in items) ...[
-                  _SavedCard(
-                    product: product,
-                    onRemove: () => _remove(product),
-                  ),
-                  const SizedBox(height: AppSpace.sm),
-                ],
+              ClTabSwitcher(
+                child: Column(
+                  key: ValueKey('tersimpan-$_tab'),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (items.isEmpty)
+                      _EmptyTab(isAvoid: _tab == 1)
+                    else
+                      for (final product in items) ...[
+                        _SavedCard(
+                          product: product,
+                          onRemove: () => _remove(product),
+                        ),
+                        const SizedBox(height: AppSpace.sm),
+                      ],
+                  ],
+                ),
+              ),
             ],
           ),
         ),
