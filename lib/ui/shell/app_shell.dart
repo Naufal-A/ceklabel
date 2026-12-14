@@ -20,6 +20,8 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
+  static const _curve = Cubic(0.2, 0, 0, 1);
+
   @override
   Widget build(BuildContext context) {
     final pages = [
@@ -27,6 +29,7 @@ class _AppShellState extends State<AppShell> {
       CompareScreen(onScanRequest: () => setState(() => _index = 0)),
       const SavedScreen(),
     ];
+    final duration = clMotion(context, const Duration(milliseconds: 260));
 
     return Scaffold(
       backgroundColor: AppColors.canvas,
@@ -34,13 +37,64 @@ class _AppShellState extends State<AppShell> {
         child: Column(
           children: [
             Expanded(
-              child: IndexedStack(index: _index, children: pages),
+              // Semua tab tetap hidup (state aman). Tab yang tidak aktif
+              // memudar dan bergeser sedikit, mengikuti arah pindahnya.
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  for (var i = 0; i < pages.length; i++)
+                    _TabPage(
+                      active: i == _index,
+                      offset: i == _index
+                          ? Offset.zero
+                          : Offset(i < _index ? -0.04 : 0.04, 0),
+                      duration: duration,
+                      curve: _curve,
+                      child: pages[i],
+                    ),
+                ],
+              ),
             ),
             AppBottomNav(
               index: _index,
               onChanged: (value) => setState(() => _index = value),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Satu halaman tab: memudar dan bergeser pelan saat tidak aktif.
+class _TabPage extends StatelessWidget {
+  const _TabPage({
+    required this.active,
+    required this.offset,
+    required this.duration,
+    required this.curve,
+    required this.child,
+  });
+
+  final bool active;
+  final Offset offset;
+  final Duration duration;
+  final Curve curve;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      ignoring: !active,
+      child: AnimatedOpacity(
+        opacity: active ? 1 : 0,
+        duration: duration,
+        curve: curve,
+        child: AnimatedSlide(
+          offset: offset,
+          duration: duration,
+          curve: curve,
+          child: child,
         ),
       ),
     );
