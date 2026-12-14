@@ -9,6 +9,11 @@ class ProfileNotifier extends Notifier<UserProfile> {
     return ref.read(storageServiceProvider).loadProfile();
   }
 
+  Future<void> updateNickname(String nickname) async {
+    state = state.copyWith(nickname: nickname);
+    await ref.read(storageServiceProvider).saveProfile(state);
+  }
+
   Future<void> updateFoodProfile(FoodProfile food) async {
     state = state.copyWith(food: food);
     await ref.read(storageServiceProvider).saveProfile(state);

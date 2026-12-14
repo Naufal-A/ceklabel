@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/config/env_config.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/app_providers.dart';
+import 'ui/shell/app_shell.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,9 +14,7 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(prefs),
-      ],
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
       child: const CekLabelApp(),
     ),
   );
@@ -30,21 +29,7 @@ class CekLabelApp extends StatelessWidget {
       title: 'CekLabel',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme(),
-      home: const _ArchitectureReadyPlaceholder(),
-    );
-  }
-}
-
-/// Placeholder sementara sebelum layar UI dari Google Stitch diimplementasikan.
-class _ArchitectureReadyPlaceholder extends StatelessWidget {
-  const _ArchitectureReadyPlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('CekLabel Foundation Ready'),
-      ),
+      home: const RootGate(),
     );
   }
 }

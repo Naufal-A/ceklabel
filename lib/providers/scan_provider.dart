@@ -10,10 +10,7 @@ import 'library_provider.dart';
 import 'profile_provider.dart';
 
 class FollowUpEntry {
-  const FollowUpEntry({
-    required this.question,
-    required this.answer,
-  });
+  const FollowUpEntry({required this.question, required this.answer});
 
   final String question;
   final String answer;
@@ -28,10 +25,12 @@ class ScanState {
     this.errorMessage,
     this.selectedImage,
     this.followUps = const [],
+    this.forceVision = false,
   });
 
   final ScanMode activeMode;
   final bool isLoading;
+  final bool forceVision;
   final bool isFollowUpLoading;
   final AnalysisResult? result;
   final String? errorMessage;
@@ -42,6 +41,7 @@ class ScanState {
     ScanMode? activeMode,
     bool? isLoading,
     bool? isFollowUpLoading,
+    bool? forceVision,
     AnalysisResult? result,
     bool clearResult = false,
     String? errorMessage,
@@ -54,6 +54,7 @@ class ScanState {
       activeMode: activeMode ?? this.activeMode,
       isLoading: isLoading ?? this.isLoading,
       isFollowUpLoading: isFollowUpLoading ?? this.isFollowUpLoading,
+      forceVision: forceVision ?? this.forceVision,
       result: clearResult ? null : (result ?? this.result),
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       selectedImage: clearImage ? null : (selectedImage ?? this.selectedImage),
@@ -66,12 +67,14 @@ class ScanNotifier extends Notifier<ScanState> {
   @override
   ScanState build() => const ScanState();
 
+  void setForceVision(bool value) {
+    if (state.forceVision == value) return;
+    state = state.copyWith(forceVision: value);
+  }
+
   void setMode(ScanMode mode) {
     if (state.activeMode == mode) return;
-    state = state.copyWith(
-      activeMode: mode,
-      clearError: true,
-    );
+    state = state.copyWith(activeMode: mode, clearError: true);
   }
 
   Future<void> pickAndAnalyze({
@@ -135,21 +138,17 @@ class ScanNotifier extends Notifier<ScanState> {
         forceVision: forceVision,
       );
 
-      state = state.copyWith(
-        isLoading: false,
-        result: result,
-      );
+      state = state.copyWith(isLoading: false, result: result);
 
-      await ref.read(libraryProvider.notifier).addHistory(
+      await ref
+          .read(libraryProvider.notifier)
+          .addHistory(
             name: productName ?? 'Produk ${state.activeMode.shortLabel}',
             result: result,
             imagePath: imageFile.path,
           );
     } catch (e) {
-      state = state.copyWith(
-        isLoading: false,
-        errorMessage: e.toString(),
-      );
+      state = state.copyWith(isLoading: false, errorMessage: e.toString());
     }
   }
 
@@ -159,7 +158,9 @@ class ScanNotifier extends Notifier<ScanState> {
 
     state = state.copyWith(isFollowUpLoading: true, clearError: true);
     try {
-      final answer = await ref.read(aiRouterServiceProvider).askFollowUp(
+      final answer = await ref
+          .read(aiRouterServiceProvider)
+          .askFollowUp(
             mode: state.activeMode,
             profile: ref.read(profileProvider),
             previousResult: currentResult,

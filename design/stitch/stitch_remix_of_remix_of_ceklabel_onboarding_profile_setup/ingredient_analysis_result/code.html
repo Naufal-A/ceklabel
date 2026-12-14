@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingredient Analysis Result — CekLabel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'off-white': '#FAF7F2',
+        'dark-slate': '#1F2421',
+        'safe-emerald': '#1B4332',
+        'safe-tint': '#E6F2EB',
+        'safe-border': '#9AC4AD',
+        'caution-amber': '#B45309',
+        'avoid-crimson': '#B91C1C',
+        'acid-lime': '#D8EFE2',
+        'acid-ink': '#1B4332',
+        'cobalt-ink': '#1B4332',
+        'hairline': '#E5DFD5',
+        'terracotta': '#AC462A',
+        'linen-muted': '#F2EDE4',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F2EB',
+        'light-on-primary-container': '#133023',
+        'light-secondary': '#1B4332',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8EFE2',
+        'light-on-secondary-container': '#133023',
+        'light-tertiary': '#AC462A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FCECE7',
+        'light-on-tertiary-container': '#5C1E0E',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#450A0A',
+        'light-background': '#FAF7F2',
+        'light-on-background': '#1F2421',
+        'light-surface': '#FAF7F2',
+        'light-surface-dim': '#EAE4DA',
+        'light-surface-bright': '#FAF7F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3EC',
+        'light-surface-container': '#F2EDE4',
+        'light-surface-container-high': '#ECE6DC',
+        'light-surface-container-highest': '#E5DFD5',
+        'light-on-surface': '#1F2421',
+        'light-surface-variant': '#F2EDE4',
+        'light-on-surface-variant': '#646A66',
+        'light-outline': '#E5DFD5',
+        'light-outline-variant': '#D6CFC3',
+        'light-inverse-surface': '#1F2421',
+        'light-inverse-on-surface': '#FAF7F2',
+        'light-inverse-primary': '#9AC4AD',
+        'light-shadow': '#1B4332',
+        'light-scrim': '#1F2421',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#451A03',
+        'dark-primary': '#9AC4AD',
+        'dark-on-primary': '#0E241A',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#E6F2EB',
+        'dark-secondary': '#9AC4AD',
+        'dark-on-secondary': '#0E241A',
+        'dark-secondary-container': '#1B4332',
+        'dark-on-secondary-container': '#D8EFE2',
+        'dark-tertiary': '#F4A28C',
+        'dark-on-tertiary': '#4A180B',
+        'dark-tertiary-container': '#7A2D19',
+        'dark-on-tertiary-container': '#FCECE7',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141815',
+        'dark-on-background': '#F2EDE4',
+        'dark-surface': '#141815',
+        'dark-surface-dim': '#141815',
+        'dark-surface-bright': '#262D28',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191E1A',
+        'dark-surface-container': '#1F2520',
+        'dark-surface-container-high': '#272E28',
+        'dark-surface-container-highest': '#2F3830',
+        'dark-on-surface': '#F2EDE4',
+        'dark-surface-variant': '#272E28',
+        'dark-on-surface-variant': '#B5BCB7',
+        'dark-outline': '#3F4741',
+        'dark-outline-variant': '#2E3530',
+        'dark-inverse-surface': '#FAF7F2',
+        'dark-inverse-on-surface': '#1F2421',
+        'dark-inverse-primary': '#1B4332',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-warning': '#FCD34D',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .studio-canvas {
+      background-color: #FAF7F2;
+      background-image: radial-gradient(120% 55% at 50% 0%, #E4EFE8 0%, #FAF7F2 68%);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(27, 67, 50, 0.06);
+    }
+    .chip-shadow {
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.08);
+    }
+    .stamp-tilt-left {
+      transform: none;
+    }
+    .stamp-tilt-right {
+      transform: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="studio-canvas text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto studio-canvas border-x border-hairline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Main Scrollable Content -->
+    <div class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-section">
+
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali" onclick="window.location.href=&#39;../home-scanner-hub/ScannerHub.html&#39;" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-hairline bg-acid-lime text-dark-slate font-label text-label-sm chip-shadow stamp-tilt-left" data-design-text-token="label-sm">Mode: Skincare</span>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Simpan hasil" aria-pressed="false" onclick="toggleBookmark(this)" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bookmark_border</span>
+        </button>
+      </header>
+
+      <!-- Top Summary Status Card (Amber Warning Theme) -->
+      <article class="rounded-lg bg-light-warning-container border border-hairline p-gutter-xl card-shadow flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-warning border border-hairline text-light-on-warning font-label text-label-sm chip-shadow stamp-tilt-left" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+            WASPADA
+          </span>
+          <span class="font-headline text-title-lg text-light-on-warning-container tabular-nums" data-design-text-token="title-lg">72% Cocok</span>
+        </div>
+
+        <p class="font-headline text-title-md text-light-on-warning-container text-pretty" data-design-text-token="title-md">
+          Aman untuk jerawat, namun berisiko memicu iritasi pada kulit sensitifmu.
+        </p>
+      </article>
+
+      <!-- Section: Bahan Perlu Diperhatikan (2) -->
+      <main class="flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Bahan Perlu Diperhatikan (2)</h1>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- 1. Red-bordered Alert Card: Alcohol Denat -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border-2 border-avoid-crimson p-gutter-lg card-shadow flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Alcohol Denat</h2>
+              <span class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-error-container border border-hairline text-light-on-error-container font-label text-label-sm chip-shadow stamp-tilt-right" data-design-text-token="label-sm">HINDARI</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Dapat membuat kulit kering dan memperparah iritasi.</p>
+          </article>
+
+          <!-- 2. Amber-bordered Alert Card: Fragrance (Parfum) -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border-2 border-caution-amber p-gutter-lg card-shadow flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Fragrance (Parfum)</h2>
+              <span class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-warning-container border border-hairline text-light-on-warning-container font-label text-label-sm chip-shadow stamp-tilt-left" data-design-text-token="label-sm">WASPADA</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Berpotensi memicu reaksi pada profil kulit sensitif.</p>
+          </article>
+        </div>
+
+        <!-- Collapsed Accordion Card: 14 Bahan Lainnya Aman -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-hairline card-shadow overflow-hidden">
+          <button type="button" aria-expanded="false" aria-controls="safe-ingredients-panel" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between gap-gutter-md p-gutter-lg text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-safe-emerald" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">14 Bahan Lainnya Aman</span>
+            </div>
+            <span id="accordion-chevron" class="material-symbols-outlined text-title-lg text-dark-slate transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="safe-ingredients-panel" hidden class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-hairline bg-off-white">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Aqua, Glycerin, Niacinamide, Butylene Glycol, Panthenol, Centella Asiatica Extract, Allantoin, Ceramide NP, Sodium Hyaluronate, Tocopherol, Betaine, Carbomer, Xanthan Gum, Phenoxyethanol.
+            </p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Horizontally Scrollable Follow-up Question Chips -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Pertanyaan lanjutan cepat">
+        <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs pr-gutter-xs">
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="window.location.href=&#39;../ingredient-ai-chat/TanyaAIKomposisi.html&#39;" class="min-h-[44px] shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+            <span data-design-text-token="label-md">Aman untuk ibu hamil?</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="window.location.href=&#39;../ingredient-ai-chat/TanyaAIKomposisi.html&#39;" class="min-h-[44px] shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+            <span data-design-text-token="label-md">Boleh digabung Retinol?</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="window.location.href=&#39;../ingredient-ai-chat/TanyaAIKomposisi.html&#39;" class="min-h-[44px] shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+            <span data-design-text-token="label-md">Cara pakai aman?</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-hairline px-page-margin pt-gutter-lg pb-[max(20px,env(safe-area-inset-bottom))]">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="window.location.href=&#39;../product-comparison/BandingkanProduk.html&#39;" class="inline-flex items-center justify-center px-gutter-sm py-gutter-md rounded-md bg-light-surface-container-lowest border border-hairline text-light-on-surface font-label text-label-md whitespace-nowrap chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-slate active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+          <span data-design-text-token="label-md">Bandingkan Produk</span>
+        </button>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="window.location.href=&#39;../saved-products/Tersimpan.html&#39;" class="inline-flex items-center justify-center px-gutter-sm py-gutter-md rounded-md bg-cobalt-ink text-light-on-primary border border-hairline chip-shadow font-label text-label-md whitespace-nowrap transition-all duration-state-change ease-state-change hover:bg-dark-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-slate active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+          <span data-design-text-token="label-md">Simpan ke Daftar</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleAccordion(btn) {
+      var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      var next = !isExpanded;
+      btn.setAttribute('aria-expanded', String(next));
+      var panel = document.getElementById('safe-ingredients-panel');
+      var chevron = document.getElementById('accordion-chevron');
+      if (panel) {
+        if (next) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      }
+      if (chevron) {
+        chevron.style.transform = next ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
+
+    function toggleBookmark(btn) {
+      var isPressed = btn.getAttribute('aria-pressed') === 'true';
+      var next = !isPressed;
+      btn.setAttribute('aria-pressed', String(next));
+      var icon = btn.querySelector('span');
+      if (icon) {
+        icon.textContent = next ? 'bookmark' : 'bookmark_border';
+        icon.style.fontVariationSettings = next ? "'FILL' 1" : "'FILL' 0";
+      }
+    }
+  </script>
+
+
+</body></html>

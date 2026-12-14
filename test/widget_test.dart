@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('CekLabelApp renders foundation placeholder', (tester) async {
+  testWidgets('CekLabelApp shows onboarding on first run', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
 
@@ -18,6 +18,7 @@ void main() {
       ),
     );
 
-    expect(find.text('CekLabel Foundation Ready'), findsOneWidget);
+    expect(find.text('Atur Pantanganmu'), findsOneWidget);
+    expect(find.text('Simpan & Mulai Scan'), findsOneWidget);
   });
 }

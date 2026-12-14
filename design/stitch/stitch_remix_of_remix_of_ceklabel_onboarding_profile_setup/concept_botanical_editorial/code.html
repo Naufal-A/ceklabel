@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Botanical Editorial — CekLabel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#FAF7F2',
+            'linen-card': '#FFFFFF',
+            'linen-muted': '#F2EDE4',
+            'forest': '#1B4332',
+            'forest-hover': '#133023',
+            'sage-tint': '#E6F2EB',
+            'sage-border': '#9AC4AD',
+            'ink': '#1F2421',
+            'ink-muted': '#646A66',
+            'hairline': '#E5DFD5',
+            'terracotta': '#AC462A',
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(27, 67, 50, 0.06)',
+            'pill': '0 2px 8px rgba(27, 67, 50, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ambient-wash {
+      background: radial-gradient(120% 55% at 50% 0%, #E4EFE8 0%, #FAF7F2 68%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-linen text-ink font-sans antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto ambient-wash" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-6 px-5 pt-6 pb-8">
+      <!-- Top Editorial Bar -->
+      <header class="flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <div class="inline-flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-forest text-white inline-flex items-center justify-center shadow-pill">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">spa</span>
+            </span>
+            <span class="font-display text-[21px] font-semibold tracking-tight text-forest">CekLabel<span class="text-terracotta">.</span></span>
+          </div>
+          <div class="inline-flex items-center gap-2">
+            <span id="header-active-pill" class="font-sans text-[12px] font-semibold px-2.5 py-1 rounded-full bg-sage-tint border border-sage-border/70 text-forest">3 aktif</span>
+            <span class="font-mono text-[12px] font-medium px-3 py-1 rounded-full bg-linen-card border border-hairline text-ink-muted">01 / 03</span>
+          </div>
+        </div>
+
+        <!-- Hairline Progress -->
+        <div class="w-full h-1.5 rounded-full bg-linen-muted overflow-hidden" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3" aria-label="Langkah 1 dari 3">
+          <div class="h-full w-1/3 rounded-full bg-forest transition-all duration-300"></div>
+        </div>
+
+        <!-- Editorial Headline with Subtle Botanical Watermark -->
+        <div class="relative flex flex-col gap-2 pt-1">
+          <svg class="absolute -right-2 -top-2 w-24 h-24 text-forest/[0.06] pointer-events-none" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M50 88C50 88 22 68 22 40C22 22 36 12 50 12C64 12 78 22 78 40C78 68 50 88 50 88Z" stroke="currentColor" stroke-width="2"></path>
+            <path d="M50 12V88M50 38L66 26M50 54L32 42M50 68L68 56" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-terracotta">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+            Profil Komposisi Pribadi
+          </span>
+          <h1 class="font-display text-[30px] leading-[36px] font-semibold text-ink tracking-tight text-balance">
+            Atur <em class="italic font-medium text-forest">pantanganmu</em>, biar AI yang saring.
+          </h1>
+          <p class="text-[14px] leading-[21px] text-ink-muted text-pretty">Pilih alergi atau kondisi tubuh agar setiap label makanan, skincare, dan obat langsung dicek otomatis.</p>
+        </div>
+      </header>
+
+      <main class="flex flex-col gap-5">
+        <!-- Soft Card: Nama Panggilan -->
+        <div class="rounded-2xl bg-linen-card border border-hairline p-4 shadow-soft focus-within:border-forest/50 transition-colors flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <label for="input-nama" class="text-[12px] font-semibold text-ink-muted">Nama Panggilan</label>
+            <span class="text-[11px] text-ink-muted">Untuk sapaan AI</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-forest" aria-hidden="true">person_outline</span>
+            <input id="input-nama" type="text" placeholder="Mis. Naufal atau Salsa" class="w-full border-0 bg-transparent p-0 text-[15px] font-medium text-ink placeholder:text-ink-muted/50 focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Category Switcher + Preferences -->
+        <div class="flex flex-col gap-3.5">
+          <div role="tablist" aria-label="Kategori produk" class="grid grid-cols-3 gap-1 p-1 rounded-full bg-linen-muted border border-hairline">
+            <button role="tab" id="tab-makanan" aria-selected="true" aria-controls="panel-makanan" type="button" onclick="switchCategory(&#39;makanan&#39;)" class="min-h-[40px] rounded-full bg-forest text-white text-[13px] font-semibold shadow-pill transition-all inline-flex items-center justify-center gap-1.5">
+              <span>Makanan</span>
+              <span id="badge-makanan" class="text-[11px] px-1.5 py-0.5 rounded-full bg-white/20 text-white font-mono">3</span>
+            </button>
+            <button role="tab" id="tab-skincare" aria-selected="false" aria-controls="panel-skincare" type="button" onclick="switchCategory(&#39;skincare&#39;)" class="min-h-[40px] rounded-full bg-transparent text-ink-muted text-[13px] font-semibold hover:text-ink transition-all inline-flex items-center justify-center gap-1.5">
+              <span>Skincare</span>
+              <span id="badge-skincare" class="hidden text-[11px] px-1.5 py-0.5 rounded-full bg-forest/10 text-forest font-mono">0</span>
+            </button>
+            <button role="tab" id="tab-obat" aria-selected="false" aria-controls="panel-obat" type="button" onclick="switchCategory(&#39;obat&#39;)" class="min-h-[40px] rounded-full bg-transparent text-ink-muted text-[13px] font-semibold hover:text-ink transition-all inline-flex items-center justify-center gap-1.5">
+              <span>Obat</span>
+              <span id="badge-obat" class="hidden text-[11px] px-1.5 py-0.5 rounded-full bg-forest/10 text-forest font-mono">0</span>
+            </button>
+          </div>
+
+          <!-- Panel Makanan -->
+          <div role="tabpanel" id="panel-makanan" aria-labelledby="tab-makanan" data-cat="makanan">
+            <article class="rounded-3xl bg-linen-card border border-hairline p-5 shadow-soft flex flex-col gap-5">
+              <section class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-sage-tint text-forest inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">eco</span>
+                    </span>
+                    <h2 class="font-display text-[18px] font-semibold text-ink">Alergi &amp; Pantangan</h2>
+                  </div>
+                  <span class="text-[12px] text-ink-muted">Tap untuk pilih</span>
+                </div>
+                <div id="makanan-alergi-list" class="flex flex-wrap gap-2">
+                  <button type="button" aria-pressed="true" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage-tint border border-sage-border text-forest text-[13px] font-semibold transition-all">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span>Kacang</span>
+                  </button>
+                  <button type="button" aria-pressed="true" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage-tint border border-sage-border text-forest text-[13px] font-semibold transition-all">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span>Susu / Laktosa</span>
+                  </button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all">
+                    <span>Seafood</span>
+                  </button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all">
+                    <span>Gluten</span>
+                  </button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all">
+                    <span>Pemanis Buatan</span>
+                  </button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all">
+                    <span>Tinggi Gula</span>
+                  </button>
+                </div>
+
+                <!-- Quick Add Custom Pantangan -->
+                <div class="flex items-center gap-2 pt-1">
+                  <input id="custom-makanan-input" type="text" placeholder="+ Tambah pantangan lain (mis. MSG, Telur)" onkeydown="if(event.key===&#39;Enter&#39;){event.preventDefault();addCustomPill(&#39;makanan-alergi-list&#39;,&#39;custom-makanan-input&#39;);}" class="flex-1 min-h-[38px] px-3.5 py-1.5 rounded-full bg-linen border border-dashed border-hairline text-[13px] text-ink placeholder:text-ink-muted/60 focus:border-forest focus:ring-0">
+                  <button type="button" onclick="addCustomPill(&#39;makanan-alergi-list&#39;,&#39;custom-makanan-input&#39;)" aria-label="Tambah pantangan" class="w-9 h-9 rounded-full bg-linen-muted border border-hairline text-forest inline-flex items-center justify-center hover:bg-sage-tint transition-colors shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </section>
+
+              <hr class="border-hairline">
+
+              <section class="flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-linen-muted text-terracotta inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">favorite</span>
+                  </span>
+                  <h2 class="font-display text-[18px] font-semibold text-ink">Kondisi Pencernaan</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" aria-pressed="true" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage-tint border border-sage-border text-forest text-[13px] font-semibold transition-all">
+                    <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                    <span>Asam Lambung / GERD</span>
+                  </button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all">
+                    <span>Maag Akut</span>
+                  </button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all">
+                    <span>Sensitif Kafein</span>
+                  </button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all">
+                    <span>Hipertensi</span>
+                  </button>
+                </div>
+              </section>
+            </article>
+          </div>
+
+          <!-- Panel Skincare -->
+          <div role="tabpanel" id="panel-skincare" aria-labelledby="tab-skincare" data-cat="skincare" hidden>
+            <article class="rounded-3xl bg-linen-card border border-hairline p-5 shadow-soft flex flex-col gap-5">
+              <section class="flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-sage-tint text-forest inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">water_drop</span>
+                  </span>
+                  <h2 class="font-display text-[18px] font-semibold text-ink">Bahan Dihindari</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Alkohol Denat</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Paraben</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Fragrance / Parfum</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>SLS / SLES</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Retinol</span></button>
+                </div>
+              </section>
+              <hr class="border-hairline">
+              <section class="flex flex-col gap-3">
+                <h2 class="font-display text-[18px] font-semibold text-ink">Kondisi Kulit</h2>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Kulit Sensitif</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Rentan Jerawat</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Ibu Hamil</span></button>
+                </div>
+              </section>
+            </article>
+          </div>
+
+          <!-- Panel Obat -->
+          <div role="tabpanel" id="panel-obat" aria-labelledby="tab-obat" data-cat="obat" hidden>
+            <article class="rounded-3xl bg-linen-card border border-hairline p-5 shadow-soft flex flex-col gap-5">
+              <section class="flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-sage-tint text-forest inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">medication</span>
+                  </span>
+                  <h2 class="font-display text-[18px] font-semibold text-ink">Alergi Zat Aktif</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Penisilin</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Aspirin / NSAID</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Sulfa</span></button>
+                </div>
+              </section>
+              <hr class="border-hairline">
+              <section class="flex flex-col gap-3">
+                <h2 class="font-display text-[18px] font-semibold text-ink">Kondisi Kesehatan</h2>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Gangguan Ginjal</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Ibu Menyusui</span></button>
+                  <button type="button" aria-pressed="false" onclick="togglePill(this)" class="botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all"><span>Diabetes</span></button>
+                </div>
+              </section>
+            </article>
+          </div>
+        </div>
+
+        <!-- Keluhan Tambahan -->
+        <section class="rounded-2xl bg-linen-card border border-hairline p-4 shadow-soft flex flex-col gap-2.5 focus-within:border-forest/50 transition-colors">
+          <div class="flex items-center justify-between">
+            <label for="input-keluhan" class="text-[12px] font-semibold text-ink-muted">Catatan Khusus <span class="font-normal">(Opsional)</span></label>
+            <span id="keluhan-count" class="font-mono text-[12px] text-ink-muted">0/250</span>
+          </div>
+          <textarea id="input-keluhan" rows="2" maxlength="250" oninput="document.getElementById(&#39;keluhan-count&#39;).textContent = this.value.length + &#39;/250&#39;" placeholder="Mis. maag mudah kambuh kalau kena pedas atau pewarna..." class="w-full resize-none border-0 bg-transparent p-0 text-[14px] leading-[20px] text-ink placeholder:text-ink-muted/50 focus:ring-0"></textarea>
+          <div class="flex flex-wrap gap-1.5 pt-1 border-t border-hairline/70">
+            <button type="button" onclick="appendNote(&#39;Maag kambuh jika pedas&#39;)" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-linen border border-hairline text-ink-muted hover:text-forest hover:border-sage-border transition-colors">+ Maag jika pedas</button>
+            <button type="button" onclick="appendNote(&#39;Hindari pewarna sintetis&#39;)" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-linen border border-hairline text-ink-muted hover:text-forest hover:border-sage-border transition-colors">+ Hindari pewarna</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Frosted Action Dock -->
+    <footer class="sticky bottom-0 z-20 bg-linen/92 backdrop-blur-md border-t border-hairline px-5 pt-3.5 pb-[max(20px,env(safe-area-inset-bottom))] flex flex-col items-center gap-2">
+      <p id="footer-summary" class="text-[12px] text-ink-muted">3 pantangan siap menyaring label produkmu</p>
+      <button type="button" onclick="window.location.href=&#39;../home-scanner-hub/ScannerHub.html&#39;" class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-forest text-white text-[15px] font-semibold shadow-soft hover:bg-forest-hover active:scale-[0.99] transition-all">
+        <span>Simpan &amp; Mulai Scan</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+      <button type="button" onclick="window.location.href=&#39;../home-scanner-hub/ScannerHub.html&#39;" class="min-h-[34px] px-4 py-1 text-[13px] font-medium text-ink-muted hover:text-ink transition-colors">
+        Lewati dulu
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    function syncCounts() {
+      var total = document.querySelectorAll('.botanical-pill[aria-pressed="true"]').length;
+      document.getElementById('header-active-pill').textContent = total + ' aktif';
+      document.getElementById('footer-summary').textContent = total + ' pantangan siap menyaring label produkmu';
+      ['makanan', 'skincare', 'obat'].forEach(function(cat) {
+        var panel = document.getElementById('panel-' + cat);
+        var badge = document.getElementById('badge-' + cat);
+        if (!panel || !badge) return;
+        var count = panel.querySelectorAll('.botanical-pill[aria-pressed="true"]').length;
+        badge.textContent = count;
+        if (count > 0) badge.classList.remove('hidden');
+        else badge.classList.add('hidden');
+      });
+    }
+
+    function togglePill(btn) {
+      var active = btn.getAttribute('aria-pressed') === 'true';
+      var next = !active;
+      btn.setAttribute('aria-pressed', String(next));
+      var text = btn.querySelector('span:last-child').textContent;
+      if (next) {
+        btn.className = 'botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage-tint border border-sage-border text-forest text-[13px] font-semibold transition-all';
+        btn.innerHTML = '<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">check_circle</span><span>' + text + '</span>';
+      } else {
+        btn.className = 'botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-linen border border-hairline text-ink text-[13px] font-medium hover:border-forest/40 transition-all';
+        btn.innerHTML = '<span>' + text + '</span>';
+      }
+      syncCounts();
+    }
+
+    function addCustomPill(listId, inputId) {
+      var input = document.getElementById(inputId);
+      var val = input.value.trim();
+      if (!val) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', 'true');
+      btn.onclick = function() { togglePill(btn); };
+      btn.className = 'botanical-pill min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage-tint border border-sage-border text-forest text-[13px] font-semibold transition-all';
+      btn.innerHTML = '<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">check_circle</span><span>' + val.replace(/</g, '&lt;') + '</span>';
+      document.getElementById(listId).appendChild(btn);
+      input.value = '';
+      syncCounts();
+    }
+
+    function appendNote(text) {
+      var ta = document.getElementById('input-keluhan');
+      ta.value = ta.value.trim() ? ta.value.trim() + ', ' + text : text;
+      document.getElementById('keluhan-count').textContent = ta.value.length + '/250';
+    }
+
+    function switchCategory(cat) {
+      ['makanan', 'skincare', 'obat'].forEach(function(c) {
+        var tab = document.getElementById('tab-' + c);
+        var panel = document.getElementById('panel-' + c);
+        var badge = document.getElementById('badge-' + c);
+        var isActive = c === cat;
+        tab.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          tab.className = 'min-h-[40px] rounded-full bg-forest text-white text-[13px] font-semibold shadow-pill transition-all inline-flex items-center justify-center gap-1.5';
+          if (badge) badge.className = (parseInt(badge.textContent, 10) > 0 ? '' : 'hidden ') + 'text-[11px] px-1.5 py-0.5 rounded-full bg-white/20 text-white font-mono';
+          panel.removeAttribute('hidden');
+        } else {
+          tab.className = 'min-h-[40px] rounded-full bg-transparent text-ink-muted text-[13px] font-semibold hover:text-ink transition-all inline-flex items-center justify-center gap-1.5';
+          if (badge) badge.className = (parseInt(badge.textContent, 10) > 0 ? '' : 'hidden ') + 'text-[11px] px-1.5 py-0.5 rounded-full bg-forest/10 text-forest font-mono';
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

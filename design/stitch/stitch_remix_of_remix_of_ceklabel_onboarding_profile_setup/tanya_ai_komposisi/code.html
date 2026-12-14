@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanya AI Komposisi — CekLabel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'off-white': '#FAF7F2',
+        'dark-slate': '#1F2421',
+        'safe-emerald': '#1B4332',
+        'safe-tint': '#E6F2EB',
+        'safe-border': '#9AC4AD',
+        'caution-amber': '#B45309',
+        'avoid-crimson': '#B91C1C',
+        'acid-lime': '#D8EFE2',
+        'acid-ink': '#1B4332',
+        'cobalt-ink': '#1B4332',
+        'hairline': '#E5DFD5',
+        'terracotta': '#AC462A',
+        'linen-muted': '#F2EDE4',
+        'light-primary': '#1B4332',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F2EB',
+        'light-on-primary-container': '#133023',
+        'light-secondary': '#1B4332',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8EFE2',
+        'light-on-secondary-container': '#133023',
+        'light-tertiary': '#AC462A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FCECE7',
+        'light-on-tertiary-container': '#5C1E0E',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#450A0A',
+        'light-background': '#FAF7F2',
+        'light-on-background': '#1F2421',
+        'light-surface': '#FAF7F2',
+        'light-surface-dim': '#EAE4DA',
+        'light-surface-bright': '#FAF7F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3EC',
+        'light-surface-container': '#F2EDE4',
+        'light-surface-container-high': '#ECE6DC',
+        'light-surface-container-highest': '#E5DFD5',
+        'light-on-surface': '#1F2421',
+        'light-surface-variant': '#F2EDE4',
+        'light-on-surface-variant': '#646A66',
+        'light-outline': '#E5DFD5',
+        'light-outline-variant': '#D6CFC3',
+        'light-inverse-surface': '#1F2421',
+        'light-inverse-on-surface': '#FAF7F2',
+        'light-inverse-primary': '#9AC4AD',
+        'light-shadow': '#1B4332',
+        'light-scrim': '#1F2421',
+        'light-warning': '#B45309',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF3C7',
+        'light-on-warning-container': '#451A03',
+        'dark-primary': '#9AC4AD',
+        'dark-on-primary': '#0E241A',
+        'dark-primary-container': '#1B4332',
+        'dark-on-primary-container': '#E6F2EB',
+        'dark-secondary': '#9AC4AD',
+        'dark-on-secondary': '#0E241A',
+        'dark-secondary-container': '#1B4332',
+        'dark-on-secondary-container': '#D8EFE2',
+        'dark-tertiary': '#F4A28C',
+        'dark-on-tertiary': '#4A180B',
+        'dark-tertiary-container': '#7A2D19',
+        'dark-on-tertiary-container': '#FCECE7',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#141815',
+        'dark-on-background': '#F2EDE4',
+        'dark-surface': '#141815',
+        'dark-surface-dim': '#141815',
+        'dark-surface-bright': '#262D28',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191E1A',
+        'dark-surface-container': '#1F2520',
+        'dark-surface-container-high': '#272E28',
+        'dark-surface-container-highest': '#2F3830',
+        'dark-on-surface': '#F2EDE4',
+        'dark-surface-variant': '#272E28',
+        'dark-on-surface-variant': '#B5BCB7',
+        'dark-outline': '#3F4741',
+        'dark-outline-variant': '#2E3530',
+        'dark-inverse-surface': '#FAF7F2',
+        'dark-inverse-on-surface': '#1F2421',
+        'dark-inverse-primary': '#1B4332',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-warning': '#FCD34D',
+        'dark-on-warning': '#451A03',
+        'dark-warning-container': '#78350F',
+        'dark-on-warning-container': '#FEF3C7',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .studio-canvas {
+      background-color: #FAF7F2;
+      background-image: radial-gradient(120% 55% at 50% 0%, #E4EFE8 0%, #FAF7F2 68%);
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(27, 67, 50, 0.06);
+    }
+    .chip-shadow {
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.08);
+    }
+    .stamp-tilt-left {
+      transform: none;
+    }
+    .stamp-tilt-right {
+      transform: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="studio-canvas text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto studio-canvas border-x border-hairline" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Area: Header + Context + Chat Thread -->
+    <div class="flex flex-col gap-gutter-lg px-page-margin pt-gutter-lg pb-gutter-lg">
+
+      <!-- Contextual Header -->
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kembali" onclick="goBack()" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <div class="flex flex-col items-center text-center">
+          <h1 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Tanya AI Komposisi</h1>
+          <span id="context-mode-label" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-acid-lime border border-hairline text-dark-slate chip-shadow stamp-tilt-left" data-design-text-token="label-sm">Mode: Skincare</span>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mulai obrolan baru" onclick="resetChat()" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+        </button>
+      </header>
+
+      <!-- Active Product Context & History Selector -->
+      <section aria-label="Konteks produk dari riwayat scan" class="flex flex-col gap-gutter-sm">
+        <article class="rounded-lg bg-light-surface-container-lowest border border-hairline p-gutter-md card-shadow flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span id="context-product-name" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Soothing Barrier Serum</span>
+              <span id="context-product-meta" class="font-body text-label-md text-light-on-surface-variant text-pretty" data-design-text-token="label-md">Profil: Kulit Sensitif • Hindari Alkohol &amp; Parfum</span>
+            </div>
+            <span id="context-product-badge" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-warning-container border border-hairline text-light-on-warning-container font-label text-label-sm tabular-nums chip-shadow stamp-tilt-right" data-design-text-token="label-sm">
+              72% Cocok
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-hairline">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sumber: Riwayat Scan</span>
+            <button type="button" aria-expanded="false" aria-controls="history-picker-panel" onclick="toggleHistoryPicker(this)" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-hairline bg-off-white text-light-on-surface font-label text-label-sm chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">history</span>
+              <span data-design-text-token="label-sm">Pilih Riwayat</span>
+              <span id="history-chevron" class="material-symbols-outlined text-label-lg transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <!-- Collapsible History Picker -->
+          <div id="history-picker-panel" hidden class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <button type="button" onclick="selectHistoryProduct(&#39;serum&#39;)" class="min-h-[44px] w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT border border-hairline bg-off-white text-left transition-colors duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Soothing Barrier Serum</span>
+              <span class="shrink-0 font-label text-label-sm text-light-on-warning-container tabular-nums" data-design-text-token="label-sm">72%</span>
+            </button>
+            <button type="button" onclick="selectHistoryProduct(&#39;cetaphil&#39;)" class="min-h-[44px] w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT border border-hairline bg-off-white text-left transition-colors duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Cetaphil Gentle Cleanser</span>
+              <span class="shrink-0 font-label text-label-sm text-light-on-secondary-container tabular-nums" data-design-text-token="label-sm">96%</span>
+            </button>
+            <button type="button" onclick="selectHistoryProduct(&#39;samyang&#39;)" class="min-h-[44px] w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT border border-hairline bg-off-white text-left transition-colors duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Samyang Buldak Carbonara</span>
+              <span class="shrink-0 font-label text-label-sm text-light-on-error-container tabular-nums" data-design-text-token="label-sm">28%</span>
+            </button>
+            <button type="button" onclick="selectHistoryProduct(&#39;oatside&#39;)" class="min-h-[44px] w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT border border-hairline bg-off-white text-left transition-colors duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Oatside Barista Blend</span>
+              <span class="shrink-0 font-label text-label-sm text-light-on-secondary-container tabular-nums" data-design-text-token="label-sm">95%</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Chat Thread -->
+      <main id="chat-thread" class="flex flex-col gap-gutter-lg" aria-live="polite">
+
+        <!-- User Message 1 -->
+        <div class="flex justify-end">
+          <div class="max-w-[84%] rounded-lg rounded-br-sm bg-cobalt-ink border border-hairline text-light-on-primary px-gutter-lg py-gutter-md card-shadow">
+            <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">Alternatif yang aman untuk kulit sensitif apa?</p>
+          </div>
+        </div>
+
+        <!-- AI Response 1 (with Safe Recommendations) -->
+        <div class="flex justify-start">
+          <article class="w-full rounded-lg rounded-bl-sm bg-light-surface-container-lowest border border-hairline p-gutter-lg card-shadow flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-acid-lime border border-hairline">
+                <span class="material-symbols-outlined text-label-lg text-dark-slate" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+              </span>
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">CekLabel AI</span>
+            </div>
+
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Karena produk ini mengandung <strong class="font-semibold text-light-on-surface">Alcohol Denat</strong> dan <strong class="font-semibold text-light-on-surface">Fragrance</strong>, pilih serum dengan Ceramide atau Centella yang bebas pewangi:
+            </p>
+
+            <!-- Mini Recommendation Cards -->
+            <div class="grid grid-cols-1 gap-gutter-sm">
+              <div class="rounded-DEFAULT bg-safe-tint border border-hairline p-gutter-md chip-shadow flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-headline text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Calming Ceramide Serum</span>
+                  <span class="font-body text-label-md text-light-on-secondary-container" data-design-text-token="label-md">Bebas alkohol &amp; parfum</span>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary border border-hairline text-light-on-secondary font-label text-label-sm tabular-nums chip-shadow" data-design-text-token="label-sm">96% Cocok</span>
+              </div>
+
+              <div class="rounded-DEFAULT bg-safe-tint border border-hairline p-gutter-md chip-shadow flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col min-w-0">
+                  <span class="font-headline text-label-lg text-light-on-surface truncate" data-design-text-token="label-lg">Centella Barrier Drops</span>
+                  <span class="font-body text-label-md text-light-on-secondary-container" data-design-text-token="label-md">Menenangkan kemerahan</span>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-secondary border border-hairline text-light-on-secondary font-label text-label-sm tabular-nums chip-shadow" data-design-text-token="label-sm">94% Cocok</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- User Message 2 -->
+        <div class="flex justify-end">
+          <div class="max-w-[84%] rounded-lg rounded-br-sm bg-cobalt-ink border border-hairline text-light-on-primary px-gutter-lg py-gutter-md card-shadow">
+            <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">Boleh digabung Retinol?</p>
+          </div>
+        </div>
+
+        <!-- AI Response 2 -->
+        <div class="flex justify-start">
+          <article class="w-full rounded-lg rounded-bl-sm bg-light-surface-container-lowest border border-hairline p-gutter-lg card-shadow flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-acid-lime border border-hairline">
+                <span class="material-symbols-outlined text-label-lg text-dark-slate" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+              </span>
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">CekLabel AI</span>
+            </div>
+
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Sebaiknya tidak dipakai bersamaan. <strong class="font-semibold text-light-on-surface">Alcohol Denat</strong> dapat mengikis kelembapan alami kulit dan memperparah iritasi saat dipadukan dengan Retinol. Gunakan di malam yang berbeda.
+            </p>
+          </article>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Sticky Bottom: Quick Follow-up Chips + Chat Input -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-hairline px-page-margin pt-gutter-md pb-[max(16px,env(safe-area-inset-bottom))] flex flex-col gap-gutter-sm">
+
+      <!-- Quick Suggestion Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs pr-gutter-xs" aria-label="Saran pertanyaan cepat">
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="sendQuickQuestion(&#39;Aman untuk ibu hamil?&#39;)" class="min-h-[44px] shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+          <span data-design-text-token="label-md">Aman untuk ibu hamil?</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="sendQuickQuestion(&#39;Cara pakai aman?&#39;)" class="min-h-[44px] shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+          <span data-design-text-token="label-md">Cara pakai aman?</span>
+        </button>
+
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="sendQuickQuestion(&#39;Kandungan pemicu iritasi?&#39;)" class="min-h-[44px] shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-hairline bg-light-surface-container-lowest text-light-on-surface font-label text-label-md chip-shadow transition-all duration-state-change ease-state-change hover:bg-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-slate">
+          <span data-design-text-token="label-md">Kandungan pemicu iritasi?</span>
+        </button>
+      </div>
+
+      <!-- Chat Input Bar -->
+      <form onsubmit="handleChatSubmit(event)" class="flex items-center gap-gutter-sm pl-gutter-lg pr-gutter-xs py-gutter-xs rounded-full border border-hairline bg-off-white chip-shadow focus-within:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+        <label for="chat-input" class="sr-only">Tanya seputar komposisi</label>
+        <input id="chat-input" type="text" placeholder="Tanya seputar komposisi..." class="w-full border-0 bg-transparent p-0 font-body text-base text-light-on-surface placeholder:text-light-outline focus:ring-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Kirim pertanyaan" class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full bg-cobalt-ink border border-hairline text-light-on-primary transition-all duration-state-change ease-state-change hover:bg-dark-slate focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-slate active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </footer>
+
+  </div>
+
+  <script>
+    var historyProducts = {
+      serum: {
+        name: 'Soothing Barrier Serum',
+        mode: 'Mode: Skincare',
+        meta: 'Profil: Kulit Sensitif • Hindari Alkohol & Parfum',
+        badge: '72% Cocok',
+        badgeClass: 'shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-warning-container border border-hairline text-light-on-warning-container font-label text-label-sm tabular-nums chip-shadow stamp-tilt-right',
+        intro: 'Konteks beralih ke Soothing Barrier Serum (72% Cocok). Tanyakan apa saja tentang kandungan atau cara pakainya.'
+      },
+      cetaphil: {
+        name: 'Cetaphil Gentle Cleanser',
+        mode: 'Mode: Skincare',
+        meta: 'Profil: Kulit Sensitif • Bebas alkohol & parfum',
+        badge: '96% Cocok',
+        badgeClass: 'shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-safe-tint border border-hairline text-light-on-secondary-container font-label text-label-sm tabular-nums chip-shadow stamp-tilt-right',
+        intro: 'Konteks beralih ke Cetaphil Gentle Cleanser (96% Cocok). Pembersih ini aman dan bebas parfum untuk kulit sensitifmu.'
+      },
+      samyang: {
+        name: 'Samyang Buldak Carbonara',
+        mode: 'Mode: Makanan',
+        meta: 'Profil: Alergi Susu & GERD • Hindari laktosa & pedas',
+        badge: '28% Cocok',
+        badgeClass: 'shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container border border-hairline text-light-on-error-container font-label text-label-sm tabular-nums chip-shadow stamp-tilt-right',
+        intro: 'Konteks beralih ke Samyang Buldak Carbonara (28% Cocok). Produk ini mengandung bubuk susu/laktosa dan ekstrak cabai pemicu maag.'
+      },
+      oatside: {
+        name: 'Oatside Barista Blend',
+        mode: 'Mode: Makanan',
+        meta: 'Profil: Alergi Susu & GERD • Bebas laktosa',
+        badge: '95% Cocok',
+        badgeClass: 'shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-safe-tint border border-hairline text-light-on-secondary-container font-label text-label-sm tabular-nums chip-shadow stamp-tilt-right',
+        intro: 'Konteks beralih ke Oatside Barista Blend (95% Cocok). Susu oat ini bebas laktosa dan ramah untuk lambung sensitif.'
+      }
+    };
+
+    var currentProductKey = 'serum';
+
+    var presetAnswers = {
+      'Aman untuk ibu hamil?': 'Secara umum Niacinamide dan Ceramide aman untuk ibu hamil, namun tetap perhatikan adanya Fragrance jika kulitmu lebih sensitif selama kehamilan.',
+      'Cara pakai aman?': 'Lakukan patch test terlebih dahulu di belakang telinga selama 24 jam, lalu pakai 2–3 tetes tipis setelah pelembap untuk mengurangi risiko perih.',
+      'Kandungan pemicu iritasi?': 'Dua bahan yang paling berisiko pada produk ini adalah Alcohol Denat (membuat kering) dan Fragrance/Parfum (pemicu kemerahan).'
+    };
+
+    function goBack() {
+      var q = window.location.search;
+      if (q.indexOf('source=home') !== -1) {
+        window.location.href = '../home-scanner-hub/ScannerHub.html';
+      } else if (q.indexOf('source=compare') !== -1) {
+        window.location.href = '../product-comparison/BandingkanProduk.html';
+      } else if (q.indexOf('source=saved') !== -1) {
+        window.location.href = '../saved-products/Tersimpan.html';
+      } else if (q.indexOf('source=avoid') !== -1) {
+        window.location.href = '../saved-products-avoid/JanganBeli.html';
+      } else {
+        window.location.href = '../ingredient-analysis-result/HasilAnalisis.html';
+      }
+    }
+
+    function toggleHistoryPicker(btn) {
+      var panel = document.getElementById('history-picker-panel');
+      var chevron = document.getElementById('history-chevron');
+      var isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      var next = !isExpanded;
+      btn.setAttribute('aria-expanded', String(next));
+      if (panel) {
+        if (next) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      }
+      if (chevron) {
+        chevron.style.transform = next ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
+
+    function selectHistoryProduct(key) {
+      var item = historyProducts[key];
+      if (!item) return;
+      currentProductKey = key;
+
+      var nameEl = document.getElementById('context-product-name');
+      var modeEl = document.getElementById('context-mode-label');
+      var metaEl = document.getElementById('context-product-meta');
+      var badgeEl = document.getElementById('context-product-badge');
+
+      if (nameEl) nameEl.textContent = item.name;
+      if (modeEl) modeEl.textContent = item.mode;
+      if (metaEl) metaEl.textContent = item.meta;
+      if (badgeEl) {
+        badgeEl.textContent = item.badge;
+        badgeEl.className = item.badgeClass;
+      }
+
+      var pickerBtn = document.querySelector('[aria-controls="history-picker-panel"]');
+      if (pickerBtn && pickerBtn.getAttribute('aria-expanded') === 'true') {
+        toggleHistoryPicker(pickerBtn);
+      }
+
+      var thread = document.getElementById('chat-thread');
+      if (thread) {
+        thread.innerHTML =
+          '<div class="flex justify-start">' +
+          '<article class="w-full rounded-lg rounded-bl-sm bg-light-surface-container-lowest border border-hairline p-gutter-lg card-shadow flex flex-col gap-gutter-sm">' +
+          '<div class="flex items-center gap-gutter-xs">' +
+          '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-acid-lime border border-hairline">' +
+          '<span class="material-symbols-outlined text-label-lg text-dark-slate" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">auto_awesome</span>' +
+          '</span>' +
+          '<span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">CekLabel AI</span>' +
+          '</div>' +
+          '<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"></p>' +
+          '</article>' +
+          '</div>';
+        thread.querySelector('p').textContent = item.intro;
+      }
+    }
+
+    function appendMessagePair(questionText, answerText) {
+      var thread = document.getElementById('chat-thread');
+      if (!thread) return;
+
+      var userWrap = document.createElement('div');
+      userWrap.className = 'flex justify-end';
+      userWrap.innerHTML =
+        '<div class="max-w-[84%] rounded-lg rounded-br-sm bg-cobalt-ink border border-hairline text-light-on-primary px-gutter-lg py-gutter-md card-shadow">' +
+        '<p class="font-body text-body-md text-pretty" data-design-text-token="body-md"></p>' +
+        '</div>';
+      userWrap.querySelector('p').textContent = questionText;
+      thread.appendChild(userWrap);
+
+      var aiWrap = document.createElement('div');
+      aiWrap.className = 'flex justify-start';
+      aiWrap.innerHTML =
+        '<article class="w-full rounded-lg rounded-bl-sm bg-light-surface-container-lowest border border-hairline p-gutter-lg card-shadow flex flex-col gap-gutter-sm">' +
+        '<div class="flex items-center gap-gutter-xs">' +
+        '<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-acid-lime border border-hairline">' +
+        '<span class="material-symbols-outlined text-label-lg text-dark-slate" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">auto_awesome</span>' +
+        '</span>' +
+        '<span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">CekLabel AI</span>' +
+        '</div>' +
+        '<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md"></p>' +
+        '</article>';
+      aiWrap.querySelector('p').textContent = answerText;
+      thread.appendChild(aiWrap);
+
+      aiWrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+
+    function sendQuickQuestion(q) {
+      var item = historyProducts[currentProductKey];
+      var answer = presetAnswers[q] || ('Berdasarkan komposisi ' + item.name + ' dan profil pantanganmu, cek kembali label kemasan sebelum konsumsi atau pemakaian rutin.');
+      appendMessagePair(q, answer);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      var input = document.getElementById('chat-input');
+      if (!input) return;
+      var text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      var item = historyProducts[currentProductKey];
+      var answer = presetAnswers[text] || ('Berdasarkan komposisi ' + item.name + ' (' + item.badge + '), AI menyesuaikan analisis dengan profil pantanganmu.');
+      appendMessagePair(text, answer);
+    }
+
+    function resetChat() {
+      selectHistoryProduct(currentProductKey);
+    }
+  </script>
+
+
+</body></html>

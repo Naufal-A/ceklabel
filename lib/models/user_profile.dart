@@ -10,12 +10,14 @@ class FoodProfile {
     this.stomachSensitivities = const [],
     this.dietRestrictions = const [],
     this.customBlacklist = const [],
+    this.note = '',
   });
 
   final List<String> allergies;
   final List<String> stomachSensitivities;
   final List<String> dietRestrictions;
   final List<String> customBlacklist;
+  final String note;
 
   bool get isEmpty =>
       allergies.isEmpty &&
@@ -30,21 +32,24 @@ class FoodProfile {
     List<String>? stomachSensitivities,
     List<String>? dietRestrictions,
     List<String>? customBlacklist,
+    String? note,
   }) {
     return FoodProfile(
       allergies: allergies ?? this.allergies,
       stomachSensitivities: stomachSensitivities ?? this.stomachSensitivities,
       dietRestrictions: dietRestrictions ?? this.dietRestrictions,
       customBlacklist: customBlacklist ?? this.customBlacklist,
+      note: note ?? this.note,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'allergies': allergies,
-        'stomachSensitivities': stomachSensitivities,
-        'dietRestrictions': dietRestrictions,
-        'customBlacklist': customBlacklist,
-      };
+    'allergies': allergies,
+    'stomachSensitivities': stomachSensitivities,
+    'dietRestrictions': dietRestrictions,
+    'customBlacklist': customBlacklist,
+    if (note.isNotEmpty) 'catatan': note,
+  };
 
   factory FoodProfile.fromJson(Map<String, dynamic> json) {
     return FoodProfile(
@@ -52,6 +57,7 @@ class FoodProfile {
       stomachSensitivities: _stringList(json['stomachSensitivities']),
       dietRestrictions: _stringList(json['dietRestrictions']),
       customBlacklist: _stringList(json['customBlacklist']),
+      note: (json['catatan'] ?? '').toString(),
     );
   }
 }
@@ -61,42 +67,49 @@ class SkincareProfile {
     this.skinTypes = const [],
     this.avoidIngredients = const [],
     this.customBlacklist = const [],
+    this.note = '',
   });
 
   final List<String> skinTypes;
   final List<String> avoidIngredients;
   final List<String> customBlacklist;
+  final String note;
 
   bool get isEmpty =>
-      skinTypes.isEmpty &&
-      avoidIngredients.isEmpty &&
-      customBlacklist.isEmpty;
+      skinTypes.isEmpty && avoidIngredients.isEmpty && customBlacklist.isEmpty;
 
-  List<String> get absoluteBlacklist => [...avoidIngredients, ...customBlacklist];
+  List<String> get absoluteBlacklist => [
+    ...avoidIngredients,
+    ...customBlacklist,
+  ];
 
   SkincareProfile copyWith({
     List<String>? skinTypes,
     List<String>? avoidIngredients,
     List<String>? customBlacklist,
+    String? note,
   }) {
     return SkincareProfile(
       skinTypes: skinTypes ?? this.skinTypes,
       avoidIngredients: avoidIngredients ?? this.avoidIngredients,
       customBlacklist: customBlacklist ?? this.customBlacklist,
+      note: note ?? this.note,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'skinTypes': skinTypes,
-        'avoidIngredients': avoidIngredients,
-        'customBlacklist': customBlacklist,
-      };
+    'skinTypes': skinTypes,
+    'avoidIngredients': avoidIngredients,
+    'customBlacklist': customBlacklist,
+    if (note.isNotEmpty) 'catatan': note,
+  };
 
   factory SkincareProfile.fromJson(Map<String, dynamic> json) {
     return SkincareProfile(
       skinTypes: _stringList(json['skinTypes']),
       avoidIngredients: _stringList(json['avoidIngredients']),
       customBlacklist: _stringList(json['customBlacklist']),
+      note: (json['catatan'] ?? '').toString(),
     );
   }
 }
@@ -107,12 +120,14 @@ class MedicineProfile {
     this.activeIngredientAllergies = const [],
     this.specialNeeds = const [],
     this.customBlacklist = const [],
+    this.note = '',
   });
 
   final List<String> conditions;
   final List<String> activeIngredientAllergies;
   final List<String> specialNeeds;
   final List<String> customBlacklist;
+  final String note;
 
   bool get isEmpty =>
       conditions.isEmpty &&
@@ -120,14 +135,17 @@ class MedicineProfile {
       specialNeeds.isEmpty &&
       customBlacklist.isEmpty;
 
-  List<String> get absoluteBlacklist =>
-      [...activeIngredientAllergies, ...customBlacklist];
+  List<String> get absoluteBlacklist => [
+    ...activeIngredientAllergies,
+    ...customBlacklist,
+  ];
 
   MedicineProfile copyWith({
     List<String>? conditions,
     List<String>? activeIngredientAllergies,
     List<String>? specialNeeds,
     List<String>? customBlacklist,
+    String? note,
   }) {
     return MedicineProfile(
       conditions: conditions ?? this.conditions,
@@ -135,15 +153,17 @@ class MedicineProfile {
           activeIngredientAllergies ?? this.activeIngredientAllergies,
       specialNeeds: specialNeeds ?? this.specialNeeds,
       customBlacklist: customBlacklist ?? this.customBlacklist,
+      note: note ?? this.note,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'conditions': conditions,
-        'activeIngredientAllergies': activeIngredientAllergies,
-        'specialNeeds': specialNeeds,
-        'customBlacklist': customBlacklist,
-      };
+    'conditions': conditions,
+    'activeIngredientAllergies': activeIngredientAllergies,
+    'specialNeeds': specialNeeds,
+    'customBlacklist': customBlacklist,
+    if (note.isNotEmpty) 'catatan': note,
+  };
 
   factory MedicineProfile.fromJson(Map<String, dynamic> json) {
     return MedicineProfile(
@@ -151,6 +171,7 @@ class MedicineProfile {
       activeIngredientAllergies: _stringList(json['activeIngredientAllergies']),
       specialNeeds: _stringList(json['specialNeeds']),
       customBlacklist: _stringList(json['customBlacklist']),
+      note: (json['catatan'] ?? '').toString(),
     );
   }
 }
@@ -162,24 +183,28 @@ class UserProfile {
     this.skincare = const SkincareProfile(),
     this.medicine = const MedicineProfile(),
     this.onboardingCompleted = false,
+    this.nickname = '',
   });
 
   final FoodProfile food;
   final SkincareProfile skincare;
   final MedicineProfile medicine;
   final bool onboardingCompleted;
+  final String nickname;
 
   UserProfile copyWith({
     FoodProfile? food,
     SkincareProfile? skincare,
     MedicineProfile? medicine,
     bool? onboardingCompleted,
+    String? nickname,
   }) {
     return UserProfile(
       food: food ?? this.food,
       skincare: skincare ?? this.skincare,
       medicine: medicine ?? this.medicine,
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
+      nickname: nickname ?? this.nickname,
     );
   }
 
@@ -208,11 +233,12 @@ class UserProfile {
   }
 
   Map<String, dynamic> toJson() => {
-        'food': food.toJson(),
-        'skincare': skincare.toJson(),
-        'medicine': medicine.toJson(),
-        'onboardingCompleted': onboardingCompleted,
-      };
+    'food': food.toJson(),
+    'skincare': skincare.toJson(),
+    'medicine': medicine.toJson(),
+    'onboardingCompleted': onboardingCompleted,
+    if (nickname.isNotEmpty) 'nickname': nickname,
+  };
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
     return UserProfile(
@@ -226,6 +252,7 @@ class UserProfile {
           ? MedicineProfile.fromJson(json['medicine'] as Map<String, dynamic>)
           : const MedicineProfile(),
       onboardingCompleted: json['onboardingCompleted'] == true,
+      nickname: (json['nickname'] ?? '').toString(),
     );
   }
 }

@@ -49,3 +49,6 @@ app.*.map.json
 
 # Environment variables (API keys)
 .env
+
+# Arsip desain Stitch (hasil ekstrak ada di design/)
+*.zip
