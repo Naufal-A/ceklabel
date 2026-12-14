@@ -59,12 +59,19 @@ class HomeScreen extends ConsumerWidget {
               Row(
                 children: [
                   const BrandBadge(),
-                  const Spacer(),
-                  ClSmallButton(
-                    label: profileLabel,
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ProfilePreferencesScreen(),
+                  const SizedBox(width: AppSpace.sm),
+                  // Pill profil mengambil sisa lebar lalu labelnya membungkus,
+                  // jadi header tidak meluap di layar sempit.
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: ClSmallButton(
+                        label: profileLabel,
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const ProfilePreferencesScreen(),
+                          ),
+                        ),
                       ),
                     ),
                   ),

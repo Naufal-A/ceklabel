@@ -286,7 +286,13 @@ class ClSmallButton extends StatelessWidget {
               Icon(leadingIcon, size: 16, color: AppColors.ink),
               const SizedBox(width: 4),
             ],
-            Text(label, style: AppType.monoSm),
+            Flexible(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: AppType.monoSm,
+              ),
+            ),
             if (trailingIcon != null) ...[
               const SizedBox(width: 4),
               Icon(trailingIcon, size: 16, color: AppColors.ink),
@@ -335,9 +341,12 @@ class ClPrimaryButton extends StatelessWidget {
               Icon(icon, size: 20, color: AppColors.white),
               const SizedBox(width: 8),
             ],
-            Text(
-              label,
-              style: AppType.labelLg.copyWith(color: AppColors.white),
+            Flexible(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: AppType.labelLg.copyWith(color: AppColors.white),
+              ),
             ),
           ],
         ),
@@ -384,7 +393,13 @@ class ClSecondaryButton extends StatelessWidget {
               Icon(icon, size: 20, color: AppColors.ink),
               const SizedBox(width: 8),
             ],
-            Text(label, style: AppType.labelLg),
+            Flexible(
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                style: AppType.labelLg,
+              ),
+            ),
           ],
         ),
       ),
