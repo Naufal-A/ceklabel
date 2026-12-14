@@ -7,7 +7,7 @@ import '../../models/saved_product.dart';
 import '../../models/scan_mode.dart';
 import '../../providers/library_provider.dart';
 import '../widgets/cl_widgets.dart';
-import 'coming_soon_page.dart';
+import 'ask_ai_screen.dart';
 import 'compare_picker_screen.dart';
 
 /// T13 — Bandingkan produk head-to-head.
@@ -129,20 +129,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
           child: ClAiFab(
             semanticLabel: 'Tanya AI tentang perbandingan',
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => Scaffold(
-                  backgroundColor: AppColors.canvas,
-                  body: AppCanvas(
-                    child: ComingSoonPage(
-                      title: 'Tanya AI Komposisi',
-                      description:
-                          'Tanya jawab tentang perbandingan produk. Tiket T09 '
-                          'di docs/tickets/ui-tickets.md.',
-                      ticket: 'T09',
-                    ),
-                  ),
-                ),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const AskAiScreen()),
             ),
           ),
         ),

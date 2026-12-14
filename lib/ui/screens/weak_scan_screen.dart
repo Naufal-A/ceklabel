@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_tokens.dart';
 import '../widgets/cl_widgets.dart';
-import 'coming_soon_page.dart';
+import 'ask_ai_screen.dart';
 
 /// Layar T05 — label kurang jelas. Ditampilkan saat foto gagal dianalisis
 /// agar pengguna mendapat panduan foto ulang, bukan pesan galat mentah.
@@ -27,20 +27,7 @@ class WeakScanScreen extends StatelessWidget {
 
   void _openTyped(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => Scaffold(
-          backgroundColor: AppColors.canvas,
-          body: AppCanvas(
-            child: ComingSoonPage(
-              title: 'Tanya AI Komposisi',
-              description:
-                  'Ketik komposisi tanpa foto. Tiket T09 di '
-                  'docs/tickets/ui-tickets.md.',
-              ticket: 'T09',
-            ),
-          ),
-        ),
-      ),
+      MaterialPageRoute<void>(builder: (_) => const AskAiScreen()),
     );
   }
 

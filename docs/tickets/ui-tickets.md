@@ -38,7 +38,14 @@ cek visual, commit, push. Batch berikutnya lanjut dari tiket yang belum dicentan
   - Kartu ringkasan skor, kartu bahan berborder 2px, akordeon bahan aman,
     chip pertanyaan lanjutan, footer Bandingkan / Simpan.
   - Tombol Ambil Foto & Upload Galeri di home membuka layar ini.
-- [ ] **T09 Tanya AI komposisi** (`tanya_ai_komposisi`)
+- [x] **T09 Tanya AI komposisi** (`tanya_ai_komposisi`)
+  - `lib/ui/screens/ask_ai_screen.dart`: header dengan pill mode dan tombol
+    obrolan baru, kartu konteks produk (skor + ringkasan profil), panel
+    "Pilih Riwayat", gelembung pertanyaan, kartu jawaban CekLabel AI, chip
+    pertanyaan cepat, dan kolom ketik.
+  - Dipakai dari FAB di Scan, Bandingkan, Tersimpan, chip di layar hasil, dan
+    tombol "Ketik Produk" di layar label kurang jelas.
+  - Jawaban memakai `ScanNotifier.askFollowUp` yang sudah ada.
 
 ## Batch 3 — Tersimpan, Profil, Bandingkan
 

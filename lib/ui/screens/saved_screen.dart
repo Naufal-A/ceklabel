@@ -6,7 +6,7 @@ import '../../models/analysis_result.dart';
 import '../../models/saved_product.dart';
 import '../../providers/library_provider.dart';
 import '../widgets/cl_widgets.dart';
-import 'coming_soon_page.dart';
+import 'ask_ai_screen.dart';
 import 'profile_preferences_screen.dart';
 
 /// Tersimpan (T10 Produk Aman, T11 Jangan Beli).
@@ -94,20 +94,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           child: ClAiFab(
             semanticLabel: 'Tanya AI tentang produk tersimpan',
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => Scaffold(
-                  backgroundColor: AppColors.canvas,
-                  body: AppCanvas(
-                    child: ComingSoonPage(
-                      title: 'Tanya AI Komposisi',
-                      description:
-                          'Tanya jawab tentang produk tersimpan. Tiket T09 di '
-                          'docs/tickets/ui-tickets.md.',
-                      ticket: 'T09',
-                    ),
-                  ),
-                ),
-              ),
+              MaterialPageRoute<void>(builder: (_) => const AskAiScreen()),
             ),
           ),
         ),

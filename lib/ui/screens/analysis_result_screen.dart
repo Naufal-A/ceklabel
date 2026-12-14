@@ -6,6 +6,7 @@ import '../../models/analysis_result.dart';
 import '../../models/saved_product.dart';
 import '../../providers/library_provider.dart';
 import '../widgets/cl_widgets.dart';
+import 'ask_ai_screen.dart';
 import 'coming_soon_page.dart';
 
 /// Layar hasil analisis (T06 AMAN, T07 BAHAYA, T08 umum).
@@ -145,11 +146,10 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
                       ],
                       _FollowUpChips(
                         questions: result.mode.defaultFollowUps,
-                        onTap: (question) => _openComingSoon(
-                          'Tanya AI Komposisi',
-                          'Tanya jawab "$question" setelah scan. '
-                              'Tiket T09 di docs/tickets/ui-tickets.md.',
-                          'T09',
+                        onTap: (_) => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const AskAiScreen(),
+                          ),
                         ),
                       ),
                     ],

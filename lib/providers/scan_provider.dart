@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../models/analysis_result.dart';
+import '../models/saved_product.dart';
 import '../models/scan_mode.dart';
 import 'app_providers.dart';
 import 'library_provider.dart';
@@ -190,6 +191,21 @@ class ScanNotifier extends Notifier<ScanState> {
         errorMessage: 'Gagal menjawab pertanyaan lanjutan: $e',
       );
     }
+  }
+
+  /// Pakai produk dari riwayat sebagai konteks tanya jawab.
+  void setContext(SavedProduct product) {
+    state = state.copyWith(
+      result: product.result,
+      activeMode: product.mode,
+      savedProductId: product.id,
+      followUps: const [],
+      clearError: true,
+    );
+  }
+
+  void clearFollowUps() {
+    state = state.copyWith(followUps: const [], clearError: true);
   }
 
   void reset() {
