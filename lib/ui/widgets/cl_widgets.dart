@@ -665,6 +665,33 @@ class StatusPill extends StatelessWidget {
   }
 }
 
+/// Tombol bulat AI (auto_awesome) di kanan bawah.
+class ClAiFab extends StatelessWidget {
+  const ClAiFab({super.key, required this.onTap, this.semanticLabel});
+
+  final VoidCallback onTap;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return _StampPress(
+      onTap: onTap,
+      semanticLabel: semanticLabel ?? 'Tanya AI Komposisi',
+      child: (pressed) => Container(
+        width: 56,
+        height: 56,
+        decoration: BoxDecoration(
+          color: AppColors.acidLime,
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.hairline),
+          boxShadow: pressed ? null : AppShadows.card,
+        ),
+        child: const Icon(Icons.auto_awesome, size: 20, color: AppColors.ink),
+      ),
+    );
+  }
+}
+
 /// Bottom navigation 3 tab: Scan, Bandingkan, Tersimpan.
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({super.key, required this.index, required this.onChanged});

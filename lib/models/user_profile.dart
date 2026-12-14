@@ -184,6 +184,8 @@ class UserProfile {
     this.medicine = const MedicineProfile(),
     this.onboardingCompleted = false,
     this.nickname = '',
+    this.aliasDetection = true,
+    this.conflictAlert = true,
   });
 
   final FoodProfile food;
@@ -192,12 +194,31 @@ class UserProfile {
   final bool onboardingCompleted;
   final String nickname;
 
+  /// Preferensi pemindaian: deteksi nama samaran bahan (whey = susu).
+  final bool aliasDetection;
+
+  /// Preferensi pemindaian: peringatkan bahan aktif yang bentrok.
+  final bool conflictAlert;
+
+  /// Semua pantangan aktif dari tiga domain, untuk ringkasan di profil.
+  List<String> get allPantangan => [
+    ...food.allergies,
+    ...food.stomachSensitivities,
+    ...food.dietRestrictions,
+    ...skincare.avoidIngredients,
+    ...skincare.skinTypes,
+    ...medicine.activeIngredientAllergies,
+    ...medicine.conditions,
+  ];
+
   UserProfile copyWith({
     FoodProfile? food,
     SkincareProfile? skincare,
     MedicineProfile? medicine,
     bool? onboardingCompleted,
     String? nickname,
+    bool? aliasDetection,
+    bool? conflictAlert,
   }) {
     return UserProfile(
       food: food ?? this.food,
@@ -205,6 +226,8 @@ class UserProfile {
       medicine: medicine ?? this.medicine,
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
       nickname: nickname ?? this.nickname,
+      aliasDetection: aliasDetection ?? this.aliasDetection,
+      conflictAlert: conflictAlert ?? this.conflictAlert,
     );
   }
 
@@ -238,6 +261,8 @@ class UserProfile {
     'medicine': medicine.toJson(),
     'onboardingCompleted': onboardingCompleted,
     if (nickname.isNotEmpty) 'nickname': nickname,
+    'aliasDetection': aliasDetection,
+    'conflictAlert': conflictAlert,
   };
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
@@ -253,6 +278,8 @@ class UserProfile {
           : const MedicineProfile(),
       onboardingCompleted: json['onboardingCompleted'] == true,
       nickname: (json['nickname'] ?? '').toString(),
+      aliasDetection: json['aliasDetection'] != false,
+      conflictAlert: json['conflictAlert'] != false,
     );
   }
 }

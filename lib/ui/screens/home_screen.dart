@@ -12,7 +12,7 @@ import '../../providers/scan_provider.dart';
 import '../widgets/cl_widgets.dart';
 import 'analysis_result_screen.dart';
 import 'coming_soon_page.dart';
-import 'profile_setup_screen.dart';
+import 'profile_preferences_screen.dart';
 import 'weak_scan_screen.dart';
 
 /// Home / Scanner Hub — layar utama pemindaian.
@@ -64,7 +64,7 @@ class HomeScreen extends ConsumerWidget {
                     label: profileLabel,
                     onPressed: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => const ProfileSetupScreen(),
+                        builder: (_) => const ProfilePreferencesScreen(),
                       ),
                     ),
                   ),

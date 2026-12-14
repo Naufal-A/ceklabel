@@ -42,9 +42,22 @@ cek visual, commit, push. Batch berikutnya lanjut dari tiket yang belum dicentan
 
 ## Batch 3 — Tersimpan, Profil, Bandingkan
 
-- [ ] **T10 Tersimpan / Saved hub** (`saved_products_profile_hub`)
-- [ ] **T11 Tersimpan — Jangan Beli** (`tersimpan_jangan_beli`)
-- [ ] **T12 Profil preferensi** (`profil_preferensi`)
-- [ ] **T13 Bandingkan produk head-to-head** (`product_comparison_head_to_head`)
-- [ ] **T14 Ganti produk pembanding** (`ganti_produk_pembanding_pilihan_1_2`)
+- [x] **T10 Tersimpan / Saved hub** (`saved_products_profile_hub`)
+  - `lib/ui/screens/saved_screen.dart`: judul + chip Edit Profil, dua tab
+    (Produk Aman / Jangan Beli) dengan jumlah, kartu produk, FAB AI.
+  - Tombol bookmark menghapus produk dari Tersimpan (kembali ke riwayat).
+- [x] **T11 Tersimpan — Jangan Beli** (`tersimpan_jangan_beli`)
+  - Tab kedua di layar yang sama: kartu berborder 2px crimson, alasan singkat,
+    pill HINDARI.
+- [x] **T12 Profil preferensi** (`profil_preferensi`)
+  - `lib/ui/screens/profile_preferences_screen.dart`: pill jumlah pantangan,
+    kartu profil (inisial, nama, chip pantangan, tombol Ubah), dua switch
+    preferensi yang tersimpan di profil, footer Simpan & Lanjut Pindai.
+- [x] **T13 Bandingkan produk head-to-head** (`product_comparison_head_to_head`)
+  - `lib/ui/screens/compare_screen.dart`: tab mode, dua kartu Pilihan 1/2,
+    tabel tiga baris (peringatan bahan, skor, bahan aman), Kesimpulan AI.
+- [x] **T14 Ganti produk pembanding** (`ganti_produk_pembanding_pilihan_1_2`)
+  - `lib/ui/screens/compare_picker_screen.dart`: tab slot, banner produk aktif,
+    pencarian, daftar produk per mode, tombol Terapkan ke Pilihan N.
+  - Slot perbandingan disimpan per mode di `LibraryState.compareByMode`.
 - [ ] **T15 Review visual menyeluruh** (`concept_botanical_editorial` sebagai acuan rasa)

@@ -2,16 +2,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/analysis_result.dart';
 import '../models/saved_product.dart';
+import '../models/scan_mode.dart';
 import 'app_providers.dart';
 
 class LibraryState {
   const LibraryState({
     this.products = const [],
-    this.compareIds = const [],
+    this.compareByMode = const {},
   });
 
   final List<SavedProduct> products;
-  final List<String> compareIds;
+
+  /// Dua id produk yang dipilih untuk dibandingkan, dipisah per mode scan.
+  final Map<String, List<String>> compareByMode;
 
   List<SavedProduct> get safeProducts =>
       products.where((p) => p.category == BookmarkCategory.safe).toList();
@@ -19,18 +22,24 @@ class LibraryState {
   List<SavedProduct> get avoidProducts =>
       products.where((p) => p.category == BookmarkCategory.avoid).toList();
 
-  List<SavedProduct> get compareSelection => products
-      .where((p) => compareIds.contains(p.id))
-      .take(2)
-      .toList();
+  List<String> compareIdsFor(ScanMode mode) =>
+      compareByMode[mode.key] ?? const [];
+
+  List<SavedProduct> compareSelectionFor(ScanMode mode) {
+    final ids = compareIdsFor(mode);
+    return products.where((p) => ids.contains(p.id)).take(2).toList();
+  }
+
+  List<SavedProduct> productsFor(ScanMode mode) =>
+      products.where((p) => p.mode == mode).toList();
 
   LibraryState copyWith({
     List<SavedProduct>? products,
-    List<String>? compareIds,
+    Map<String, List<String>>? compareByMode,
   }) {
     return LibraryState(
       products: products ?? this.products,
-      compareIds: compareIds ?? this.compareIds,
+      compareByMode: compareByMode ?? this.compareByMode,
     );
   }
 }
@@ -75,14 +84,31 @@ class LibraryNotifier extends Notifier<LibraryState> {
 
   Future<void> removeProduct(String productId) async {
     final updated = state.products.where((p) => p.id != productId).toList();
-    final updatedCompare =
-        state.compareIds.where((id) => id != productId).toList();
-    state = state.copyWith(products: updated, compareIds: updatedCompare);
+    final updatedCompare = {
+      for (final entry in state.compareByMode.entries)
+        entry.key: entry.value.where((id) => id != productId).toList(),
+    };
+    state = state.copyWith(
+      products: updated,
+      compareByMode: updatedCompare,
+    );
     await ref.read(storageServiceProvider).saveProducts(updated);
   }
 
-  void toggleCompare(String productId) {
-    final current = List<String>.from(state.compareIds);
+  /// Isi satu slot perbandingan (0 atau 1) untuk mode tertentu.
+  void setCompareSlot(ScanMode mode, int slot, String productId) {
+    final current = List<String>.from(state.compareIdsFor(mode));
+    while (current.length < 2) {
+      current.add('');
+    }
+    current[slot] = productId;
+    state = state.copyWith(
+      compareByMode: {...state.compareByMode, mode.key: current},
+    );
+  }
+
+  void toggleCompare(ScanMode mode, String productId) {
+    final current = List<String>.from(state.compareIdsFor(mode));
     if (current.contains(productId)) {
       current.remove(productId);
     } else {
@@ -91,11 +117,15 @@ class LibraryNotifier extends Notifier<LibraryState> {
       }
       current.add(productId);
     }
-    state = state.copyWith(compareIds: current);
+    state = state.copyWith(
+      compareByMode: {...state.compareByMode, mode.key: current},
+    );
   }
 
-  void clearCompare() {
-    state = state.copyWith(compareIds: const []);
+  void clearCompare(ScanMode mode) {
+    state = state.copyWith(
+      compareByMode: {...state.compareByMode, mode.key: const []},
+    );
   }
 }
 

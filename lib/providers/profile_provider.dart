@@ -29,6 +29,17 @@ class ProfileNotifier extends Notifier<UserProfile> {
     await ref.read(storageServiceProvider).saveProfile(state);
   }
 
+  Future<void> updatePreferences({
+    bool? aliasDetection,
+    bool? conflictAlert,
+  }) async {
+    state = state.copyWith(
+      aliasDetection: aliasDetection,
+      conflictAlert: conflictAlert,
+    );
+    await ref.read(storageServiceProvider).saveProfile(state);
+  }
+
   Future<void> completeOnboarding() async {
     state = state.copyWith(onboardingCompleted: true);
     await ref.read(storageServiceProvider).saveProfile(state);

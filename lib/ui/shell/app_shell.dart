@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_tokens.dart';
 import '../../providers/profile_provider.dart';
-import '../screens/coming_soon_page.dart';
+import '../screens/compare_screen.dart';
 import '../screens/home_screen.dart';
 import '../screens/profile_setup_screen.dart';
+import '../screens/saved_screen.dart';
 import '../widgets/cl_widgets.dart';
 
 /// Shell navigasi utama: Scan, Bandingkan, Tersimpan.
@@ -21,22 +22,10 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Widget> pages = [
+    final pages = [
       const HomeScreen(),
-      ComingSoonPage(
-        title: 'Bandingkan Produk',
-        description:
-            'Bandingkan dua produk head-to-head. Tiket T13 dan T14 di '
-            'docs/tickets/ui-tickets.md.',
-        ticket: 'T13',
-      ),
-      ComingSoonPage(
-        title: 'Tersimpan',
-        description:
-            'Daftar produk aman, produk yang harus dihindari, dan riwayat '
-            'scan. Tiket T10 dan T11 di docs/tickets/ui-tickets.md.',
-        ticket: 'T10',
-      ),
+      CompareScreen(onScanRequest: () => setState(() => _index = 0)),
+      const SavedScreen(),
     ];
 
     return Scaffold(
