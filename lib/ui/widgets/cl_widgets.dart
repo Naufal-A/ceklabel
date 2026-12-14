@@ -725,7 +725,7 @@ class ClSwitch extends StatelessWidget {
           padding: const EdgeInsets.all(2),
           alignment: value ? Alignment.centerRight : Alignment.centerLeft,
           decoration: BoxDecoration(
-            color: value ? AppColors.sageTint : AppColors.linen,
+            color: value ? AppColors.sageTint : AppColors.hairlineSoft,
             borderRadius: AppRadius.pill,
             border: Border.all(color: AppColors.hairline),
           ),
@@ -733,7 +733,7 @@ class ClSwitch extends StatelessWidget {
             width: 20,
             height: 20,
             decoration: BoxDecoration(
-              color: value ? AppColors.forestBright : AppColors.ink,
+              color: value ? AppColors.forestBright : AppColors.inkMuted,
               shape: BoxShape.circle,
             ),
           ),
