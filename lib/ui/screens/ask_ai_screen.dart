@@ -203,7 +203,7 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
                 enabled: (result != null || widget.manual) &&
                     !scan.isFollowUpLoading,
                 hintText: widget.manual && result == null
-                    ? 'Contoh: Cetaphil Gentle Skin Cleanser'
+                    ? 'Contoh: Cetaphil Cleanser'
                     : null,
                 onSend: _send,
               ),

@@ -337,7 +337,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
             onChanged: (_) => setState(() {}),
             style: AppType.bodyMd.copyWith(fontSize: 16),
             decoration: InputDecoration.collapsed(
-              hintText: 'Ceritakan keluhan atau pantangan spesifikmu, mis. maag kambuh jika kena pedas atau alergi pewarna tertentu...',
+              hintText: 'Ceritakan keluhan atau pantanganmu, mis. maag kambuh saat pedas.',
               hintStyle: AppType.bodyMd.copyWith(
                 fontSize: 16,
                 color: AppColors.inkMuted,
