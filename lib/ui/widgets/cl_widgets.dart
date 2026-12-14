@@ -15,30 +15,51 @@ class AppCanvas extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth < 448 ? constraints.maxWidth : 448.0;
-        return DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -1.3),
-              radius: 1.35,
-              stops: [0, 0.68],
-              colors: [AppColors.canvasWash, AppColors.canvas],
-            ),
-          ),
-          child: Center(
-            child: SizedBox(
-              width: width,
-              height: constraints.maxHeight,
+        return Stack(
+          children: [
+            // Wash sage yang turun dari atas layar, seperti desain Stitch:
+            // radial-gradient(120% 55% at 50% 0%, #E4EFE8 0%, #FAF7F2 68%).
+            const Positioned.fill(
               child: DecoratedBox(
-                decoration: const BoxDecoration(
-                  color: AppColors.canvas,
-                  border: Border.symmetric(
-                    vertical: BorderSide(color: AppColors.hairline),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0, 0.34],
+                    colors: [AppColors.canvasWash, AppColors.canvas],
                   ),
                 ),
-                child: child,
               ),
             ),
-          ),
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment(0, -1.05),
+                    radius: 1.0,
+                    stops: [0, 0.62],
+                    colors: [AppColors.canvasWashSoft, Color(0x00FAF7F2)],
+                  ),
+                ),
+              ),
+            ),
+            Center(
+              child: SizedBox(
+                width: width,
+                height: constraints.maxHeight,
+                // Kolom transparan: wash di belakang tetap terlihat,
+                // sama seperti body pada desain Stitch.
+                child: DecoratedBox(
+                  decoration: const BoxDecoration(
+                    border: Border.symmetric(
+                      vertical: BorderSide(color: AppColors.hairline),
+                    ),
+                  ),
+                  child: child,
+                ),
+              ),
+            ),
+          ],
         );
       },
     );
@@ -452,6 +473,12 @@ class ClSegmentedTabs extends StatelessWidget {
   final double fontSize;
   final String? semanticLabel;
 
+  /// Posisi horizontal pill aktif: -1 kiri, 0 tengah, 1 kanan.
+  double get _alignmentX {
+    if (labels.length < 2) return 0;
+    return 2 * index / (labels.length - 1) - 1;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -461,45 +488,63 @@ class ClSegmentedTabs extends StatelessWidget {
         borderRadius: AppRadius.pill,
         border: Border.all(color: AppColors.hairline),
       ),
-      child: Row(
-        children: List.generate(labels.length, (i) {
-          final active = i == index;
-          return Expanded(
-            child: Semantics(
-              button: true,
-              selected: active,
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => onChanged(i),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 100),
-                  curve: Curves.easeOut,
-                  constraints: const BoxConstraints(minHeight: 44),
-                  alignment: Alignment.center,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final slotWidth = constraints.maxWidth / labels.length;
+          return Stack(
+            children: [
+              // Pill aktif yang meluncur ke slot baru.
+              AnimatedAlign(
+                duration: const Duration(milliseconds: 260),
+                curve: const Cubic(0.2, 0, 0, 1),
+                alignment: Alignment(_alignmentX, 0),
+                child: Container(
+                  width: slotWidth,
+                  height: 44,
                   decoration: BoxDecoration(
-                    color: active ? AppColors.acidLime : Colors.transparent,
+                    color: AppColors.acidLime,
                     borderRadius: AppRadius.pill,
-                    border: Border.all(
-                      color: active ? AppColors.hairline : Colors.transparent,
-                    ),
-                    boxShadow: active ? AppShadows.chip : null,
-                  ),
-                  child: Text(
-                    labels[i],
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: AppType.body,
-                      fontSize: fontSize,
-                      height: 18 / fontSize,
-                      fontWeight: FontWeight.w600,
-                      color: active ? AppColors.ink : AppColors.inkMuted,
-                    ),
+                    border: Border.all(color: AppColors.hairline),
+                    boxShadow: AppShadows.chip,
                   ),
                 ),
               ),
-            ),
+              Row(
+                children: List.generate(labels.length, (i) {
+                  final active = i == index;
+                  return Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: active,
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTap: () => onChanged(i),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 44),
+                          alignment: Alignment.center,
+                          child: AnimatedDefaultTextStyle(
+                            duration: const Duration(milliseconds: 180),
+                            curve: Curves.easeOut,
+                            style: TextStyle(
+                              fontFamily: AppType.body,
+                              fontSize: fontSize,
+                              height: 18 / fontSize,
+                              fontWeight: FontWeight.w600,
+                              color: active
+                                  ? AppColors.ink
+                                  : AppColors.inkMuted,
+                            ),
+                            child: Text(labels[i], textAlign: TextAlign.center),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ],
           );
-        }),
+        },
       ),
     );
   }

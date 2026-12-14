@@ -8,6 +8,7 @@ class AppColors {
 
   static const Color canvas = Color(0xFFFAF7F2); // off-white linen
   static const Color canvasWash = Color(0xFFE4EFE8); // sage ambient wash
+  static const Color canvasWashSoft = Color(0xFFEBF4EE); // wash lebih lembut
   static const Color ink = Color(0xFF1F2421); // dark-slate
   static const Color inkMuted = Color(0xFF646A66);
 
