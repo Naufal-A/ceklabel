@@ -123,4 +123,23 @@ Pertanyaan Lanjutan Pengguna: "$question"
 Jawab singkat, jelas, dan lugas dalam 2-3 kalimat Bahasa Indonesia berdasarkan pencocokan komposisi & profil pengguna (bukan klaim medis mutlak).
 ''';
   }
+
+  /// Tanya jawab tanpa foto label: pengguna mengetik nama produk atau
+  /// komposisinya sendiri.
+  static String buildManualAskPrompt({
+    required ScanMode mode,
+    required UserProfile profile,
+    required String question,
+  }) {
+    final profileSlice = jsonEncode(profile.sliceForMode(mode));
+    return '''
+Anda adalah asisten CekLabel untuk mode ${mode.label}.
+Profil Pengguna: $profileSlice
+
+Pengguna tidak memotret label, jadi jawab dari pengetahuan umum tentang produk atau komposisi yang disebut.
+Pertanyaan Pengguna: "$question"
+
+Jawab singkat, jelas, dan lugas dalam 2-3 kalimat Bahasa Indonesia berdasarkan profil pengguna (bukan klaim medis mutlak). Jika nama produk tidak dikenali, minta pengguna menuliskan daftar komposisinya.
+''';
+  }
 }

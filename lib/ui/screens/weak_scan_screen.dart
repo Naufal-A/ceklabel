@@ -27,7 +27,9 @@ class WeakScanScreen extends StatelessWidget {
 
   void _openTyped(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const AskAiScreen()),
+      MaterialPageRoute<void>(
+        builder: (_) => const AskAiScreen(manual: true),
+      ),
     );
   }
 

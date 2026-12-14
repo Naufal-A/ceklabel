@@ -146,9 +146,10 @@ class _AnalysisResultScreenState extends ConsumerState<AnalysisResultScreen> {
                       ],
                       _FollowUpChips(
                         questions: result.mode.defaultFollowUps,
-                        onTap: (_) => Navigator.of(context).push(
+                        onTap: (question) => Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                            builder: (_) => const AskAiScreen(),
+                            builder: (_) =>
+                                AskAiScreen(initialQuestion: question),
                           ),
                         ),
                       ),

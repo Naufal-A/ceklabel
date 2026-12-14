@@ -193,6 +193,34 @@ class ScanNotifier extends Notifier<ScanState> {
     }
   }
 
+  /// Tanya jawab tanpa konteks scan: pengguna mengetik nama produk sendiri.
+  Future<void> askManual(String question) async {
+    if (question.trim().isEmpty) return;
+
+    state = state.copyWith(isFollowUpLoading: true, clearError: true);
+    try {
+      final answer = await ref
+          .read(aiRouterServiceProvider)
+          .askAboutProduct(
+            mode: state.activeMode,
+            profile: ref.read(profileProvider),
+            question: question.trim(),
+          );
+      state = state.copyWith(
+        isFollowUpLoading: false,
+        followUps: [
+          ...state.followUps,
+          FollowUpEntry(question: question.trim(), answer: answer.trim()),
+        ],
+      );
+    } catch (e) {
+      state = state.copyWith(
+        isFollowUpLoading: false,
+        errorMessage: 'Gagal menjawab pertanyaan: $e',
+      );
+    }
+  }
+
   /// Pakai produk dari riwayat sebagai konteks tanya jawab.
   void setContext(SavedProduct product) {
     state = state.copyWith(

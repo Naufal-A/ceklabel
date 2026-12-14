@@ -190,6 +190,37 @@ class AiRouterService {
     }
   }
 
+  /// Pertanyaan tanpa foto label (pengguna mengetik nama produk sendiri).
+  Future<String> askAboutProduct({
+    required ScanMode mode,
+    required UserProfile profile,
+    required String question,
+  }) async {
+    const systemPrompt =
+        'Anda adalah asisten CekLabel yang menjawab pertanyaan soal produk dan komposisinya secara singkat, jelas, dan aman.';
+    final userPrompt = AiPromptBuilder.buildManualAskPrompt(
+      mode: mode,
+      profile: profile,
+      question: question,
+    );
+
+    try {
+      return await _groq.generateTextJson(
+        systemPrompt: systemPrompt,
+        userPrompt: userPrompt,
+        model: AiConfig.groqTextPrimaryModel,
+        jsonMode: false,
+      );
+    } catch (_) {
+      return await _gemini.generateTextJson(
+        systemPrompt: systemPrompt,
+        userPrompt: userPrompt,
+        model: AiConfig.geminiTextFallbackModel,
+        jsonMode: false,
+      );
+    }
+  }
+
   AnalysisResult _parseResult({
     required String raw,
     required ScanMode mode,

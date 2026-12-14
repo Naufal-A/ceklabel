@@ -13,7 +13,13 @@ import '../widgets/cl_widgets.dart';
 /// T09 — Tanya AI Komposisi. Tanya jawab lanjutan tentang produk yang
 /// sedang dipindai atau produk dari riwayat.
 class AskAiScreen extends ConsumerStatefulWidget {
-  const AskAiScreen({super.key});
+  const AskAiScreen({super.key, this.initialQuestion, this.manual = false});
+
+  /// Pertanyaan yang langsung dikirim saat layar terbuka.
+  final String? initialQuestion;
+
+  /// Mode tanpa konteks scan: pengguna mengetik nama produk sendiri.
+  final bool manual;
 
   @override
   ConsumerState<AskAiScreen> createState() => _AskAiScreenState();
@@ -23,6 +29,17 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
   bool _historyOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final question = widget.initialQuestion?.trim() ?? '';
+    if (question.isEmpty) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _send(question);
+    });
+  }
 
   @override
   void dispose() {
@@ -45,9 +62,15 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
   Future<void> _send(String question) async {
     final text = question.trim();
     final scan = ref.read(scanProvider);
-    if (text.isEmpty || scan.result == null || scan.isFollowUpLoading) return;
+    if (text.isEmpty || scan.isFollowUpLoading) return;
+    if (scan.result == null && !widget.manual) return;
     _input.clear();
-    await ref.read(scanProvider.notifier).askFollowUp(text);
+    final notifier = ref.read(scanProvider.notifier);
+    if (scan.result != null) {
+      await notifier.askFollowUp(text);
+    } else {
+      await notifier.askManual(text);
+    }
     if (!mounted) return;
     _scrollToEnd();
   }
@@ -94,48 +117,53 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
                         },
                       ),
                       const SizedBox(height: AppSpace.lg),
-                      if (result == null)
+                      if (result == null && !widget.manual)
                         _NoContextCard(
                           onScan: () => Navigator.of(context).maybePop(),
                         )
                       else ...[
-                        _ContextCard(
-                          name: productName,
-                          meta: _profileSummary(profile, scan.activeMode),
-                          result: result,
-                          open: _historyOpen,
-                          onToggle: () =>
-                              setState(() => _historyOpen = !_historyOpen),
-                        ),
-                        if (_historyOpen) ...[
-                          const SizedBox(height: AppSpace.sm),
-                          for (final product in library.products.take(5)) ...[
-                            _HistoryRow(
-                              name: product.name,
-                              score: product.result.skor,
-                              status: product.result.status,
-                              selected: product.id == scan.savedProductId,
-                              onTap: () {
-                                ref
-                                    .read(scanProvider.notifier)
-                                    .setContext(product);
-                                setState(() => _historyOpen = false);
-                              },
-                            ),
-                            const SizedBox(height: AppSpace.xs),
+                        if (result == null)
+                          const _ManualIntroCard()
+                        else ...[
+                          _ContextCard(
+                            name: productName,
+                            meta: _profileSummary(profile, scan.activeMode),
+                            result: result,
+                            open: _historyOpen,
+                            onToggle: () =>
+                                setState(() => _historyOpen = !_historyOpen),
+                          ),
+                          if (_historyOpen) ...[
+                            const SizedBox(height: AppSpace.sm),
+                            for (final product
+                                in library.products.take(5)) ...[
+                              _HistoryRow(
+                                name: product.name,
+                                score: product.result.skor,
+                                status: product.result.status,
+                                selected: product.id == scan.savedProductId,
+                                onTap: () {
+                                  ref
+                                      .read(scanProvider.notifier)
+                                      .setContext(product);
+                                  setState(() => _historyOpen = false);
+                                },
+                              ),
+                              const SizedBox(height: AppSpace.xs),
+                            ],
                           ],
-                        ],
-                        const SizedBox(height: AppSpace.lg),
-                        _AiCard(
-                          child: Text(
-                            'Konteks: $productName (${result.skor}% Cocok). '
-                            '${result.ringkasan} Tanyakan apa saja tentang '
-                            'kandungan atau cara pakainya.',
-                            style: AppType.bodyMd.copyWith(
-                              color: AppColors.inkMuted,
+                          const SizedBox(height: AppSpace.lg),
+                          _AiCard(
+                            child: Text(
+                              'Konteks: $productName (${result.skor}% Cocok). '
+                              '${result.ringkasan} Tanyakan apa saja tentang '
+                              'kandungan atau cara pakainya.',
+                              style: AppType.bodyMd.copyWith(
+                                color: AppColors.inkMuted,
+                              ),
                             ),
                           ),
-                        ),
+                        ],
                         for (final entry in scan.followUps) ...[
                           const SizedBox(height: AppSpace.lg),
                           _UserBubble(text: entry.question),
@@ -172,7 +200,11 @@ class _AskAiScreenState extends ConsumerState<AskAiScreen> {
               _Composer(
                 questions: scan.activeMode.defaultFollowUps,
                 controller: _input,
-                enabled: result != null && !scan.isFollowUpLoading,
+                enabled: (result != null || widget.manual) &&
+                    !scan.isFollowUpLoading,
+                hintText: widget.manual && result == null
+                    ? 'Contoh: Cetaphil Gentle Skin Cleanser'
+                    : null,
                 onSend: _send,
               ),
             ],
@@ -569,6 +601,29 @@ class _ThinkingCard extends StatelessWidget {
   }
 }
 
+class _ManualIntroCard extends StatelessWidget {
+  const _ManualIntroCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return ClCard(
+      padding: const EdgeInsets.all(AppSpace.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Ketik produknya', style: AppType.titleMd),
+          const SizedBox(height: AppSpace.xs),
+          Text(
+            'Tulis nama produk atau tempel daftar komposisinya. AI menjawab '
+            'dari pengetahuan umum dan profilmu, jadi tetap cek kemasan ya.',
+            style: AppType.bodyMd.copyWith(color: AppColors.inkMuted),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _NoContextCard extends StatelessWidget {
   const _NoContextCard({required this.onScan});
 
@@ -606,12 +661,14 @@ class _Composer extends StatelessWidget {
     required this.controller,
     required this.enabled,
     required this.onSend,
+    this.hintText,
   });
 
   final List<String> questions;
   final TextEditingController controller;
   final bool enabled;
   final ValueChanged<String> onSend;
+  final String? hintText;
 
   @override
   Widget build(BuildContext context) {
@@ -684,9 +741,9 @@ class _Composer extends StatelessWidget {
                     onSubmitted: onSend,
                     style: AppType.bodyMd.copyWith(fontSize: 16),
                     decoration: InputDecoration.collapsed(
-                      hintText: enabled
-                          ? 'Tanya seputar komposisi...'
-                          : 'Scan produk dulu untuk bertanya',
+                      hintText: !enabled
+                          ? 'Scan produk dulu untuk bertanya'
+                          : (hintText ?? 'Tanya seputar komposisi...'),
                       hintStyle: AppType.bodyMd.copyWith(
                         fontSize: 16,
                         color: AppColors.inkMuted,
