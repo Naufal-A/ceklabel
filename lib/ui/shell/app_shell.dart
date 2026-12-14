@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,6 +11,7 @@ import '../screens/saved_screen.dart';
 import '../widgets/cl_widgets.dart';
 
 /// Shell navigasi utama: Scan, Bandingkan, Tersimpan.
+/// Pindah tab dengan geser kiri/kanan, seperti Instagram.
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
 
@@ -18,47 +20,53 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
+  final PageController _controller = PageController();
   int _index = 0;
 
-  static const _curve = Cubic(0.2, 0, 0, 1);
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _goTo(int value) {
+    if (value == _index) return;
+    setState(() => _index = value);
+    if (!_controller.hasClients) return;
+    _controller.animateToPage(
+      value,
+      duration: clMotion(context, const Duration(milliseconds: 320)),
+      curve: Curves.easeOutCubic,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
-      const HomeScreen(),
-      CompareScreen(onScanRequest: () => setState(() => _index = 0)),
-      const SavedScreen(),
-    ];
-    final duration = clMotion(context, const Duration(milliseconds: 260));
-
     return Scaffold(
       backgroundColor: AppColors.canvas,
       body: AppCanvas(
         child: Column(
           children: [
             Expanded(
-              // Semua tab tetap hidup (state aman). Tab yang tidak aktif
-              // memudar dan bergeser sedikit, mengikuti arah pindahnya.
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  for (var i = 0; i < pages.length; i++)
-                    _TabPage(
-                      active: i == _index,
-                      offset: i == _index
-                          ? Offset.zero
-                          : Offset(i < _index ? -0.04 : 0.04, 0),
-                      duration: duration,
-                      curve: _curve,
-                      child: pages[i],
+              // Tiap tab tetap hidup, jadi posisi gulir dan isinya tidak
+              // hilang saat digeser.
+              child: ScrollConfiguration(
+                // Geser dengan mouse juga harus jalan (web & desktop).
+                behavior: _SwipeScrollBehavior(),
+                child: PageView(
+                  controller: _controller,
+                  onPageChanged: (value) => setState(() => _index = value),
+                  children: [
+                    const _KeepAlivePage(child: HomeScreen()),
+                    _KeepAlivePage(
+                      child: CompareScreen(onScanRequest: () => _goTo(0)),
                     ),
-                ],
+                    const _KeepAlivePage(child: SavedScreen()),
+                  ],
+                ),
               ),
             ),
-            AppBottomNav(
-              index: _index,
-              onChanged: (value) => setState(() => _index = value),
-            ),
+            AppBottomNav(index: _index, onChanged: _goTo),
           ],
         ),
       ),
@@ -66,38 +74,38 @@ class _AppShellState extends State<AppShell> {
   }
 }
 
-/// Satu halaman tab: memudar dan bergeser pelan saat tidak aktif.
-class _TabPage extends StatelessWidget {
-  const _TabPage({
-    required this.active,
-    required this.offset,
-    required this.duration,
-    required this.curve,
-    required this.child,
-  });
+/// Izinkan geser tab dengan mouse, bukan hanya sentuhan.
+class _SwipeScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => const {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.stylus,
+    PointerDeviceKind.invertedStylus,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.unknown,
+  };
+}
 
-  final bool active;
-  final Offset offset;
-  final Duration duration;
-  final Curve curve;
+/// Menjaga state satu tab selama berada di dalam [PageView].
+class _KeepAlivePage extends StatefulWidget {
+  const _KeepAlivePage({required this.child});
+
   final Widget child;
 
   @override
+  State<_KeepAlivePage> createState() => _KeepAlivePageState();
+}
+
+class _KeepAlivePageState extends State<_KeepAlivePage>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
   Widget build(BuildContext context) {
-    return IgnorePointer(
-      ignoring: !active,
-      child: AnimatedOpacity(
-        opacity: active ? 1 : 0,
-        duration: duration,
-        curve: curve,
-        child: AnimatedSlide(
-          offset: offset,
-          duration: duration,
-          curve: curve,
-          child: child,
-        ),
-      ),
-    );
+    super.build(context);
+    return widget.child;
   }
 }
 

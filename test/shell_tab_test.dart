@@ -2,9 +2,8 @@ import 'dart:convert';
 
 import 'package:ceklabel/main.dart';
 import 'package:ceklabel/providers/app_providers.dart';
-import 'package:ceklabel/ui/screens/home_screen.dart';
-import 'package:ceklabel/ui/screens/saved_screen.dart';
 import 'package:ceklabel/ui/widgets/cl_widgets.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,15 +15,11 @@ void _clearTextOverflow(WidgetTester tester) {
   while (tester.takeException() != null) {}
 }
 
-double _opacityOf(WidgetTester tester, Type screen) {
-  final finder = find
-      .ancestor(of: find.byType(screen), matching: find.byType(AnimatedOpacity))
-      .first;
-  return tester.widget<AnimatedOpacity>(finder).opacity;
-}
+double _page(WidgetTester tester) =>
+    tester.widget<PageView>(find.byType(PageView)).controller!.page!;
 
 void main() {
-  testWidgets('bottom tabs cross-fade to the new page', (tester) async {
+  testWidgets('bottom tabs slide to the new page', (tester) async {
     // Ukuran layar ponsel, sama seperti target desain.
     tester.view.physicalSize = const Size(430, 900);
     tester.view.devicePixelRatio = 1;
@@ -47,8 +42,7 @@ void main() {
     await tester.pumpAndSettle();
     _clearTextOverflow(tester);
 
-    expect(_opacityOf(tester, HomeScreen), 1.0);
-    expect(_opacityOf(tester, SavedScreen), 0.0);
+    expect(_page(tester), 0);
 
     await tester.tap(
       find.descendant(
@@ -59,7 +53,45 @@ void main() {
     await tester.pumpAndSettle();
     _clearTextOverflow(tester);
 
-    expect(_opacityOf(tester, SavedScreen), 1.0);
-    expect(_opacityOf(tester, HomeScreen), 0.0);
+    expect(_page(tester), 2);
+
+    // Geser ke kanan: layar ikut bergeser kembali ke Bandingkan.
+    await tester.fling(find.byType(PageView), const Offset(320, 0), 1000);
+    await tester.pumpAndSettle();
+    _clearTextOverflow(tester);
+
+    expect(_page(tester), 1);
+  });
+
+  testWidgets('mouse drag also changes the page', (tester) async {
+    tester.view.physicalSize = const Size(430, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    SharedPreferences.setMockInitialValues({
+      'ceklabel_user_profile_v1': jsonEncode({'onboardingCompleted': true}),
+    });
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: const CekLabelApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    _clearTextOverflow(tester);
+
+    expect(_page(tester), 0);
+
+    await tester.drag(
+      find.byType(PageView),
+      const Offset(-320, 0),
+      kind: PointerDeviceKind.mouse,
+    );
+    await tester.pumpAndSettle();
+    _clearTextOverflow(tester);
+
+    expect(_page(tester), 1);
   });
 }
