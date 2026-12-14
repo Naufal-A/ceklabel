@@ -26,6 +26,7 @@ class ScanState {
     this.selectedImage,
     this.followUps = const [],
     this.forceVision = false,
+    this.savedProductId,
   });
 
   final ScanMode activeMode;
@@ -36,6 +37,7 @@ class ScanState {
   final String? errorMessage;
   final File? selectedImage;
   final List<FollowUpEntry> followUps;
+  final String? savedProductId;
 
   ScanState copyWith({
     ScanMode? activeMode,
@@ -49,6 +51,8 @@ class ScanState {
     File? selectedImage,
     bool clearImage = false,
     List<FollowUpEntry>? followUps,
+    String? savedProductId,
+    bool clearSavedProduct = false,
   }) {
     return ScanState(
       activeMode: activeMode ?? this.activeMode,
@@ -59,6 +63,8 @@ class ScanState {
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       selectedImage: clearImage ? null : (selectedImage ?? this.selectedImage),
       followUps: followUps ?? this.followUps,
+      savedProductId:
+          clearSavedProduct ? null : (savedProductId ?? this.savedProductId),
     );
   }
 }
@@ -126,6 +132,7 @@ class ScanNotifier extends Notifier<ScanState> {
       selectedImage: imageFile,
       clearError: true,
       followUps: const [],
+      clearSavedProduct: true,
     );
 
     try {
@@ -138,15 +145,19 @@ class ScanNotifier extends Notifier<ScanState> {
         forceVision: forceVision,
       );
 
-      state = state.copyWith(isLoading: false, result: result);
-
-      await ref
+      final product = await ref
           .read(libraryProvider.notifier)
           .addHistory(
             name: productName ?? 'Produk ${state.activeMode.shortLabel}',
             result: result,
             imagePath: imageFile.path,
           );
+
+      state = state.copyWith(
+        isLoading: false,
+        result: result,
+        savedProductId: product.id,
+      );
     } catch (e) {
       state = state.copyWith(isLoading: false, errorMessage: e.toString());
     }

@@ -20,16 +20,24 @@ cek visual, commit, push. Batch berikutnya lanjut dari tiket yang belum dicentan
   - Layar `atur_pantanganmu_setup_profil` + tab skincare & obat
     (mencakup `atur_pantanganmu_skincare`, `atur_pantanganmu_obat` dalam satu layar).
   - Nama panggilan, chip pantangan per domain, keluhan tambahan, simpan/lewati.
-- [ ] **T04 Home Scanner Hub**
+- [x] **T04 Home Scanner Hub**
   - Header profil, mode tabs, viewfinder, toggle tabel gizi, tombol foto/galeri,
     "Terakhir Dicek", FAB AI, bottom nav.
 
 ## Batch 2 — Alur Scan & Hasil
 
-- [ ] **T05 Scan label kurang jelas** (`scan_label_kurang_jelas`)
-- [ ] **T06 Hasil analisis AMAN** (`hasil_analisis_aman`)
-- [ ] **T07 Hasil analisis BAHAYA** (`hasil_analisis_bahaya`)
-- [ ] **T08 Hasil analisis umum** (`ingredient_analysis_result`)
+- [x] **T05 Scan label kurang jelas** (`scan_label_kurang_jelas`)
+  - `lib/ui/screens/weak_scan_screen.dart`: pill "Perlu Foto Ulang", judul,
+    bingkai putus-putus amber, 3 tips, tombol foto ulang / galeri / ketik produk.
+  - Muncul saat pipeline gagal membaca label (bukan SnackBar galat mentah).
+- [x] **T06 Hasil analisis AMAN** (`hasil_analisis_aman`)
+- [x] **T07 Hasil analisis BAHAYA** (`hasil_analisis_bahaya`)
+- [x] **T08 Hasil analisis umum** (`ingredient_analysis_result`)
+  - Satu layar `lib/ui/screens/analysis_result_screen.dart`, tema mengikuti
+    status: AMAN (sage), WASPADA (amber), HINDARI (crimson).
+  - Kartu ringkasan skor, kartu bahan berborder 2px, akordeon bahan aman,
+    chip pertanyaan lanjutan, footer Bandingkan / Simpan.
+  - Tombol Ambil Foto & Upload Galeri di home membuka layar ini.
 - [ ] **T09 Tanya AI komposisi** (`tanya_ai_komposisi`)
 
 ## Batch 3 — Tersimpan, Profil, Bandingkan

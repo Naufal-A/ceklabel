@@ -329,6 +329,78 @@ class ClGhostButton extends StatelessWidget {
   }
 }
 
+/// Tombol ikon bulat 44x44 (kembali, simpan) dengan efek stamp.
+class ClIconButton extends StatelessWidget {
+  const ClIconButton({
+    super.key,
+    required this.icon,
+    required this.onPressed,
+    required this.semanticLabel,
+    this.active = false,
+  });
+
+  final IconData icon;
+  final VoidCallback? onPressed;
+  final String semanticLabel;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    return _StampPress(
+      onTap: onPressed,
+      semanticLabel: semanticLabel,
+      child: (pressed) => Container(
+        width: 44,
+        height: 44,
+        decoration: BoxDecoration(
+          color: active || pressed ? AppColors.acidLime : AppColors.white,
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.hairline),
+          boxShadow: pressed ? null : AppShadows.chip,
+        ),
+        child: Icon(icon, size: 20, color: AppColors.ink),
+      ),
+    );
+  }
+}
+
+/// Garis tepi putus-putus (2px) untuk area panduan / peringatan.
+class ClDashedBorderPainter extends CustomPainter {
+  const ClDashedBorderPainter({
+    this.color = AppColors.hairline,
+    this.radius = 16,
+  });
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)),
+      );
+    const dash = 6.0;
+    const gap = 4.0;
+    for (final metric in path.computeMetrics()) {
+      var distance = 0.0;
+      while (distance < metric.length) {
+        final end = (distance + dash).clamp(0.0, metric.length);
+        canvas.drawPath(metric.extractPath(distance, end), paint);
+        distance = end + gap;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(ClDashedBorderPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.radius != radius;
+}
+
 /// Kartu putih dengan radius 24, garis hairline, dan shadow lembut.
 class ClCard extends StatelessWidget {
   const ClCard({

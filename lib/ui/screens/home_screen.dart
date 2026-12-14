@@ -10,8 +10,10 @@ import '../../providers/library_provider.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/scan_provider.dart';
 import '../widgets/cl_widgets.dart';
+import 'analysis_result_screen.dart';
 import 'coming_soon_page.dart';
 import 'profile_setup_screen.dart';
+import 'weak_scan_screen.dart';
 
 /// Home / Scanner Hub — layar utama pemindaian.
 class HomeScreen extends ConsumerWidget {
@@ -157,29 +159,42 @@ class HomeScreen extends ConsumerWidget {
   ) async {
     await ref
         .read(scanProvider.notifier)
-        .pickAndAnalyze(source: source, forceVision: false);
+        .pickAndAnalyze(
+          source: source,
+          forceVision: ref.read(scanProvider).forceVision,
+        );
     if (!context.mounted) return;
-    final error = ref.read(scanProvider).errorMessage;
-    final result = ref.read(scanProvider).result;
-    if (result == null && error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Scan gagal: $error'),
-          backgroundColor: AppColors.ink,
+
+    final scan = ref.read(scanProvider);
+    final result = scan.result;
+
+    if (result == null) {
+      if (scan.errorMessage == null) return; // pengguna batal memilih foto
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => WeakScanScreen(
+            onRetake: () {
+              Navigator.of(context).pop();
+              _scan(context, ref, ImageSource.camera);
+            },
+            onGallery: () {
+              Navigator.of(context).pop();
+              _scan(context, ref, ImageSource.gallery);
+            },
+          ),
         ),
       );
       return;
     }
-    if (result != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            '${result.status.wireValue} • ${result.skor}/100 — ${result.ringkasan}',
-          ),
-          backgroundColor: AppColors.forest,
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => AnalysisResultScreen(
+          result: result,
+          savedProductId: scan.savedProductId,
         ),
-      );
-    }
+      ),
+    );
   }
 }
 
@@ -205,7 +220,7 @@ class _ViewfinderCard extends StatelessWidget {
           SizedBox(
             height: 224,
             child: CustomPaint(
-              painter: const _DashedBorderPainter(),
+              painter: const ClDashedBorderPainter(),
               child: Stack(
                 children: [
                   const Positioned(
@@ -357,37 +372,6 @@ class _Corner extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Bingkai putus-putus (2px) untuk area viewfinder.
-class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.hairline
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    final rrect = RRect.fromRectAndRadius(
-      Offset.zero & size,
-      const Radius.circular(16),
-    );
-    final path = Path()..addRRect(rrect);
-    const dash = 6.0;
-    const gap = 4.0;
-    for (final metric in path.computeMetrics()) {
-      var distance = 0.0;
-      while (distance < metric.length) {
-        final end = (distance + dash).clamp(0.0, metric.length);
-        canvas.drawPath(metric.extractPath(distance, end), paint);
-        distance = end + gap;
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedBorderPainter oldDelegate) => false;
 }
 
 class _RecentProductCard extends StatelessWidget {
